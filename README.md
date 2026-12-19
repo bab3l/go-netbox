@@ -8,6 +8,8 @@
 
 A Go client library (SDK) for the NetBox API, auto-generated from the NetBox OpenAPI specification.
 
+> **Supported NetBox version: 4.1.11.** This release series (`v0.1.x`) is generated from the NetBox 4.1.11 OpenAPI schema and tested only against NetBox 4.1.11. The version is exported as `netbox.NetBoxVersion` (`"4.1.11"`) and `netbox.NetBoxSeries` (`"4.1"`), so clients can compare it with the `netbox-version` that a server reports at `/api/status/`. Support for other NetBox versions is planned for future release series.
+
 License: This project is licensed under the Mozilla Public License 2.0 (MPL-2.0). See `LICENSE`.
 
 [Contributing Guidelines](CONTRIBUTING.md) • [Security Policy](SECURITY.md)
@@ -24,7 +26,7 @@ This SDK tracks NetBox API releases. Use versions aligned to your NetBox deploym
 
 | SDK Version | NetBox Version | Notes |
 |-------------|----------------|-------|
-| v0.1.x      | 4.1.11         | Current series generated against NetBox 4.1.11 OpenAPI. |
+| v0.1.x      | 4.1.11         | Current series generated against NetBox 4.1.11 OpenAPI. Exposed as `netbox.NetBoxVersion`. |
 
 Guidance:
 - Pin a specific tag (e.g., `v0.1.3`) in `go.mod`.

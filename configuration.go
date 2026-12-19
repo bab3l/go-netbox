@@ -89,7 +89,7 @@ type Configuration struct {
 func NewConfiguration() *Configuration {
 	cfg := &Configuration{
 		DefaultHeader: make(map[string]string),
-		UserAgent:     "go-netbox/v4.0",
+		UserAgent:     "go-netbox/v4.1",
 		Debug:         false,
 		Servers: ServerConfigurations{
 			{

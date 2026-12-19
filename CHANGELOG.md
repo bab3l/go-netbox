@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-19
+
+Targets NetBox 4.1.11 (unchanged).
+
+### Added
+- `NetBoxVersion` (`"4.1.11"`) and `NetBoxSeries` (`"4.1"`) constants naming the NetBox release the SDK is generated from, with a test that keeps them in step with `api/openapi.yaml`.
+
+### Fixed
+- `utils/netbox_major_version` said `v4.0`, so a regeneration would have targeted the wrong NetBox series; it now says `v4.1`.
+- The default User-Agent said `go-netbox/v4.0`; it now says `go-netbox/v4.1`.
+
+### Documentation
+- README states the supported NetBox version up front.
+
 ## [0.1.5] - 2026-01-15
 
 ### Fixed
