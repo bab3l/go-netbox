@@ -15,7 +15,7 @@ func TestNetBoxVersionMatchesSpec(t *testing.T) {
 	if err != nil {
 		t.Fatalf("open spec: %v", err)
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 
 	scanner := bufio.NewScanner(f)
 	inInfo := false

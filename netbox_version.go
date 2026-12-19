@@ -1,3 +1,5 @@
+// Package netbox is a client for the NetBox REST API, generated from the
+// OpenAPI schema of the NetBox release named by NetBoxVersion.
 package netbox
 
 // This file is maintained by hand: the generator does not create or purge it.
