@@ -21,3 +21,21 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "ci"
+  # release/0.1 maintains v0.1.x (NetBox 4.1) for terraform-provider-netbox
+  # 0.1.x. Remove these entries when that line reaches end of life.
+  - package-ecosystem: "gomod"
+    directory: "/"
+    target-branch: "release/0.1"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "deps(0.1)"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "release/0.1"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci(0.1)"

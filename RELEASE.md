@@ -9,8 +9,14 @@ Releases are automated via GitHub Actions when a version tag is pushed. The SDK 
 ## Versioning Strategy
 
 - **Major.Minor.Patch** (e.g., `v0.1.3`)
-- **Minor version** tracks NetBox series: `v0.1.x` = NetBox 4.1.x, `v0.2.x` = NetBox 4.2.x
+- **Minor version** names the NetBox series the SDK is generated from: `v0.1.x` from NetBox 4.1, `v0.7.x` from NetBox 4.7. Series are not released for every NetBox minor. Tolerant decoding lets one series read responses from a range of NetBox releases; the README's compatibility matrix lists the releases each series is tested against.
 - **Patch version** for bug fixes, post-processing improvements, or documentation updates without API changes
+
+## Branches
+
+- `main` holds the newest series.
+- Older series that a supported provider line still depends on live on `release/0.N` branches (`release/0.1` for v0.1.x, used by terraform-provider-netbox 0.1.x). Tag patch releases of an older series on its branch. The release workflow publishes them without marking them GitHub's "Latest" release.
+- Both branches require `build-test` and `lint`, and must be up to date before merging. Dependabot opens updates for both.
 
 ## Pre-Release Checklist
 
