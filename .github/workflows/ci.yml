@@ -38,7 +38,7 @@ jobs:
         with:
           go-version: 'stable'
       - name: Run golangci-lint
-        uses: golangci/golangci-lint-action@v10
+        uses: golangci/golangci-lint-action@v10.0.0  # no floating v10 tag yet
         with:
           version: latest
           args: --timeout=5m
