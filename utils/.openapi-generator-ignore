@@ -6,3 +6,7 @@
 #  Unnecessary files
 /.travis.yml
 /git_push.sh
+
+# go.mod/go.sum are maintained with go mod tidy, not by the generator
+/go.mod
+/go.sum

@@ -12,7 +12,6 @@ package netbox
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the WritableRearPortTemplateRequest type satisfies the MappedNullable interface at compile time
@@ -382,9 +381,12 @@ func (o *WritableRearPortTemplateRequest) UnmarshalJSON(data []byte) (err error)
 				defaultValueApplied = true
 			}
 		}
-		if value, exists := allProperties[requiredProperty]; !exists || value == "" {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
+		// go-netbox: a required property that is still missing is tolerated, not
+		// rejected. NetBox releases differ in which fields they return (and nested
+		// objects omit some), so rejecting the whole response would break clients
+		// against any NetBox version other than the one this code was generated
+		// from. The field keeps its zero value. See utils/templates/README.md.
+		_ = requiredProperty
 	}
 
 	if defaultValueApplied {

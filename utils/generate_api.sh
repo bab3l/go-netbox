@@ -1,6 +1,16 @@
 #!/bin/bash
 #
-# Generates go-netbox API client from OpenAPI spec.
+# Generates the go-netbox client from a NetBox OpenAPI schema.
+#
+# Every generated file comes from these inputs, so a regeneration reproduces the
+# committed code exactly (CI checks this):
+#   openapi/openapi-<version>.yaml   raw schema of the NetBox release (series in netbox_major_version)
+#   utils/fix-spec.py                schema fixes and NetBox errata, applied before generation
+#   utils/templates/                 generator template overrides (tolerant decoding)
+#   utils/.openapi-generator/        generator config; OPENAPI_GENERATOR_IMAGE pins the generator
+#   patches/                         legacy hand-written files copied over generated ones
+#
+# Never edit generated Go files by hand: change one of the inputs and regenerate.
 #
 # Usage:
 #   ./generate_api.sh [options]
@@ -12,12 +22,21 @@
 #   --run-tests            Run unit tests after generation
 #   --run-integration      Run integration tests (requires NETBOX_URL, NETBOX_API_TOKEN)
 #
+# Environment:
+#   NETBOX_VERSION         Schema version to generate from (default: the newest
+#                          openapi/openapi-<series>.*.yaml for netbox_major_version)
+#   NETBOX_URL             Where to fetch the schema if openapi/openapi-<version>.yaml
+#                          does not exist yet (default: http://localhost:8000)
+#
 # Examples:
 #   ./generate_api.sh
 #   ./generate_api.sh --run-tests
-#   ./generate_api.sh --run-integration
+#   NETBOX_URL=http://localhost:8000 ./generate_api.sh
 
-set -eu
+set -euo pipefail
+
+OPENAPI_GENERATOR_IMAGE="openapitools/openapi-generator-cli:v7.14.0"
+GOIMPORTS="golang.org/x/tools/cmd/goimports@v0.40.0"
 
 # Default options
 SKIP_DOCKER=false
@@ -56,115 +75,93 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-GITHUB_WORKSPACE="/home/jean/gitroot"
-PROJECT_ROOT="/home/jean/gitroot/go-netbox"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-# Create necessary folders
-mkdir -p "${PROJECT_ROOT}/patches"
-mkdir -p "${PROJECT_ROOT}/openapi"
-
-get_last_netbox_version() {
-  version=$1
-  tags=""
-  NEXT=""
-  max=0
-  i=0
-  while [ "$NEXT" != "null" ]
-  do
-    i=$((i+1))
-    JSON=$(curl https://registry.hub.docker.com/v2/repositories/netboxcommunity/netbox/tags/?page=$i\&page_size=1000 2>/dev/null)
-    tags="$tags $(echo "$JSON" | jq -r '."results"[]["name"]' | grep "$version" | grep -E "^v[0-9]+\.[0-9]+\.[0-9]+-[0-9]+\.[0-9]+\.[0-9]+$")"
-    NEXT=$(echo "$JSON" | jq '."next"')
-  done
-
-  for t in $tags; do
-    MAJOR=$(echo "$t" | cut -d"-" -f1 | cut -d"." -f3)
-    if [ "$MAJOR" != "" ] && [ "$MAJOR" -gt "$max" ]; then
-      max=$MAJOR
-      docker="$(echo "$t" | cut -d"-" -f2)"
-    fi
-  done
-
-  echo "$version.$max-$docker"
-}
-
-NETBOX_MAJOR_VERSION=$(cat netbox_major_version)
+NETBOX_MAJOR_VERSION="$(cat "${SCRIPT_DIR}/netbox_major_version")"   # e.g. v4.1
+SERIES="${NETBOX_MAJOR_VERSION#v}"                                    # e.g. 4.1
 echo "NETBOX_MAJOR_VERSION=${NETBOX_MAJOR_VERSION}"
 
-DOCKER_RESULT="$(get_last_netbox_version "${NETBOX_MAJOR_VERSION}")"
+# Pick the schema: an explicit NETBOX_VERSION, else the newest stored schema of
+# the series. (Sorting by version, not by file name, so stray files such as
+# openapi-v4.0.11.yaml can never be picked for the 4.1 series.)
+if [ -z "${NETBOX_VERSION:-}" ]; then
+    NETBOX_VERSION="$(find "${PROJECT_ROOT}/openapi" -maxdepth 1 -name "openapi-${SERIES}.*.yaml" -printf '%f\n' \
+        | sed -E 's/^openapi-(.*)\.yaml$/\1/' | sort -V | tail -n 1)"
+fi
 
-LAST_NETBOX_VERSION="$(echo "${DOCKER_RESULT}" | cut -d"-" -f1)"
-echo "LAST_NETBOX_VERSION=${LAST_NETBOX_VERSION}"
+mkdir -p "${PROJECT_ROOT}/openapi" "${PROJECT_ROOT}/patches"
+SPEC_SOURCE="${PROJECT_ROOT}/openapi/openapi-${NETBOX_VERSION}.yaml"
 
-DOCKER_VERSION="$(echo "${DOCKER_RESULT}" | cut -d"-" -f2)"
-echo "DOCKER_VERSION=${DOCKER_VERSION}"
-export VERSION=${LAST_NETBOX_VERSION}
-
-# Update config.yaml with GenerateTests setting
-CONFIG_FILE="${SCRIPT_DIR}/.openapi-generator/config.yaml"
-if [ -f "$CONFIG_FILE" ]; then
-    if [ "$GENERATE_TESTS" = true ]; then
-        sed -i 's/apiTests: false/apiTests: true/' "$CONFIG_FILE"
-        echo "Set apiTests: true in config.yaml"
-    else
-        sed -i 's/apiTests: true/apiTests: false/' "$CONFIG_FILE"
-        echo "Set apiTests: false in config.yaml"
+if [ -z "${NETBOX_VERSION}" ] || [ ! -f "${SPEC_SOURCE}" ]; then
+    NETBOX_URL="${NETBOX_URL:-http://localhost:8000}"
+    echo "No stored schema for NetBox ${NETBOX_VERSION:-${SERIES}}; fetching it from ${NETBOX_URL} ..."
+    until curl -sf "${NETBOX_URL}/api/schema/" -o "${PROJECT_ROOT}/openapi/fetched.yaml"; do
+        echo "Waiting for NetBox at ${NETBOX_URL} ..."
+        sleep 2
+    done
+    FETCHED_VERSION="$(sed -n 's/^  version: \([0-9][0-9.]*\).*/\1/p' "${PROJECT_ROOT}/openapi/fetched.yaml" | head -n 1)"
+    if [[ "${FETCHED_VERSION}" != "${SERIES}".* ]]; then
+        echo "NetBox at ${NETBOX_URL} is ${FETCHED_VERSION}, but netbox_major_version is ${NETBOX_MAJOR_VERSION}" >&2
+        exit 1
     fi
+    NETBOX_VERSION="${FETCHED_VERSION}"
+    SPEC_SOURCE="${PROJECT_ROOT}/openapi/openapi-${NETBOX_VERSION}.yaml"
+    mv "${PROJECT_ROOT}/openapi/fetched.yaml" "${SPEC_SOURCE}"
+fi
+echo "Generating from ${SPEC_SOURCE#"${PROJECT_ROOT}/"}"
+
+# Generator config: utils/ holds the source of truth.
+mkdir -p "${PROJECT_ROOT}/.openapi-generator"
+cp "${SCRIPT_DIR}/.openapi-generator/config.yaml" "${PROJECT_ROOT}/.openapi-generator/config.yaml"
+cp "${SCRIPT_DIR}/.openapi-generator-ignore" "${PROJECT_ROOT}/.openapi-generator-ignore"
+
+CONFIG_FILE="${PROJECT_ROOT}/.openapi-generator/config.yaml"
+if [ "$GENERATE_TESTS" = true ]; then
+    sed -i 's/apiTests: false/apiTests: true/' "$CONFIG_FILE"
+else
+    sed -i 's/apiTests: true/apiTests: false/' "$CONFIG_FILE"
 fi
 
-# Purge old lib generated (only if we're regenerating)
-if [ "$SKIP_DOCKER" = false ]; then
-    echo "Purge old lib generated ..."
-    if [ -f "${PROJECT_ROOT}/.openapi-generator/files" ]; then
-      while read -r file; do
-        rm -f "${PROJECT_ROOT}/$file"
-      done < "${PROJECT_ROOT}"/.openapi-generator/files
-    fi
+# Purge previously generated files (only if we're regenerating)
+if [ "$SKIP_DOCKER" = false ] && [ -f "${PROJECT_ROOT}/.openapi-generator/FILES" ]; then
+    echo "Purge old generated files ..."
+    while read -r file; do
+        case "$file" in
+            go.mod|go.sum) ;;   # maintained with go mod tidy, never regenerated
+            *) rm -f "${PROJECT_ROOT}/${file}" ;;
+        esac
+    done < "${PROJECT_ROOT}/.openapi-generator/FILES"
 fi
 
-rm -rf "${PROJECT_ROOT}/api" && mkdir -p "${PROJECT_ROOT}/api" \
-  && touch "${PROJECT_ROOT}/api/.gitkeep"
-
-if [ ! -f "${PROJECT_ROOT}/openapi/openapi-${VERSION}.yaml" ]; then
-  echo "Get github project netbox-docker ..."
-  echo "Get openapi from netbox docker ..."
-  while ! curl -s http://localhost:8000/api/schema/ -o openapi.yaml 2> /dev/null; do sleep 1 && echo "Waiting docker to be up..."; done
-  cp openapi.yaml "${PROJECT_ROOT}/openapi/openapi-${VERSION}.yaml"
-  rm openapi.yaml
-  cd "${PROJECT_ROOT}"/utils
-fi
-
-cp "${PROJECT_ROOT}/openapi/openapi-${VERSION}.yaml" "${PROJECT_ROOT}/api/openapi.yaml"
-cp -r "${PROJECT_ROOT}"/utils/.openapi-generator* "${PROJECT_ROOT}"
+mkdir -p "${PROJECT_ROOT}/api"
+cp "${SPEC_SOURCE}" "${PROJECT_ROOT}/api/openapi.yaml"
 
 echo "Patch openapi definition ..."
-cd "${PROJECT_ROOT}"/utils
-./fix-spec.py
+(cd "${SCRIPT_DIR}" && python3 ./fix-spec.py)
 
-# Generate library (skip if --skip-docker)
 if [ "$SKIP_DOCKER" = false ]; then
-    docker run --rm --env JAVA_OPTS=-DmaxYamlCodePoints=9999999 -v "${PROJECT_ROOT}:/local" openapitools/openapi-generator-cli:v7.14.0 \
+    docker run --rm --env JAVA_OPTS=-DmaxYamlCodePoints=99999999 \
+        --user "$(id -u):$(id -g)" \
+        -v "${PROJECT_ROOT}:/local" "${OPENAPI_GENERATOR_IMAGE}" \
         generate \
         --config /local/.openapi-generator/config.yaml \
         --input-spec /local/api/openapi.yaml \
         --output /local \
+        --template-dir /local/utils/templates \
         --inline-schema-options RESOLVE_INLINE_ENUMS=true \
-        --http-user-agent go-netbox/"$(cat ../utils/netbox_major_version)"
+        --http-user-agent "go-netbox/${NETBOX_MAJOR_VERSION}"
 else
     echo "Skipping Docker-based code generation (--skip-docker)"
 fi
 
-# Apply patches (skip if --skip-patches)
 if [ "$SKIP_PATCHES" = false ]; then
     echo "Apply patches manually ..."
-    # Note: Patch files have "//go:build ignore" on line 1 to exclude them from compilation.
-    # This line must be stripped when copying to the project root.
+    # Patch files have "//go:build ignore" on line 1 to exclude them from
+    # compilation; that line is stripped when copying to the project root.
     for patch in "${PROJECT_ROOT}"/patches/*.go; do
         if [ -f "$patch" ]; then
-            dest="${PROJECT_ROOT}/$(basename "$patch")"
-            # Remove the //go:build ignore line when copying
-            tail -n +2 "$patch" > "$dest"
+            tail -n +2 "$patch" > "${PROJECT_ROOT}/$(basename "$patch")"
             echo "Applied patch: $(basename "$patch")"
         fi
     done
@@ -173,24 +170,23 @@ else
 fi
 
 cd "${PROJECT_ROOT}"
-echo "Execute go mod tidy ... "
+echo "Execute go mod tidy ..."
 go mod tidy
 
 echo "Execute goimports ..."
-find . -name "*.go" -exec goimports -w {} \;
+go run "${GOIMPORTS}" -w .
 
 echo "Verify build ..."
 go build .
-echo "Build verified successfully!"
 
-# Run unit tests if requested
+echo "Check generated code ..."
+python3 "${SCRIPT_DIR}/check-generated.py"
+
 if [ "$RUN_TESTS" = true ]; then
     echo "Running unit tests ..."
     go test ./... -v
-    echo "Unit tests passed!"
 fi
 
-# Run integration tests if requested
 if [ "$RUN_INTEGRATION" = true ]; then
     echo "Running integration tests ..."
     if [ -z "${NETBOX_URL:-}" ]; then
@@ -201,16 +197,8 @@ if [ "$RUN_INTEGRATION" = true ]; then
         echo "Warning: NETBOX_API_TOKEN not set. Integration tests may fail without authentication."
     fi
     go test -v ./test -tags=integration
-    echo "Integration tests passed!"
 fi
 
-echo "Cleaning ..."
-cd "${PROJECT_ROOT}/utils"
-rm -rf netbox-docker
-rm -f swagger
-rm -f swagger.json
-rm -f ../netbox/openapi-"${VERSION}".yaml.*
-
 echo "========================================"
-echo "go-netbox generation completed successfully!"
+echo "go-netbox generation completed successfully (NetBox ${NETBOX_VERSION})"
 echo "========================================"

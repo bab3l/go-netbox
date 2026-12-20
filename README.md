@@ -40,10 +40,16 @@ This SDK is generated from the NetBox OpenAPI specification for a target NetBox 
 - Source: NetBox OpenAPI for the target version (e.g., 4.1.11)
 - Generation: use scripts in `utils/` (`generate_api.ps1` / `generate_api.sh`) to generate `api_*.go`, `model_*.go`, and client scaffolding
 - Inputs: version tracked in `utils/netbox_major_version`
-- Post-processing: minimal fixes if needed to satisfy linters and Go best practices (`utils/fix-spec.py` for spec adjustments)
+- Schema fixes: `utils/fix-spec.py` corrects the NetBox schema before generation (NetBox errata are listed in [ERRATA.md](ERRATA.md))
+- Template overrides: `utils/templates/` changes how the generator writes code, for example to make decoding tolerant ([details](utils/templates/README.md))
+- Checks: `utils/check-generated.py` runs after every generation, and CI regenerates the SDK to confirm the committed code matches the inputs exactly
 - Tagging: create a release tag for the generated SDK (`v0.y.z`) aligned to the NetBox series
 
-We keep generation inputs pinned per series and note any manual adjustments in the release notes.
+Generated files are never edited by hand: every change goes into one of the inputs above, so a regeneration always reproduces the committed code.
+
+### Tolerant decoding
+
+Responses are decoded tolerantly: a response that omits a field the schema marks as required, or that contains a choice value this SDK does not know, decodes instead of failing. Missing fields keep their Go zero value, and unknown choice values are kept as returned (`IsValid()` reports whether a value is a known one). This lets the SDK read responses from NetBox releases other than the one it was generated from.
 
 See [RELEASE.md](RELEASE.md) for the full release process and versioning strategy.
 

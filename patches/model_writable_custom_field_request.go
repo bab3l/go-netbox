@@ -14,7 +14,6 @@ package netbox
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the WritableCustomFieldRequest type satisfies the MappedNullable interface at compile time
@@ -836,9 +835,9 @@ func (o *WritableCustomFieldRequest) UnmarshalJSON(data []byte) (err error) {
 	}
 
 	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
+		// go-netbox: a missing required property is tolerated, matching the
+		// generated models (see utils/templates/README.md).
+		_ = requiredProperty
 	}
 
 	varWritableCustomFieldRequest := _WritableCustomFieldRequest{}

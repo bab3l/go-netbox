@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-20
+
+Targets NetBox 4.1.11 (unchanged). No Go API changes.
+
+### Changed
+- **Tolerant decoding.** A response that omits a field the schema marks as required, or contains a choice value the SDK doesn't know, now decodes instead of failing with `no value given for required property …` or `… is not a valid …`. Missing fields keep their Go zero value; unknown choice values are kept as returned, and `IsValid()` still reports whether a value is a known one. This lets the SDK read responses from NetBox releases newer than 4.1.11. It comes from generator template overrides in `utils/templates/`, so every regeneration applies it.
+
+### Added
+- `utils/check-generated.py`, run after every generation and in CI: checks that decoding is tolerant and that no hand-written Go file has crept in among the generated ones.
+- Unit tests for the generation tooling (`utils/test_fix_spec.py`, `utils/test_check_generated.py`).
+- CI regenerates the SDK from the pinned schema and fails if the result differs from the committed code.
+
+### Fixed
+- `generate_api.sh` only ran on the original upstream author's machine (hard-coded `/home/jean/...` paths) and never purged old generated files (it read `.openapi-generator/files` instead of `FILES`). It now runs from any checkout, uses the stored schema of the series in `utils/netbox_major_version` (fetching one from `NETBOX_URL` only when none is stored), purges old files while keeping `go.mod`/`go.sum`, runs the generator as the current user, and pins goimports.
+- `generate_api.ps1` sorted schemas by file name, so it picked `openapi-v4.0.11.yaml` over `openapi-4.1.11.yaml`. It now picks the newest schema of the configured series.
+- Removed a stray duplicate generator config (`.openapi-generator/.openapi-generator/config.yaml`).
+
 ## [0.1.6] - 2026-12-19
 
 Targets NetBox 4.1.11 (unchanged).
