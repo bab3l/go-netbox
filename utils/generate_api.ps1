@@ -92,6 +92,8 @@ if (-not $SkipDocker) {
     if (Test-Path $filesListPath) {
         $files = Get-Content $filesListPath
         foreach ($file in $files) {
+            # go.mod/go.sum are maintained with go mod tidy, never regenerated
+            if ($file -in @("go.mod", "go.sum")) { continue }
             $filePath = Join-Path $ProjectRoot $file
             if (Test-Path $filePath) {
                 Remove-Item $filePath -Force -ErrorAction SilentlyContinue
@@ -102,7 +104,11 @@ if (-not $SkipDocker) {
 }
 
 # Find the OpenAPI spec file
-$specFiles = Get-ChildItem "$ProjectRoot\openapi" -Filter "openapi-*.yaml" | Sort-Object Name -Descending
+# Newest stored schema of the series in netbox_major_version, compared as
+# versions (a name sort would pick openapi-v4.0.11.yaml over openapi-4.1.11.yaml).
+$series = $NetboxMajorVersion.TrimStart("v")
+$specFiles = @(Get-ChildItem "$ProjectRoot\openapi" -Filter "openapi-$series.*.yaml" |
+    Sort-Object { [version]($_.BaseName -replace '^openapi-', '') } -Descending)
 if ($specFiles.Count -eq 0) {
     Write-Error "No OpenAPI spec found in $ProjectRoot\openapi. Please download the spec first."
     exit 1
@@ -117,7 +123,9 @@ Write-Host "Copied spec to api\openapi.yaml" -ForegroundColor Green
 
 # Copy .openapi-generator config
 if (Test-Path "$ScriptDir\.openapi-generator") {
-    Copy-Item "$ScriptDir\.openapi-generator" "$ProjectRoot\.openapi-generator" -Recurse -Force
+    # Copy the file, not the folder: copying a folder onto an existing one nests it
+    New-Item -ItemType Directory -Force "$ProjectRoot\.openapi-generator" | Out-Null
+    Copy-Item "$ScriptDir\.openapi-generator\config.yaml" "$ProjectRoot\.openapi-generator\config.yaml" -Force
     Write-Host "Copied .openapi-generator config" -ForegroundColor Green
 }
 if (Test-Path "$ScriptDir\.openapi-generator-ignore") {
@@ -157,6 +165,7 @@ if (-not $SkipDocker) {
         "--config", "/local/.openapi-generator/config.yaml",
         "--input-spec", "/local/api/openapi.yaml",
         "--output", "/local",
+        "--template-dir", "/local/utils/templates",
         "--inline-schema-options", "RESOLVE_INLINE_ENUMS=true",
         "--http-user-agent", "go-netbox/$NetboxMajorVersion"
     )
@@ -263,6 +272,14 @@ try {
 }
 finally {
     Pop-Location
+}
+
+# Check rules every generation must satisfy (tolerant decoding, no hand-written Go)
+Write-Host "`nChecking generated code..." -ForegroundColor Yellow
+python "$ScriptDir\check-generated.py" "$ProjectRoot"
+if ($LASTEXITCODE -ne 0) {
+    Write-Error "check-generated.py found problems"
+    exit 1
 }
 
 # Run tests if requested

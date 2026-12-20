@@ -1010,8 +1010,6 @@ docs/WritableVirtualMachineWithConfigContextRequest.md
 docs/WritableWirelessLANGroupRequest.md
 docs/WritableWirelessLANRequest.md
 docs/WritableWirelessLinkRequest.md
-go.mod
-go.sum
 model_aggregate.go
 model_aggregate_family.go
 model_aggregate_family_label.go

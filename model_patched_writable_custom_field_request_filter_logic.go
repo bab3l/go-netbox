@@ -46,7 +46,12 @@ func (v *PatchedWritableCustomFieldRequestFilterLogic) UnmarshalJSON(src []byte)
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid PatchedWritableCustomFieldRequestFilterLogic", value)
+	// go-netbox: accept values this client does not know. Newer NetBox releases
+	// add choices (and rename labels); rejecting them would fail the whole
+	// response. IsValid() still reports whether the value is a known one.
+	// See utils/templates/README.md.
+	*v = enumTypeValue
+	return nil
 }
 
 // NewPatchedWritableCustomFieldRequestFilterLogicFromValue returns a pointer to a valid PatchedWritableCustomFieldRequestFilterLogic

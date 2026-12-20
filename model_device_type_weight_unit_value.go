@@ -50,7 +50,12 @@ func (v *DeviceTypeWeightUnitValue) UnmarshalJSON(src []byte) error {
 		}
 	}
 
-	return fmt.Errorf("%+v is not a valid DeviceTypeWeightUnitValue", value)
+	// go-netbox: accept values this client does not know. Newer NetBox releases
+	// add choices (and rename labels); rejecting them would fail the whole
+	// response. IsValid() still reports whether the value is a known one.
+	// See utils/templates/README.md.
+	*v = enumTypeValue
+	return nil
 }
 
 // NewDeviceTypeWeightUnitValueFromValue returns a pointer to a valid DeviceTypeWeightUnitValue

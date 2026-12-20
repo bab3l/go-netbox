@@ -51,3 +51,50 @@ jobs:
         with:
           version: latest
           args: --timeout=5m
+
+  generation-tooling:
+    # Unit tests for the generation inputs (fix-spec.py, check-generated.py) and
+    # the rules every generation must satisfy, checked on the committed code.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: pip install -r utils/requirements-dev.txt
+      - name: Test generation tooling
+        run: python -m pytest -v utils
+      - name: Check generated code
+        run: python utils/check-generated.py
+
+  regenerate:
+    # Regenerates the SDK from the pinned schema, templates and spec fixes, and
+    # fails if the result differs from the committed code. This keeps hand edits
+    # out of generated files and proves every release can be rebuilt.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Setup Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: 'stable'
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install PyYAML
+        run: pip install -r utils/requirements-dev.txt
+      - name: Regenerate
+        run: ./utils/generate_api.sh
+      - name: Compare with committed code
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            git diff --stat
+            echo "::error::Regenerating changed the committed code. Change a generation input (utils/fix-spec.py, utils/templates/, the stored schema) and commit the regenerated output instead of editing generated files."
+            exit 1
+          fi
