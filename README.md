@@ -30,7 +30,7 @@ This SDK tracks NetBox API releases. Use versions aligned to your NetBox deploym
 
 Guidance:
 - Pin a specific tag (e.g., `v0.1.3`) in `go.mod`.
-- Future SDK minors (e.g., `v0.2.x`) will align to newer NetBox series (e.g., `4.2.x`).
+- The minor version names the NetBox series the SDK is generated from (`v0.1.x` from 4.1; the next series, `v0.7.x`, from 4.7). Tolerant decoding lets one series serve a range of NetBox releases; the table above lists what each series is tested against.
 - Breaking API changes will be reflected in a new minor (`v0.y.x`). Patch releases (`x`) are backwards compatible.
 
 ## Regeneration Process
@@ -43,7 +43,7 @@ This SDK is generated from the NetBox OpenAPI specification for a target NetBox 
 - Schema fixes: `utils/fix-spec.py` corrects the NetBox schema before generation (NetBox errata are listed in [ERRATA.md](ERRATA.md))
 - Template overrides: `utils/templates/` changes how the generator writes code, for example to make decoding tolerant ([details](utils/templates/README.md))
 - Checks: `utils/check-generated.py` runs after every generation, and CI regenerates the SDK to confirm the committed code matches the inputs exactly
-- Tagging: create a release tag for the generated SDK (`v0.y.z`) aligned to the NetBox series
+- Tagging: create a release tag for the generated SDK (`v0.y.z`), where `y` is the NetBox minor version it is generated from
 
 Generated files are never edited by hand: every change goes into one of the inputs above, so a regeneration always reproduces the committed code.
 
