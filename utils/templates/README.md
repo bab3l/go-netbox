@@ -6,8 +6,8 @@ v7.14.0). `generate_api.sh` and `generate_api.ps1` pass this directory with
 `--template-dir`, so every regeneration applies them. Never edit the generated
 Go files instead: a regeneration would silently undo the change.
 
-Each override is a verbatim copy of the upstream template with one small,
-commented change. `tolerant-decoding.patch` records exactly what differs from
+Each override is a verbatim copy of the upstream template with small,
+commented changes. `tolerant-decoding.patch` records exactly what differs from
 upstream.
 
 ## Tolerant decoding
@@ -31,11 +31,21 @@ pointers, which does change it.
 `utils/check-generated.py` fails if any generated file still rejects responses,
 which catches an override that was lost or not applied.
 
+## Credentials in debug logs
+
+With `Configuration.Debug` set, the upstream client logs a full dump of every
+request and response, including the `Authorization` header with the API token.
+The `client.mustache` override dumps a copy with `Authorization`,
+`Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` replaced by
+`[REDACTED]`; what is sent and received is unchanged.
+`netbox_debug_test.go` tests this, and `utils/check-generated.py` fails if the
+override is lost.
+
 ## Updating the generator version
 
 1. Extract the new version's templates:
    `docker run --rm -v "$PWD/upstream:/out" openapitools/openapi-generator-cli:<version> author template -g go -o /out`
-2. Copy `model_simple.mustache` and `model_enum.mustache` from `upstream/` over
+2. Copy `client.mustache`, `model_simple.mustache` and `model_enum.mustache` from `upstream/` over
    the files here, and re-apply `tolerant-decoding.patch` (adjusting the
    context if the upstream template moved).
 3. Regenerate the patch with `diff -u` against the new upstream copies, bump
