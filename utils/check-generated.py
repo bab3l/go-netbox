@@ -16,6 +16,7 @@ the client is regenerated from a newer schema:
    overrides, and none may come back.
 4. Always-sent fields: each field fix-spec.py lists in ALWAYS_SERIALIZE is
    written by ToMap unconditionally (the model_simple.mustache override).
+5. Debug logging redacts credentials (the client.mustache override).
 
 Usage: check-generated.py [repo-root]   (default: the parent of this directory)
 """
@@ -30,6 +31,7 @@ import sys
 HAND_WRITTEN = {
     "netbox_version.go",
     "netbox_version_test.go",
+    "netbox_debug_test.go",
 }
 
 def _snake(name: str) -> str:
@@ -112,6 +114,15 @@ def check(root: str) -> list:
             if not hits or any(lines[i - 1].strip().startswith("if ") for i in hits):
                 problems.append(f'{rel}: ToMap must always write "{field}" (x-go-always-serialize '
                                 "not applied?)")
+
+    # Rule 5: debug dumps go through redactCredentials.
+    client = os.path.join(root, "client.go")
+    if os.path.exists(client):
+        with open(client, encoding="utf-8") as f:
+            src = f.read()
+        if "httputil.DumpRequestOut(request," in src or "redactCredentials(request.Header)" not in src:
+            problems.append("client.go: debug logging dumps requests with credentials "
+                            "(client.mustache override in utils/templates/ not applied?)")
 
     return problems
 

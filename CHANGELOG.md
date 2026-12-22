@@ -23,11 +23,15 @@ Details and reasons for each normalisation: [ERRATA.md](ERRATA.md).
 ### Added
 - `MinNetBoxSeries` (`"4.2"`): the oldest NetBox series this SDK supports. `NetBoxVersion` is `"4.7.7"`, `NetBoxSeries` `"4.7"`.
 - Custom fields have the 4.1+ fields `unique`, `related_object_filter` and `display_url`, which the hand-written v0.1.x models lacked.
+- `utils/check-generated.py` also checks always-sent fields and the debug-log redaction.
 - `utils/compare-field-types.py` compares the field types of two generations, to check that type names only change where NetBox changed a field.
 
 ### Removed
 - The hand-written model files in `patches/`. Their one behaviour that mattered (a custom field's `default` is always sent, so it can be cleared with null) is now a schema fix plus a template feature; `check-generated.py` rejects a `patches/` directory.
 - The NetBox 4.1.11 and 4.0.11 schemas (on `release/0.1`).
+
+### Security
+- **`Configuration.Debug` no longer logs credentials.** The debug dump of each request included the `Authorization` header, so the API token was written to the log (CodeQL `go/clear-text-logging`, open since v0.1.0). Credential headers (`Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`, `X-Api-Key`) are now shown as `[REDACTED]`; requests and responses are unchanged. Also fixed in v0.1.8.
 
 ### Fixed
 - Regeneration refreshes the API test scaffolds in `test/`; the generator never overwrites them, so they kept 4.1 signatures.

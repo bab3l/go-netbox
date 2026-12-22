@@ -115,3 +115,13 @@ def test_missing_files_list_is_reported(tmp_path):
 def test_committed_repository_passes():
     """The committed code itself must satisfy every rule."""
     assert check_generated.check(os.path.dirname(_HERE)) == []
+
+
+@pytest.mark.parametrize("client,ok", [
+    ("logged.Header = redactCredentials(request.Header)\ndump, err := httputil.DumpRequestOut(logged, true)\n", True),
+    ("dump, err := httputil.DumpRequestOut(request, true)\n", False),
+])
+def test_debug_dump_must_redact_credentials(tmp_path, client, ok):
+    root = make_repo(tmp_path, {"model_site.go": TOLERANT_MODEL, "client.go": "package netbox\n" + client})
+    problems = check_generated.check(root)
+    assert (problems == []) == ok, problems

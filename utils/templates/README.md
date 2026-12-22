@@ -42,11 +42,21 @@ then always writes them in `ToMap`, as `null` when nil. This replaced the
 hand-written custom-field model files that go-netbox v0.1.x copied over
 generated ones.
 
+## Credentials in debug logs
+
+With `Configuration.Debug` set, the upstream client logs a full dump of every
+request and response, including the `Authorization` header with the API token.
+The `client.mustache` override dumps a copy with `Authorization`,
+`Proxy-Authorization`, `Cookie`, `Set-Cookie` and `X-Api-Key` replaced by
+`[REDACTED]`; what is sent and received is unchanged.
+`netbox_debug_test.go` tests this, and `utils/check-generated.py` fails if the
+override is lost.
+
 ## Updating the generator version
 
 1. Extract the new version's templates:
    `docker run --rm -v "$PWD/upstream:/out" openapitools/openapi-generator-cli:<version> author template -g go -o /out`
-2. Copy `model_simple.mustache` and `model_enum.mustache` from `upstream/` over
+2. Copy `client.mustache`, `model_simple.mustache` and `model_enum.mustache` from `upstream/` over
    the files here, and re-apply `overrides.patch` (adjusting the
    context if the upstream template moved).
 3. Regenerate `overrides.patch` with `diff -u` against the new upstream copies, bump
