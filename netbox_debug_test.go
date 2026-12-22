@@ -6,6 +6,7 @@ package netbox
 
 import (
 	"bytes"
+	"context"
 	"io"
 	"log"
 	"net/http"
@@ -24,7 +25,7 @@ func TestDebugLogRedactsCredentials(t *testing.T) {
 		gotAuth = r.Header.Get("Authorization")
 		b, _ := io.ReadAll(r.Body)
 		gotBody = string(b)
-		http.SetCookie(w, &http.Cookie{Name: "sessionid", Value: "session-secret"})
+		http.SetCookie(w, &http.Cookie{Name: "sessionid", Value: "session-secret", Secure: true, HttpOnly: true, SameSite: http.SameSiteStrictMode})
 		_, _ = io.WriteString(w, `{"ok":true}`)
 	}))
 	defer server.Close()
@@ -36,7 +37,7 @@ func TestDebugLogRedactsCredentials(t *testing.T) {
 	cfg := NewConfiguration()
 	cfg.Debug = true
 	client := NewAPIClient(cfg)
-	req, err := http.NewRequest(http.MethodPost, server.URL, strings.NewReader(`{"name":"x"}`))
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodPost, server.URL, strings.NewReader(`{"name":"x"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
