@@ -2,6 +2,7 @@ package netbox
 
 import (
 	"bufio"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -40,4 +41,19 @@ func TestNetBoxVersionMatchesSpec(t *testing.T) {
 		}
 	}
 	t.Fatal("info.version not found in api/openapi.yaml")
+}
+
+// TestMinNetBoxSeriesIsNotNewer checks that the supported range is not empty.
+func TestMinNetBoxSeriesIsNotNewer(t *testing.T) {
+	parse := func(series string) (major, minor int) {
+		if _, err := fmt.Sscanf(series, "%d.%d", &major, &minor); err != nil {
+			t.Fatalf("series %q: %v", series, err)
+		}
+		return major, minor
+	}
+	minMajor, minMinor := parse(MinNetBoxSeries)
+	major, minor := parse(NetBoxSeries)
+	if minMajor > major || (minMajor == major && minMinor > minor) {
+		t.Fatalf("MinNetBoxSeries %q is newer than NetBoxSeries %q", MinNetBoxSeries, NetBoxSeries)
+	}
 }

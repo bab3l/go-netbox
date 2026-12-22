@@ -6,6 +6,8 @@ Run from the repository root:  python3 -m pytest utils
 import importlib.util
 import os
 
+import pytest
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("check_generated", os.path.join(_HERE, "check-generated.py"))
 check_generated = importlib.util.module_from_spec(_spec)
@@ -71,12 +73,38 @@ def test_unlisted_go_file_is_reported(tmp_path):
     assert len(problems) == 1 and problems[0].startswith("helpers.go:")
 
 
-def test_patch_must_be_build_ignored_and_replace_generated_file(tmp_path):
+def test_patches_directory_is_reported(tmp_path):
     root = make_repo(tmp_path, {"model_site.go": TOLERANT_MODEL},
-                     patches={"model_site.go": "package netbox\n", "model_other.go": "//go:build ignore\n"})
+                     patches={"model_site.go": "//go:build ignore\npackage netbox\n"})
     problems = check_generated.check(root)
-    assert any("model_site.go: first line" in p for p in problems)
-    assert any("model_other.go: does not replace" in p for p in problems)
+    assert len(problems) == 1 and problems[0].startswith("patches/:")
+
+
+ALWAYS_SPEC = 'ALWAYS_SERIALIZE = {"WritableCustomFieldRequest": ["default"]}\n'
+
+
+@pytest.mark.parametrize("to_map,ok", [
+    ('\ttoSerialize["default"] = o.Default\n', True),
+    ('\tif o.Default != nil {\n\t\ttoSerialize["default"] = o.Default\n\t}\n', False),
+    ("", False),
+])
+def test_always_serialized_field_must_be_unconditional(tmp_path, to_map, ok):
+    model = TOLERANT_MODEL + "func (o X) ToMap() {\n" + to_map + "}\n"
+    root = make_repo(tmp_path, {"model_writable_custom_field_request.go": model},
+                     generated=["model_writable_custom_field_request.go"])
+    (tmp_path / "utils").mkdir()
+    (tmp_path / "utils" / "fix-spec.py").write_text(ALWAYS_SPEC)
+    problems = check_generated.check(root)
+    assert (problems == []) == ok, problems
+
+
+@pytest.mark.parametrize("name,snake", [
+    ("WritableCustomFieldRequest", "writable_custom_field_request"),
+    ("IPAddressRequest", "ip_address_request"),
+    ("VLANGroup", "vlan_group"),
+])
+def test_snake_matches_generator_file_names(name, snake):
+    assert check_generated._snake(name) == snake
 
 
 def test_missing_files_list_is_reported(tmp_path):

@@ -31,18 +31,357 @@ def _apply_version_patches(data: dict) -> None:
             if "user_count" in group_schema["required"]:
                 group_schema["required"].remove("user_count")
 
+# ---------------------------------------------------------------------------
+# Shape normalisations (NetBox 4.2+)
+#
+# From NetBox 4.2 the schema describes several fields as unions (oneOf). The
+# generator turns every union into a wrapper type and reuses the first wrapper
+# it made for any later union of the same shape, so a prefix's tenant became
+# NullableASNRangeRequestTenant: a name taken from an unrelated model, which
+# moves whenever NetBox adds or reorders models. Each normalisation below
+# replaces a union with the one member a client needs, so field types are plain
+# Go types with stable names.
+# ---------------------------------------------------------------------------
+
+_SCHEMA_REF = "#/components/schemas/"
+
+# Keys of a union that describe the field as a whole and are kept when the
+# union is replaced by one of its members.
+_FIELD_KEYS = ("description", "nullable", "readOnly", "writeOnly", "default", "title")
+
+
+def _ref_name(member: dict):
+    """The component name a union member refers to, directly or through a
+    single-element allOf (the form NetBox uses for nullable references)."""
+    if "$ref" in member:
+        ref = member["$ref"]
+    elif len(member.get("allOf", [])) == 1 and "$ref" in member["allOf"][0]:
+        ref = member["allOf"][0]["$ref"]
+    else:
+        return None
+    return ref[len(_SCHEMA_REF):] if ref.startswith(_SCHEMA_REF) else None
+
+
+def _replace_union(node: dict, member: dict) -> None:
+    """Replace the union in node with member, keeping node's field-level keys.
+    The field is nullable if the union or the chosen member is."""
+    kept = {k: node[k] for k in _FIELD_KEYS if k in node}
+    nullable = node.get("nullable") or member.get("nullable")
+    node.clear()
+    node.update({k: v for k, v in member.items() if k != "nullable"})
+    node.update(kept)
+    if nullable:
+        node["nullable"] = True
+
+
+def _is_reference_union(members: list) -> bool:
+    """oneOf[integer, <X>Request]: a related object, given by primary key or by
+    a brief object NetBox looks up by its attributes."""
+    if len(members) != 2:
+        return False
+    integer, obj = members
+    return integer.get("type") == "integer" and (_ref_name(obj) or "").endswith("Request")
+
+
+def _is_empty_string_union(members: list) -> bool:
+    """oneOf[<constrained string>, string of length 0]: a string that must match
+    a pattern or format, or be empty."""
+    if len(members) != 2:
+        return False
+    value, empty = members
+    return (value.get("type") == "string" and empty.get("type") == "string"
+            and empty.get("maxLength") == 0 and len(empty) == 2)
+
+
+def _normalize_unions(node) -> None:
+    """Collapse the union shapes NetBox uses for fields, recursively.
+
+    - Reference fields, oneOf[integer, Brief<X>Request], become the integer:
+      a 64-bit primary key. Every NetBox release accepts a primary key for a
+      related object, while the brief-object form is resolved by attributes
+      such as name, which can be ambiguous.
+    - Constrained-or-empty strings, oneOf[string with pattern or format,
+      string of length 0], become a plain string with the same maximum length.
+      The pattern is dropped: the generator would emit it as a validate tag
+      that wrongly calls the allowed empty string invalid.
+    """
+    if isinstance(node, list):
+        for item in node:
+            _normalize_unions(item)
+        return
+    if not isinstance(node, dict):
+        return
+    members = node.get("oneOf")
+    if isinstance(members, list):
+        if _is_reference_union(members):
+            _replace_union(node, {"type": "integer", "format": "int64"})
+        elif _is_empty_string_union(members):
+            value = {k: v for k, v in members[0].items() if k != "pattern"}
+            _replace_union(node, value)
+    for value in node.values():
+        _normalize_unions(value)
+
+
+def _single_object_writes(data: dict) -> None:
+    """Describe list-endpoint POSTs as single-object creates.
+
+    From NetBox 4.2 the POST body of a list endpoint is oneOf[object, array of
+    objects], and its 400 response oneOf[field errors, bulk-operation error].
+    The SDK creates one object per call (bulk updates and deletes keep their
+    own array-bodied PUT, PATCH and DELETE operations), so the body becomes the
+    object and the error the field-error map, as in NetBox 4.1.
+    """
+    for operations in data.get("paths", {}).values():
+        post = operations.get("post") if isinstance(operations, dict) else None
+        if not post:
+            continue
+        body = post.get("requestBody", {}).get("content", {}).get("application/json", {})
+        members = body.get("schema", {}).get("oneOf")
+        if (isinstance(members, list) and len(members) == 2 and "$ref" in members[0]
+                and members[1].get("type") == "array"
+                and members[1].get("items", {}).get("$ref") == members[0]["$ref"]):
+            body["schema"] = members[0]
+        error = (post.get("responses", {}).get("400", {}).get("content", {})
+                 .get("application/json", {}).get("schema", {}))
+        members = error.get("oneOf")
+        if (isinstance(members, list) and len(members) == 2 and members[0].get("type") == "object"
+                and members[1].get("$ref", "").endswith("/BulkOperationError")):
+            error.clear()
+            error.update(members[0])
+
+
+def _referenced_schemas(data: dict) -> set:
+    """Names of the component schemas reachable from the paths."""
+    schemas = data.get("components", {}).get("schemas", {})
+    seen, pending = set(), []
+
+    def collect(node):
+        if isinstance(node, dict):
+            ref = node.get("$ref")
+            if isinstance(ref, str) and ref.startswith(_SCHEMA_REF):
+                pending.append(ref[len(_SCHEMA_REF):])
+            for value in node.values():
+                collect(value)
+        elif isinstance(node, list):
+            for item in node:
+                collect(item)
+
+    collect(data.get("paths", {}))
+    while pending:
+        name = pending.pop()
+        if name not in seen and name in schemas:
+            seen.add(name)
+            collect(schemas[name])
+    return seen
+
+
+def _drop_unused_brief_requests(data: dict) -> None:
+    """Remove Brief<X>Request schemas nothing refers to any more.
+
+    They describe the brief-object form of a reference, which
+    _normalize_unions replaces with a primary key; left in, they would become
+    models that no request uses. Only these schemas are removed: anything else
+    unreferenced is kept, as NetBox defines it.
+    """
+    schemas = data.get("components", {}).get("schemas", {})
+    used = _referenced_schemas(data)
+    for name in [n for n in schemas if n.startswith("Brief") and n.endswith("Request") and n not in used]:
+        del schemas[name]
+
+
+def _normalize_info_version(data: dict) -> None:
+    """Drop the netbox-docker suffix from info.version.
+
+    Schemas fetched from a netbox-docker container report e.g.
+    "4.7.7-Docker-5.1.2 (4.7)"; the SDK is generated from NetBox, not from the
+    container, so this becomes "4.7.7 (4.7)".
+    """
+    info = data.get("info", {})
+    version = info.get("version")
+    if isinstance(version, str) and "-Docker-" in version:
+        release, _, rest = version.partition("-Docker-")
+        series = rest.partition(" ")[2]
+        info["version"] = f"{release} {series}".strip()
+
+
+_VARIANT_PREFIXES = ("Patched", "Bulk", "Writable", "Brief")
+
+
+def _model_base(name: str) -> str:
+    """The model a schema is a variant of: PatchedBulkPrefixRequest,
+    WritablePrefixRequest, BriefPrefix and Prefix all give Prefix. NetBox
+    before 4.7 called the full device and virtual machine models
+    DeviceWithConfigContext and VirtualMachineWithConfigContext; those give
+    Device and VirtualMachine, so enum names do not change between releases."""
+    stripped = True
+    while stripped:
+        stripped = False
+        for prefix in _VARIANT_PREFIXES:
+            if name.startswith(prefix) and len(name) > len(prefix) and name[len(prefix)].isupper():
+                name, stripped = name[len(prefix):], True
+    if name.endswith("Request") and name != "Request":
+        name = name[:-len("Request")]
+    if name.endswith("WithConfigContext") and name != "WithConfigContext":
+        name = name[:-len("WithConfigContext")]
+    return name
+
+
+def _pascal(field: str) -> str:
+    """distance_unit -> DistanceUnit, as the generator names fields."""
+    return "".join(part[:1].upper() + part[1:] for part in field.split("_") if part)
+
+
+def _enum_slot(prop):
+    """Where a property holds a choice enum, as (container, key): a request
+    field (the property itself), a response field ({value, label}: its value),
+    or a list of choices (its items). None for any other property."""
+    if not isinstance(prop, dict):
+        return None
+    if "enum" in prop and prop.get("type") in ("string", "integer"):
+        return prop, None
+    if prop.get("type") == "object":
+        value = (prop.get("properties") or {}).get("value")
+        if isinstance(value, dict) and "enum" in value and value.get("type") in ("string", "integer"):
+            return prop["properties"], "value"
+    if prop.get("type") == "array":
+        items = prop.get("items")
+        if isinstance(items, dict) and "enum" in items and items.get("type") in ("string", "integer"):
+            return prop, "items"
+    return None
+
+
+def _hoist_choice_enums(data: dict) -> None:
+    """Give each choice field one shared, predictably named enum type.
+
+    NetBox repeats a field's choices inline in every variant of its model
+    (Prefix, PrefixRequest, WritablePrefixRequest, PatchedWritablePrefixRequest,
+    BulkPrefixRequest, ...). The generator would make an enum type per copy, or,
+    reusing identical copies, name the shared type after whichever schema came
+    first: WritableWirelessLinkRequest.status became BulkCableRequestStatus.
+
+    Here each (model, field) gets one component schema, <Model><Field>Value
+    (PrefixStatusValue), used by every variant's request field, response
+    value and choice list. The variants differ at most in whether the blank
+    choice "" is listed, so the type lists every value any variant allows, in
+    first-seen order. Enum types decode values they do not list (see
+    utils/templates/README.md), so a wider list never rejects a response.
+    """
+    schemas = data.get("components", {}).get("schemas", {})
+    groups = {}
+    for name in sorted(schemas):
+        for field, prop in sorted((schemas[name].get("properties") or {}).items()):
+            slot = _enum_slot(prop)
+            if slot is not None:
+                groups.setdefault((_model_base(name), field), []).append(slot)
+
+    for (model, field), slots in sorted(groups.items()):
+        enums = [container[key] if key else container for container, key in slots]
+        if len({e["type"] for e in enums}) != 1:
+            continue  # mixed types: leave each copy as NetBox defines it
+        target = model + _pascal(field) + "Value"
+        if target in schemas:
+            raise ValueError(f"fix-spec: enum name {target} for {model}.{field} is already a schema")
+        values = []
+        for e in enums:
+            values.extend(v for v in e["enum"] if v is not None and v not in values)
+        hoisted = {"type": enums[0]["type"], "enum": values}
+        described = next((e for e in enums if "description" in e), None)
+        if described:
+            hoisted["description"] = described["description"]
+        schemas[target] = hoisted
+
+        ref = {"$ref": _SCHEMA_REF + target}
+        for container, key in slots:
+            if key:
+                # Response value or list items: the nullability, if any, is on
+                # the enclosing property.
+                container[key] = dict(ref)
+                continue
+            kept = {k: container[k] for k in ("description", "readOnly", "writeOnly") if k in container}
+            nullable = container.get("nullable") or None in container["enum"]
+            container.clear()
+            if nullable:
+                container.update({"allOf": [dict(ref)], "nullable": True})
+            else:
+                container.update(ref)
+            container.update(kept)
+
+
+def _strip_titles(data: dict) -> None:
+    """Remove "title" below the top level of each component schema, and from
+    operation parameters.
+
+    Titles are display text, but the generator names inline enums after them
+    and numbers the clashes (AuthenticationType1 ... AuthenticationType8, or
+    RackFace and RackFace1 for the face and face__n filters), so a type's name
+    would depend on schema order. Without titles, inline types are named after
+    their schema and field, or operation and parameter.
+    """
+    def strip(node):
+        if isinstance(node, dict):
+            node.pop("title", None)
+            for value in node.values():
+                strip(value)
+        elif isinstance(node, list):
+            for item in node:
+                strip(item)
+
+    for schema in data.get("components", {}).get("schemas", {}).values():
+        if isinstance(schema, dict):
+            for key, value in schema.items():
+                if key != "title":
+                    strip(value)
+    for operations in data.get("paths", {}).values():
+        if isinstance(operations, dict):
+            for operation in operations.values():
+                if isinstance(operation, dict):
+                    strip(operation.get("parameters", []))
+
+
+# Fields the request models always send, even when nil (encoded as null): the
+# only way to clear them. Read by the model_simple.mustache override as the
+# x-go-always-serialize extension.
+ALWAYS_SERIALIZE = {
+    # A custom field's default is cleared by sending "default": null.
+    "CustomFieldRequest": ["default"],
+    "WritableCustomFieldRequest": ["default"],
+    "PatchedWritableCustomFieldRequest": ["default"],
+}
+
+
+def _mark_always_serialize(data: dict) -> None:
+    schemas = data.get("components", {}).get("schemas", {})
+    for name, fields in ALWAYS_SERIALIZE.items():
+        for field in fields:
+            prop = schemas.get(name, {}).get("properties", {}).get(field)
+            if prop is not None:
+                prop["x-go-always-serialize"] = True
+
+
 SPEC_PATH = '../api/openapi.yaml'
 
 
 def transform(data: dict) -> None:
     """Apply all go-netbox fixes to a loaded NetBox OpenAPI document, in place.
 
-    The order matters: version-specific errata first, then the generic schema
-    fixes, then the Device/DeviceWithConfigContext merge. Kept as a function so
+    The order matters: version-specific errata first, then the shape
+    normalisations, then the generic schema fixes, then the
+    Device/DeviceWithConfigContext merge (a no-op from NetBox 4.2, whose schema
+    already calls it Device). Kept as a function so
     utils/test_fix_spec.py can exercise each fix on small synthetic schemas.
     """
     # Apply version-specific patches first (if any)
     _apply_version_patches(data)
+
+    # Shape normalisations, before the per-field fixes below see the fields.
+    _normalize_info_version(data)
+    _normalize_unions(data.get("components", {}).get("schemas", {}))
+    _normalize_unions(data.get("paths", {}))
+    _single_object_writes(data)
+    _drop_unused_brief_requests(data)
+    _strip_titles(data)
+    _hoist_choice_enums(data)
+    _mark_always_serialize(data)
 
     # Traverse schemas
     if 'components' in data and 'schemas' in data['components']:

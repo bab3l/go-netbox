@@ -1,14 +1,30 @@
 --- upstream/model_simple.mustache
 +++ utils/templates/model_simple.mustache
-@@ -406,13 +406,13 @@
+@@ -311,9 +311,15 @@
+ 	{{#isNullable}}
+ 	{{#vendorExtensions.x-golang-is-container}}
+ 	{{! support for container fields is not ideal at this point because of lack of Nullable* types}}
++	{{! go-netbox: x-go-always-serialize (set by utils/fix-spec.py) sends the field even when nil, as null, which is how NetBox clears it.}}
++	{{#vendorExtensions.x-go-always-serialize}}
++	toSerialize["{{{baseName}}}"] = o.{{name}}
++	{{/vendorExtensions.x-go-always-serialize}}
++	{{^vendorExtensions.x-go-always-serialize}}
+ 	if o.{{name}} != nil {
+ 		toSerialize["{{{baseName}}}"] = o.{{name}}
+ 	}
++	{{/vendorExtensions.x-go-always-serialize}}
+ 	{{/vendorExtensions.x-golang-is-container}}
+ 	{{^vendorExtensions.x-golang-is-container}}
+ 	{{#required}}
+@@ -406,13 +412,13 @@
  				defaultValueApplied = true
  			}
  		}
 -		if value, exists := allProperties[requiredProperty]; !exists || value == ""{
- 		{{/useDefaultValuesForRequiredVars}}
+-		{{/useDefaultValuesForRequiredVars}}
 -		{{^useDefaultValuesForRequiredVars}}
 -		if _, exists := allProperties[requiredProperty]; !exists {
--		{{/useDefaultValuesForRequiredVars}}
+ 		{{/useDefaultValuesForRequiredVars}}
 -			return fmt.Errorf("no value given for required property %v", requiredProperty)
 -		}
 +		// go-netbox: a required property that is still missing is tolerated, not
