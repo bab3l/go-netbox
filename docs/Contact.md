@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
-**Group** | Pointer to [**NullableBriefContactGroup**](BriefContactGroup.md) |  | [optional] 
+**Groups** | Pointer to [**[]BriefContactGroup**](BriefContactGroup.md) |  | [optional] 
 **Name** | **string** |  | 
-**Title** | Pointer to **string** |  | [optional] 
 **Phone** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
 **Address** | Pointer to **string** |  | [optional] 
 **Link** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewContact
 
-`func NewContact(id int32, url string, display string, name string, ) *Contact`
+`func NewContact(id int64, url string, display string, name string, ) *Contact`
 
 NewContact instantiates a new Contact object
 This constructor will assign default values to properties that have it defined,
@@ -43,20 +43,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Contact) GetId() int32`
+`func (o *Contact) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Contact) GetIdOk() (*int32, bool)`
+`func (o *Contact) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Contact) SetId(v int32)`
+`func (o *Contact) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -126,41 +126,31 @@ and a boolean to check if the value has been set.
 SetDisplay sets Display field to given value.
 
 
-### GetGroup
+### GetGroups
 
-`func (o *Contact) GetGroup() BriefContactGroup`
+`func (o *Contact) GetGroups() []BriefContactGroup`
 
-GetGroup returns the Group field if non-nil, zero value otherwise.
+GetGroups returns the Groups field if non-nil, zero value otherwise.
 
-### GetGroupOk
+### GetGroupsOk
 
-`func (o *Contact) GetGroupOk() (*BriefContactGroup, bool)`
+`func (o *Contact) GetGroupsOk() (*[]BriefContactGroup, bool)`
 
-GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
+GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetGroup
+### SetGroups
 
-`func (o *Contact) SetGroup(v BriefContactGroup)`
+`func (o *Contact) SetGroups(v []BriefContactGroup)`
 
-SetGroup sets Group field to given value.
+SetGroups sets Groups field to given value.
 
-### HasGroup
+### HasGroups
 
-`func (o *Contact) HasGroup() bool`
+`func (o *Contact) HasGroups() bool`
 
-HasGroup returns a boolean if a field has been set.
+HasGroups returns a boolean if a field has been set.
 
-### SetGroupNil
-
-`func (o *Contact) SetGroupNil(b bool)`
-
- SetGroupNil sets the value for Group to be an explicit nil
-
-### UnsetGroup
-`func (o *Contact) UnsetGroup()`
-
-UnsetGroup ensures that no value is present for Group, not even an explicit nil
 ### GetName
 
 `func (o *Contact) GetName() string`
@@ -180,31 +170,6 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
-
-### GetTitle
-
-`func (o *Contact) GetTitle() string`
-
-GetTitle returns the Title field if non-nil, zero value otherwise.
-
-### GetTitleOk
-
-`func (o *Contact) GetTitleOk() (*string, bool)`
-
-GetTitleOk returns a tuple with the Title field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTitle
-
-`func (o *Contact) SetTitle(v string)`
-
-SetTitle sets Title field to given value.
-
-### HasTitle
-
-`func (o *Contact) HasTitle() bool`
-
-HasTitle returns a boolean if a field has been set.
 
 ### GetPhone
 
@@ -331,6 +296,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *Contact) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *Contact) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *Contact) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *Contact) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *Contact) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Contact) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *Contact) GetComments() string`

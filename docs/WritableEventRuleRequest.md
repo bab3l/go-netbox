@@ -7,20 +7,21 @@ Name | Type | Description | Notes
 **ObjectTypes** | **[]string** |  | 
 **Name** | **string** |  | 
 **Enabled** | Pointer to **bool** |  | [optional] 
-**EventTypes** | [**[]EventRuleEventTypesInner**](EventRuleEventTypesInner.md) | The types of event which will trigger this rule. | 
+**EventTypes** | [**[]EventRuleEventTypesValue**](EventRuleEventTypesValue.md) | The types of event which will trigger this rule. | 
 **Conditions** | Pointer to **interface{}** | A set of conditions which determine whether the event will be generated. | [optional] 
-**ActionType** | Pointer to [**EventRuleActionTypeValue**](EventRuleActionTypeValue.md) |  | [optional] 
-**ActionObjectType** | **string** |  | 
+**ActionType** | [**EventRuleActionTypeValue**](EventRuleActionTypeValue.md) |  | 
+**ActionObjectType** | Pointer to **NullableString** |  | [optional] 
 **ActionObjectId** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 
 ## Methods
 
 ### NewWritableEventRuleRequest
 
-`func NewWritableEventRuleRequest(objectTypes []string, name string, eventTypes []EventRuleEventTypesInner, actionObjectType string, ) *WritableEventRuleRequest`
+`func NewWritableEventRuleRequest(objectTypes []string, name string, eventTypes []EventRuleEventTypesValue, actionType EventRuleActionTypeValue, ) *WritableEventRuleRequest`
 
 NewWritableEventRuleRequest instantiates a new WritableEventRuleRequest object
 This constructor will assign default values to properties that have it defined,
@@ -102,20 +103,20 @@ HasEnabled returns a boolean if a field has been set.
 
 ### GetEventTypes
 
-`func (o *WritableEventRuleRequest) GetEventTypes() []EventRuleEventTypesInner`
+`func (o *WritableEventRuleRequest) GetEventTypes() []EventRuleEventTypesValue`
 
 GetEventTypes returns the EventTypes field if non-nil, zero value otherwise.
 
 ### GetEventTypesOk
 
-`func (o *WritableEventRuleRequest) GetEventTypesOk() (*[]EventRuleEventTypesInner, bool)`
+`func (o *WritableEventRuleRequest) GetEventTypesOk() (*[]EventRuleEventTypesValue, bool)`
 
 GetEventTypesOk returns a tuple with the EventTypes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEventTypes
 
-`func (o *WritableEventRuleRequest) SetEventTypes(v []EventRuleEventTypesInner)`
+`func (o *WritableEventRuleRequest) SetEventTypes(v []EventRuleEventTypesValue)`
 
 SetEventTypes sets EventTypes field to given value.
 
@@ -174,11 +175,6 @@ and a boolean to check if the value has been set.
 
 SetActionType sets ActionType field to given value.
 
-### HasActionType
-
-`func (o *WritableEventRuleRequest) HasActionType() bool`
-
-HasActionType returns a boolean if a field has been set.
 
 ### GetActionObjectType
 
@@ -199,7 +195,22 @@ and a boolean to check if the value has been set.
 
 SetActionObjectType sets ActionObjectType field to given value.
 
+### HasActionObjectType
 
+`func (o *WritableEventRuleRequest) HasActionObjectType() bool`
+
+HasActionObjectType returns a boolean if a field has been set.
+
+### SetActionObjectTypeNil
+
+`func (o *WritableEventRuleRequest) SetActionObjectTypeNil(b bool)`
+
+ SetActionObjectTypeNil sets the value for ActionObjectType to be an explicit nil
+
+### UnsetActionObjectType
+`func (o *WritableEventRuleRequest) UnsetActionObjectType()`
+
+UnsetActionObjectType ensures that no value is present for ActionObjectType, not even an explicit nil
 ### GetActionObjectId
 
 `func (o *WritableEventRuleRequest) GetActionObjectId() int64`
@@ -285,6 +296,41 @@ SetCustomFields sets CustomFields field to given value.
 
 HasCustomFields returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableEventRuleRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableEventRuleRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableEventRuleRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableEventRuleRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableEventRuleRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableEventRuleRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *WritableEventRuleRequest) GetTags() []NestedTagRequest`

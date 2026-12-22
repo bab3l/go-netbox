@@ -4,19 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PowerPanel** | [**BriefPowerPanelRequest**](BriefPowerPanelRequest.md) |  | 
-**Rack** | Pointer to [**NullableBriefRackRequest**](BriefRackRequest.md) |  | [optional] 
+**PowerPanel** | **int64** |  | 
+**Rack** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
-**Status** | Pointer to [**PatchedWritablePowerFeedRequestStatus**](PatchedWritablePowerFeedRequestStatus.md) |  | [optional] 
-**Type** | Pointer to [**PatchedWritablePowerFeedRequestType**](PatchedWritablePowerFeedRequestType.md) |  | [optional] 
-**Supply** | Pointer to [**PatchedWritablePowerFeedRequestSupply**](PatchedWritablePowerFeedRequestSupply.md) |  | [optional] 
-**Phase** | Pointer to [**PatchedWritablePowerFeedRequestPhase**](PatchedWritablePowerFeedRequestPhase.md) |  | [optional] 
+**Status** | Pointer to [**PowerFeedStatusValue**](PowerFeedStatusValue.md) |  | [optional] 
+**Type** | Pointer to [**PowerFeedTypeValue**](PowerFeedTypeValue.md) |  | [optional] 
+**Supply** | Pointer to [**PowerFeedSupplyValue**](PowerFeedSupplyValue.md) |  | [optional] 
+**Phase** | Pointer to [**PowerFeedPhaseValue**](PowerFeedPhaseValue.md) |  | [optional] 
 **Voltage** | Pointer to **int32** |  | [optional] 
 **Amperage** | Pointer to **int32** |  | [optional] 
 **MaxUtilization** | Pointer to **int32** | Maximum permissible draw (percentage) | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -25,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewWritablePowerFeedRequest
 
-`func NewWritablePowerFeedRequest(powerPanel BriefPowerPanelRequest, name string, ) *WritablePowerFeedRequest`
+`func NewWritablePowerFeedRequest(powerPanel int64, name string, ) *WritablePowerFeedRequest`
 
 NewWritablePowerFeedRequest instantiates a new WritablePowerFeedRequest object
 This constructor will assign default values to properties that have it defined,
@@ -42,40 +43,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetPowerPanel
 
-`func (o *WritablePowerFeedRequest) GetPowerPanel() BriefPowerPanelRequest`
+`func (o *WritablePowerFeedRequest) GetPowerPanel() int64`
 
 GetPowerPanel returns the PowerPanel field if non-nil, zero value otherwise.
 
 ### GetPowerPanelOk
 
-`func (o *WritablePowerFeedRequest) GetPowerPanelOk() (*BriefPowerPanelRequest, bool)`
+`func (o *WritablePowerFeedRequest) GetPowerPanelOk() (*int64, bool)`
 
 GetPowerPanelOk returns a tuple with the PowerPanel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerPanel
 
-`func (o *WritablePowerFeedRequest) SetPowerPanel(v BriefPowerPanelRequest)`
+`func (o *WritablePowerFeedRequest) SetPowerPanel(v int64)`
 
 SetPowerPanel sets PowerPanel field to given value.
 
 
 ### GetRack
 
-`func (o *WritablePowerFeedRequest) GetRack() BriefRackRequest`
+`func (o *WritablePowerFeedRequest) GetRack() int64`
 
 GetRack returns the Rack field if non-nil, zero value otherwise.
 
 ### GetRackOk
 
-`func (o *WritablePowerFeedRequest) GetRackOk() (*BriefRackRequest, bool)`
+`func (o *WritablePowerFeedRequest) GetRackOk() (*int64, bool)`
 
 GetRackOk returns a tuple with the Rack field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRack
 
-`func (o *WritablePowerFeedRequest) SetRack(v BriefRackRequest)`
+`func (o *WritablePowerFeedRequest) SetRack(v int64)`
 
 SetRack sets Rack field to given value.
 
@@ -117,20 +118,20 @@ SetName sets Name field to given value.
 
 ### GetStatus
 
-`func (o *WritablePowerFeedRequest) GetStatus() PatchedWritablePowerFeedRequestStatus`
+`func (o *WritablePowerFeedRequest) GetStatus() PowerFeedStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritablePowerFeedRequest) GetStatusOk() (*PatchedWritablePowerFeedRequestStatus, bool)`
+`func (o *WritablePowerFeedRequest) GetStatusOk() (*PowerFeedStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritablePowerFeedRequest) SetStatus(v PatchedWritablePowerFeedRequestStatus)`
+`func (o *WritablePowerFeedRequest) SetStatus(v PowerFeedStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -142,20 +143,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *WritablePowerFeedRequest) GetType() PatchedWritablePowerFeedRequestType`
+`func (o *WritablePowerFeedRequest) GetType() PowerFeedTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *WritablePowerFeedRequest) GetTypeOk() (*PatchedWritablePowerFeedRequestType, bool)`
+`func (o *WritablePowerFeedRequest) GetTypeOk() (*PowerFeedTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *WritablePowerFeedRequest) SetType(v PatchedWritablePowerFeedRequestType)`
+`func (o *WritablePowerFeedRequest) SetType(v PowerFeedTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -167,20 +168,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetSupply
 
-`func (o *WritablePowerFeedRequest) GetSupply() PatchedWritablePowerFeedRequestSupply`
+`func (o *WritablePowerFeedRequest) GetSupply() PowerFeedSupplyValue`
 
 GetSupply returns the Supply field if non-nil, zero value otherwise.
 
 ### GetSupplyOk
 
-`func (o *WritablePowerFeedRequest) GetSupplyOk() (*PatchedWritablePowerFeedRequestSupply, bool)`
+`func (o *WritablePowerFeedRequest) GetSupplyOk() (*PowerFeedSupplyValue, bool)`
 
 GetSupplyOk returns a tuple with the Supply field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSupply
 
-`func (o *WritablePowerFeedRequest) SetSupply(v PatchedWritablePowerFeedRequestSupply)`
+`func (o *WritablePowerFeedRequest) SetSupply(v PowerFeedSupplyValue)`
 
 SetSupply sets Supply field to given value.
 
@@ -192,20 +193,20 @@ HasSupply returns a boolean if a field has been set.
 
 ### GetPhase
 
-`func (o *WritablePowerFeedRequest) GetPhase() PatchedWritablePowerFeedRequestPhase`
+`func (o *WritablePowerFeedRequest) GetPhase() PowerFeedPhaseValue`
 
 GetPhase returns the Phase field if non-nil, zero value otherwise.
 
 ### GetPhaseOk
 
-`func (o *WritablePowerFeedRequest) GetPhaseOk() (*PatchedWritablePowerFeedRequestPhase, bool)`
+`func (o *WritablePowerFeedRequest) GetPhaseOk() (*PowerFeedPhaseValue, bool)`
 
 GetPhaseOk returns a tuple with the Phase field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPhase
 
-`func (o *WritablePowerFeedRequest) SetPhase(v PatchedWritablePowerFeedRequestPhase)`
+`func (o *WritablePowerFeedRequest) SetPhase(v PowerFeedPhaseValue)`
 
 SetPhase sets Phase field to given value.
 
@@ -342,20 +343,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetTenant
 
-`func (o *WritablePowerFeedRequest) GetTenant() BriefTenantRequest`
+`func (o *WritablePowerFeedRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritablePowerFeedRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritablePowerFeedRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritablePowerFeedRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritablePowerFeedRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -375,6 +376,41 @@ HasTenant returns a boolean if a field has been set.
 `func (o *WritablePowerFeedRequest) UnsetTenant()`
 
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
+### GetOwner
+
+`func (o *WritablePowerFeedRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritablePowerFeedRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritablePowerFeedRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritablePowerFeedRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritablePowerFeedRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritablePowerFeedRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritablePowerFeedRequest) GetComments() string`

@@ -8,8 +8,9 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **Version** | [**IKEPolicyVersionValue**](IKEPolicyVersionValue.md) |  | 
 **Mode** | Pointer to [**IKEPolicyModeValue**](IKEPolicyModeValue.md) |  | [optional] 
-**Proposals** | Pointer to **[]int32** |  | [optional] 
+**Proposals** | Pointer to **[]int64** |  | [optional] 
 **PresharedKey** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -125,20 +126,20 @@ HasMode returns a boolean if a field has been set.
 
 ### GetProposals
 
-`func (o *IKEPolicyRequest) GetProposals() []int32`
+`func (o *IKEPolicyRequest) GetProposals() []int64`
 
 GetProposals returns the Proposals field if non-nil, zero value otherwise.
 
 ### GetProposalsOk
 
-`func (o *IKEPolicyRequest) GetProposalsOk() (*[]int32, bool)`
+`func (o *IKEPolicyRequest) GetProposalsOk() (*[]int64, bool)`
 
 GetProposalsOk returns a tuple with the Proposals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProposals
 
-`func (o *IKEPolicyRequest) SetProposals(v []int32)`
+`func (o *IKEPolicyRequest) SetProposals(v []int64)`
 
 SetProposals sets Proposals field to given value.
 
@@ -173,6 +174,41 @@ SetPresharedKey sets PresharedKey field to given value.
 
 HasPresharedKey returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *IKEPolicyRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IKEPolicyRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IKEPolicyRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IKEPolicyRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IKEPolicyRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IKEPolicyRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IKEPolicyRequest) GetComments() string`

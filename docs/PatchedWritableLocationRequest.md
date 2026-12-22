@@ -6,14 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Slug** | Pointer to **string** |  | [optional] 
-**Site** | Pointer to [**BriefSiteRequest**](BriefSiteRequest.md) |  | [optional] 
-**Parent** | Pointer to **NullableInt32** |  | [optional] 
+**Site** | Pointer to **int64** |  | [optional] 
+**Parent** | Pointer to **NullableInt64** |  | [optional] 
 **Status** | Pointer to [**LocationStatusValue**](LocationStatusValue.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
 **Facility** | Pointer to **string** | Local facility ID or description | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
+**Comments** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
@@ -86,20 +88,20 @@ HasSlug returns a boolean if a field has been set.
 
 ### GetSite
 
-`func (o *PatchedWritableLocationRequest) GetSite() BriefSiteRequest`
+`func (o *PatchedWritableLocationRequest) GetSite() int64`
 
 GetSite returns the Site field if non-nil, zero value otherwise.
 
 ### GetSiteOk
 
-`func (o *PatchedWritableLocationRequest) GetSiteOk() (*BriefSiteRequest, bool)`
+`func (o *PatchedWritableLocationRequest) GetSiteOk() (*int64, bool)`
 
 GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSite
 
-`func (o *PatchedWritableLocationRequest) SetSite(v BriefSiteRequest)`
+`func (o *PatchedWritableLocationRequest) SetSite(v int64)`
 
 SetSite sets Site field to given value.
 
@@ -111,20 +113,20 @@ HasSite returns a boolean if a field has been set.
 
 ### GetParent
 
-`func (o *PatchedWritableLocationRequest) GetParent() int32`
+`func (o *PatchedWritableLocationRequest) GetParent() int64`
 
 GetParent returns the Parent field if non-nil, zero value otherwise.
 
 ### GetParentOk
 
-`func (o *PatchedWritableLocationRequest) GetParentOk() (*int32, bool)`
+`func (o *PatchedWritableLocationRequest) GetParentOk() (*int64, bool)`
 
 GetParentOk returns a tuple with the Parent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParent
 
-`func (o *PatchedWritableLocationRequest) SetParent(v int32)`
+`func (o *PatchedWritableLocationRequest) SetParent(v int64)`
 
 SetParent sets Parent field to given value.
 
@@ -171,20 +173,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetTenant
 
-`func (o *PatchedWritableLocationRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedWritableLocationRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedWritableLocationRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedWritableLocationRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedWritableLocationRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedWritableLocationRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -303,6 +305,66 @@ SetCustomFields sets CustomFields field to given value.
 `func (o *PatchedWritableLocationRequest) HasCustomFields() bool`
 
 HasCustomFields returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *PatchedWritableLocationRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableLocationRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableLocationRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableLocationRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableLocationRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableLocationRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+### GetComments
+
+`func (o *PatchedWritableLocationRequest) GetComments() string`
+
+GetComments returns the Comments field if non-nil, zero value otherwise.
+
+### GetCommentsOk
+
+`func (o *PatchedWritableLocationRequest) GetCommentsOk() (*string, bool)`
+
+GetCommentsOk returns a tuple with the Comments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComments
+
+`func (o *PatchedWritableLocationRequest) SetComments(v string)`
+
+SetComments sets Comments field to given value.
+
+### HasComments
+
+`func (o *PatchedWritableLocationRequest) HasComments() bool`
+
+HasComments returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

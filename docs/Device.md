@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -25,6 +25,7 @@ Name | Type | Description | Notes
 **ParentDevice** | [**NullableNestedDevice**](NestedDevice.md) |  | [readonly] 
 **Status** | Pointer to [**DeviceStatus**](DeviceStatus.md) |  | [optional] 
 **Airflow** | Pointer to [**DeviceAirflow**](DeviceAirflow.md) |  | [optional] 
+**CoolingMethod** | Pointer to [**NullableDeviceCoolingMethod**](DeviceCoolingMethod.md) |  | [optional] 
 **PrimaryIp** | [**NullableBriefIPAddress**](BriefIPAddress.md) |  | [readonly] 
 **PrimaryIp4** | Pointer to [**NullableBriefIPAddress**](BriefIPAddress.md) |  | [optional] 
 **PrimaryIp6** | Pointer to [**NullableBriefIPAddress**](BriefIPAddress.md) |  | [optional] 
@@ -34,30 +35,33 @@ Name | Type | Description | Notes
 **VcPosition** | Pointer to **NullableInt32** |  | [optional] 
 **VcPriority** | Pointer to **NullableInt32** | Virtual chassis master election priority | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **ConfigTemplate** | Pointer to [**NullableBriefConfigTemplate**](BriefConfigTemplate.md) |  | [optional] 
-**ConfigContext** | Pointer to **interface{}** |  | [optional] [readonly] 
+**ConfigContext** | **interface{}** |  | [readonly] 
 **LocalContextData** | Pointer to **interface{}** | Local config context data takes precedence over source contexts in the final rendered config context | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
-**ConsolePortCount** | **int32** |  | [readonly] 
-**ConsoleServerPortCount** | **int32** |  | [readonly] 
-**PowerPortCount** | **int32** |  | [readonly] 
-**PowerOutletCount** | **int32** |  | [readonly] 
-**InterfaceCount** | **int32** |  | [readonly] 
-**FrontPortCount** | **int32** |  | [readonly] 
-**RearPortCount** | **int32** |  | [readonly] 
-**DeviceBayCount** | **int32** |  | [readonly] 
-**ModuleBayCount** | **int32** |  | [readonly] 
-**InventoryItemCount** | **int32** |  | [readonly] 
+**ConsolePortCount** | **int64** |  | [readonly] 
+**ConsoleServerPortCount** | **int64** |  | [readonly] 
+**PowerPortCount** | **int64** |  | [readonly] 
+**PowerOutletCount** | **int64** |  | [readonly] 
+**CoolingIntakeCount** | **int64** |  | [readonly] 
+**CoolingOutflowCount** | **int64** |  | [readonly] 
+**InterfaceCount** | **int64** |  | [readonly] 
+**FrontPortCount** | **int64** |  | [readonly] 
+**RearPortCount** | **int64** |  | [readonly] 
+**DeviceBayCount** | **int64** |  | [readonly] 
+**ModuleBayCount** | **int64** |  | [readonly] 
+**InventoryItemCount** | **int64** |  | [readonly] 
 
 ## Methods
 
 ### NewDevice
 
-`func NewDevice(id int32, url string, display string, deviceType BriefDeviceType, role BriefDeviceRole, site BriefSite, parentDevice NullableNestedDevice, primaryIp NullableBriefIPAddress, consolePortCount int32, consoleServerPortCount int32, powerPortCount int32, powerOutletCount int32, interfaceCount int32, frontPortCount int32, rearPortCount int32, deviceBayCount int32, moduleBayCount int32, inventoryItemCount int32, ) *Device`
+`func NewDevice(id int64, url string, display string, deviceType BriefDeviceType, role BriefDeviceRole, site BriefSite, parentDevice NullableNestedDevice, primaryIp NullableBriefIPAddress, configContext interface{}, consolePortCount int64, consoleServerPortCount int64, powerPortCount int64, powerOutletCount int64, coolingIntakeCount int64, coolingOutflowCount int64, interfaceCount int64, frontPortCount int64, rearPortCount int64, deviceBayCount int64, moduleBayCount int64, inventoryItemCount int64, ) *Device`
 
 NewDevice instantiates a new Device object
 This constructor will assign default values to properties that have it defined,
@@ -74,20 +78,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Device) GetId() int32`
+`func (o *Device) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Device) GetIdOk() (*int32, bool)`
+`func (o *Device) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Device) SetId(v int32)`
+`func (o *Device) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -662,6 +666,41 @@ SetAirflow sets Airflow field to given value.
 
 HasAirflow returns a boolean if a field has been set.
 
+### GetCoolingMethod
+
+`func (o *Device) GetCoolingMethod() DeviceCoolingMethod`
+
+GetCoolingMethod returns the CoolingMethod field if non-nil, zero value otherwise.
+
+### GetCoolingMethodOk
+
+`func (o *Device) GetCoolingMethodOk() (*DeviceCoolingMethod, bool)`
+
+GetCoolingMethodOk returns a tuple with the CoolingMethod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingMethod
+
+`func (o *Device) SetCoolingMethod(v DeviceCoolingMethod)`
+
+SetCoolingMethod sets CoolingMethod field to given value.
+
+### HasCoolingMethod
+
+`func (o *Device) HasCoolingMethod() bool`
+
+HasCoolingMethod returns a boolean if a field has been set.
+
+### SetCoolingMethodNil
+
+`func (o *Device) SetCoolingMethodNil(b bool)`
+
+ SetCoolingMethodNil sets the value for CoolingMethod to be an explicit nil
+
+### UnsetCoolingMethod
+`func (o *Device) UnsetCoolingMethod()`
+
+UnsetCoolingMethod ensures that no value is present for CoolingMethod, not even an explicit nil
 ### GetPrimaryIp
 
 `func (o *Device) GetPrimaryIp() BriefIPAddress`
@@ -962,6 +1001,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *Device) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *Device) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *Device) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *Device) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *Device) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Device) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *Device) GetComments() string`
@@ -1041,11 +1115,6 @@ and a boolean to check if the value has been set.
 
 SetConfigContext sets ConfigContext field to given value.
 
-### HasConfigContext
-
-`func (o *Device) HasConfigContext() bool`
-
-HasConfigContext returns a boolean if a field has been set.
 
 ### SetConfigContextNil
 
@@ -1214,200 +1283,240 @@ HasLastUpdated returns a boolean if a field has been set.
 UnsetLastUpdated ensures that no value is present for LastUpdated, not even an explicit nil
 ### GetConsolePortCount
 
-`func (o *Device) GetConsolePortCount() int32`
+`func (o *Device) GetConsolePortCount() int64`
 
 GetConsolePortCount returns the ConsolePortCount field if non-nil, zero value otherwise.
 
 ### GetConsolePortCountOk
 
-`func (o *Device) GetConsolePortCountOk() (*int32, bool)`
+`func (o *Device) GetConsolePortCountOk() (*int64, bool)`
 
 GetConsolePortCountOk returns a tuple with the ConsolePortCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConsolePortCount
 
-`func (o *Device) SetConsolePortCount(v int32)`
+`func (o *Device) SetConsolePortCount(v int64)`
 
 SetConsolePortCount sets ConsolePortCount field to given value.
 
 
 ### GetConsoleServerPortCount
 
-`func (o *Device) GetConsoleServerPortCount() int32`
+`func (o *Device) GetConsoleServerPortCount() int64`
 
 GetConsoleServerPortCount returns the ConsoleServerPortCount field if non-nil, zero value otherwise.
 
 ### GetConsoleServerPortCountOk
 
-`func (o *Device) GetConsoleServerPortCountOk() (*int32, bool)`
+`func (o *Device) GetConsoleServerPortCountOk() (*int64, bool)`
 
 GetConsoleServerPortCountOk returns a tuple with the ConsoleServerPortCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConsoleServerPortCount
 
-`func (o *Device) SetConsoleServerPortCount(v int32)`
+`func (o *Device) SetConsoleServerPortCount(v int64)`
 
 SetConsoleServerPortCount sets ConsoleServerPortCount field to given value.
 
 
 ### GetPowerPortCount
 
-`func (o *Device) GetPowerPortCount() int32`
+`func (o *Device) GetPowerPortCount() int64`
 
 GetPowerPortCount returns the PowerPortCount field if non-nil, zero value otherwise.
 
 ### GetPowerPortCountOk
 
-`func (o *Device) GetPowerPortCountOk() (*int32, bool)`
+`func (o *Device) GetPowerPortCountOk() (*int64, bool)`
 
 GetPowerPortCountOk returns a tuple with the PowerPortCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerPortCount
 
-`func (o *Device) SetPowerPortCount(v int32)`
+`func (o *Device) SetPowerPortCount(v int64)`
 
 SetPowerPortCount sets PowerPortCount field to given value.
 
 
 ### GetPowerOutletCount
 
-`func (o *Device) GetPowerOutletCount() int32`
+`func (o *Device) GetPowerOutletCount() int64`
 
 GetPowerOutletCount returns the PowerOutletCount field if non-nil, zero value otherwise.
 
 ### GetPowerOutletCountOk
 
-`func (o *Device) GetPowerOutletCountOk() (*int32, bool)`
+`func (o *Device) GetPowerOutletCountOk() (*int64, bool)`
 
 GetPowerOutletCountOk returns a tuple with the PowerOutletCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerOutletCount
 
-`func (o *Device) SetPowerOutletCount(v int32)`
+`func (o *Device) SetPowerOutletCount(v int64)`
 
 SetPowerOutletCount sets PowerOutletCount field to given value.
 
 
+### GetCoolingIntakeCount
+
+`func (o *Device) GetCoolingIntakeCount() int64`
+
+GetCoolingIntakeCount returns the CoolingIntakeCount field if non-nil, zero value otherwise.
+
+### GetCoolingIntakeCountOk
+
+`func (o *Device) GetCoolingIntakeCountOk() (*int64, bool)`
+
+GetCoolingIntakeCountOk returns a tuple with the CoolingIntakeCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingIntakeCount
+
+`func (o *Device) SetCoolingIntakeCount(v int64)`
+
+SetCoolingIntakeCount sets CoolingIntakeCount field to given value.
+
+
+### GetCoolingOutflowCount
+
+`func (o *Device) GetCoolingOutflowCount() int64`
+
+GetCoolingOutflowCount returns the CoolingOutflowCount field if non-nil, zero value otherwise.
+
+### GetCoolingOutflowCountOk
+
+`func (o *Device) GetCoolingOutflowCountOk() (*int64, bool)`
+
+GetCoolingOutflowCountOk returns a tuple with the CoolingOutflowCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingOutflowCount
+
+`func (o *Device) SetCoolingOutflowCount(v int64)`
+
+SetCoolingOutflowCount sets CoolingOutflowCount field to given value.
+
+
 ### GetInterfaceCount
 
-`func (o *Device) GetInterfaceCount() int32`
+`func (o *Device) GetInterfaceCount() int64`
 
 GetInterfaceCount returns the InterfaceCount field if non-nil, zero value otherwise.
 
 ### GetInterfaceCountOk
 
-`func (o *Device) GetInterfaceCountOk() (*int32, bool)`
+`func (o *Device) GetInterfaceCountOk() (*int64, bool)`
 
 GetInterfaceCountOk returns a tuple with the InterfaceCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInterfaceCount
 
-`func (o *Device) SetInterfaceCount(v int32)`
+`func (o *Device) SetInterfaceCount(v int64)`
 
 SetInterfaceCount sets InterfaceCount field to given value.
 
 
 ### GetFrontPortCount
 
-`func (o *Device) GetFrontPortCount() int32`
+`func (o *Device) GetFrontPortCount() int64`
 
 GetFrontPortCount returns the FrontPortCount field if non-nil, zero value otherwise.
 
 ### GetFrontPortCountOk
 
-`func (o *Device) GetFrontPortCountOk() (*int32, bool)`
+`func (o *Device) GetFrontPortCountOk() (*int64, bool)`
 
 GetFrontPortCountOk returns a tuple with the FrontPortCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFrontPortCount
 
-`func (o *Device) SetFrontPortCount(v int32)`
+`func (o *Device) SetFrontPortCount(v int64)`
 
 SetFrontPortCount sets FrontPortCount field to given value.
 
 
 ### GetRearPortCount
 
-`func (o *Device) GetRearPortCount() int32`
+`func (o *Device) GetRearPortCount() int64`
 
 GetRearPortCount returns the RearPortCount field if non-nil, zero value otherwise.
 
 ### GetRearPortCountOk
 
-`func (o *Device) GetRearPortCountOk() (*int32, bool)`
+`func (o *Device) GetRearPortCountOk() (*int64, bool)`
 
 GetRearPortCountOk returns a tuple with the RearPortCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRearPortCount
 
-`func (o *Device) SetRearPortCount(v int32)`
+`func (o *Device) SetRearPortCount(v int64)`
 
 SetRearPortCount sets RearPortCount field to given value.
 
 
 ### GetDeviceBayCount
 
-`func (o *Device) GetDeviceBayCount() int32`
+`func (o *Device) GetDeviceBayCount() int64`
 
 GetDeviceBayCount returns the DeviceBayCount field if non-nil, zero value otherwise.
 
 ### GetDeviceBayCountOk
 
-`func (o *Device) GetDeviceBayCountOk() (*int32, bool)`
+`func (o *Device) GetDeviceBayCountOk() (*int64, bool)`
 
 GetDeviceBayCountOk returns a tuple with the DeviceBayCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceBayCount
 
-`func (o *Device) SetDeviceBayCount(v int32)`
+`func (o *Device) SetDeviceBayCount(v int64)`
 
 SetDeviceBayCount sets DeviceBayCount field to given value.
 
 
 ### GetModuleBayCount
 
-`func (o *Device) GetModuleBayCount() int32`
+`func (o *Device) GetModuleBayCount() int64`
 
 GetModuleBayCount returns the ModuleBayCount field if non-nil, zero value otherwise.
 
 ### GetModuleBayCountOk
 
-`func (o *Device) GetModuleBayCountOk() (*int32, bool)`
+`func (o *Device) GetModuleBayCountOk() (*int64, bool)`
 
 GetModuleBayCountOk returns a tuple with the ModuleBayCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleBayCount
 
-`func (o *Device) SetModuleBayCount(v int32)`
+`func (o *Device) SetModuleBayCount(v int64)`
 
 SetModuleBayCount sets ModuleBayCount field to given value.
 
 
 ### GetInventoryItemCount
 
-`func (o *Device) GetInventoryItemCount() int32`
+`func (o *Device) GetInventoryItemCount() int64`
 
 GetInventoryItemCount returns the InventoryItemCount field if non-nil, zero value otherwise.
 
 ### GetInventoryItemCountOk
 
-`func (o *Device) GetInventoryItemCountOk() (*int32, bool)`
+`func (o *Device) GetInventoryItemCountOk() (*int64, bool)`
 
 GetInventoryItemCountOk returns a tuple with the InventoryItemCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInventoryItemCount
 
-`func (o *Device) SetInventoryItemCount(v int32)`
+`func (o *Device) SetInventoryItemCount(v int64)`
 
 SetInventoryItemCount sets InventoryItemCount field to given value.
 

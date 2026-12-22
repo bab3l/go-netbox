@@ -4,21 +4,25 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **ObjectTypes** | **[]string** |  | 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**TemplateCode** | **string** | Jinja2 template code. The list of objects being exported is passed as a context variable named &lt;code&gt;queryset&lt;/code&gt;. | 
+**EnvironmentParams** | Pointer to **interface{}** | Any &lt;a href&#x3D;\&quot;https://jinja.palletsprojects.com/en/stable/api/#jinja2.Environment\&quot;&gt;additional parameters&lt;/a&gt; to pass when constructing the Jinja environment | [optional] 
+**TemplateCode** | **string** | Jinja template code. | 
 **MimeType** | Pointer to **string** | Defaults to &lt;code&gt;text/plain; charset&#x3D;utf-8&lt;/code&gt; | [optional] 
+**FileName** | Pointer to **string** | Filename to give to the rendered export file | [optional] 
 **FileExtension** | Pointer to **string** | Extension to append to the rendered filename | [optional] 
 **AsAttachment** | Pointer to **bool** | Download file as attachment | [optional] 
 **DataSource** | Pointer to [**BriefDataSource**](BriefDataSource.md) |  | [optional] 
 **DataPath** | Pointer to **string** | Path to remote file (relative to data source root) | [optional] [readonly] 
-**DataFile** | Pointer to [**BriefDataFile**](BriefDataFile.md) |  | [optional] [readonly] 
+**DataFile** | Pointer to [**NullableBriefDataFile**](BriefDataFile.md) |  | [optional] 
+**AutoSyncEnabled** | Pointer to **bool** | Enable automatic synchronization of data when the data file is updated | [optional] 
 **DataSynced** | Pointer to **NullableTime** |  | [optional] [readonly] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -26,7 +30,7 @@ Name | Type | Description | Notes
 
 ### NewExportTemplate
 
-`func NewExportTemplate(id int32, url string, display string, objectTypes []string, name string, templateCode string, ) *ExportTemplate`
+`func NewExportTemplate(id int64, url string, display string, objectTypes []string, name string, templateCode string, ) *ExportTemplate`
 
 NewExportTemplate instantiates a new ExportTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -43,20 +47,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *ExportTemplate) GetId() int32`
+`func (o *ExportTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *ExportTemplate) GetIdOk() (*int32, bool)`
+`func (o *ExportTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *ExportTemplate) SetId(v int32)`
+`func (o *ExportTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -191,6 +195,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetEnvironmentParams
+
+`func (o *ExportTemplate) GetEnvironmentParams() interface{}`
+
+GetEnvironmentParams returns the EnvironmentParams field if non-nil, zero value otherwise.
+
+### GetEnvironmentParamsOk
+
+`func (o *ExportTemplate) GetEnvironmentParamsOk() (*interface{}, bool)`
+
+GetEnvironmentParamsOk returns a tuple with the EnvironmentParams field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnvironmentParams
+
+`func (o *ExportTemplate) SetEnvironmentParams(v interface{})`
+
+SetEnvironmentParams sets EnvironmentParams field to given value.
+
+### HasEnvironmentParams
+
+`func (o *ExportTemplate) HasEnvironmentParams() bool`
+
+HasEnvironmentParams returns a boolean if a field has been set.
+
+### SetEnvironmentParamsNil
+
+`func (o *ExportTemplate) SetEnvironmentParamsNil(b bool)`
+
+ SetEnvironmentParamsNil sets the value for EnvironmentParams to be an explicit nil
+
+### UnsetEnvironmentParams
+`func (o *ExportTemplate) UnsetEnvironmentParams()`
+
+UnsetEnvironmentParams ensures that no value is present for EnvironmentParams, not even an explicit nil
 ### GetTemplateCode
 
 `func (o *ExportTemplate) GetTemplateCode() string`
@@ -235,6 +274,31 @@ SetMimeType sets MimeType field to given value.
 `func (o *ExportTemplate) HasMimeType() bool`
 
 HasMimeType returns a boolean if a field has been set.
+
+### GetFileName
+
+`func (o *ExportTemplate) GetFileName() string`
+
+GetFileName returns the FileName field if non-nil, zero value otherwise.
+
+### GetFileNameOk
+
+`func (o *ExportTemplate) GetFileNameOk() (*string, bool)`
+
+GetFileNameOk returns a tuple with the FileName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFileName
+
+`func (o *ExportTemplate) SetFileName(v string)`
+
+SetFileName sets FileName field to given value.
+
+### HasFileName
+
+`func (o *ExportTemplate) HasFileName() bool`
+
+HasFileName returns a boolean if a field has been set.
 
 ### GetFileExtension
 
@@ -361,6 +425,41 @@ SetDataFile sets DataFile field to given value.
 
 HasDataFile returns a boolean if a field has been set.
 
+### SetDataFileNil
+
+`func (o *ExportTemplate) SetDataFileNil(b bool)`
+
+ SetDataFileNil sets the value for DataFile to be an explicit nil
+
+### UnsetDataFile
+`func (o *ExportTemplate) UnsetDataFile()`
+
+UnsetDataFile ensures that no value is present for DataFile, not even an explicit nil
+### GetAutoSyncEnabled
+
+`func (o *ExportTemplate) GetAutoSyncEnabled() bool`
+
+GetAutoSyncEnabled returns the AutoSyncEnabled field if non-nil, zero value otherwise.
+
+### GetAutoSyncEnabledOk
+
+`func (o *ExportTemplate) GetAutoSyncEnabledOk() (*bool, bool)`
+
+GetAutoSyncEnabledOk returns a tuple with the AutoSyncEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAutoSyncEnabled
+
+`func (o *ExportTemplate) SetAutoSyncEnabled(v bool)`
+
+SetAutoSyncEnabled sets AutoSyncEnabled field to given value.
+
+### HasAutoSyncEnabled
+
+`func (o *ExportTemplate) HasAutoSyncEnabled() bool`
+
+HasAutoSyncEnabled returns a boolean if a field has been set.
+
 ### GetDataSynced
 
 `func (o *ExportTemplate) GetDataSynced() time.Time`
@@ -396,6 +495,41 @@ HasDataSynced returns a boolean if a field has been set.
 `func (o *ExportTemplate) UnsetDataSynced()`
 
 UnsetDataSynced ensures that no value is present for DataSynced, not even an explicit nil
+### GetOwner
+
+`func (o *ExportTemplate) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ExportTemplate) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ExportTemplate) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ExportTemplate) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ExportTemplate) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ExportTemplate) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetCreated
 
 `func (o *ExportTemplate) GetCreated() time.Time`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Value** | Pointer to [**RackUnitFaceValue**](RackUnitFaceValue.md) |  | [optional] 
-**Label** | Pointer to [**DeviceFaceLabel**](DeviceFaceLabel.md) |  | [optional] 
+**Label** | Pointer to [**RackUnitFaceLabel**](RackUnitFaceLabel.md) |  | [optional] 
 
 ## Methods
 
@@ -53,20 +53,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetLabel
 
-`func (o *RackUnitFace) GetLabel() DeviceFaceLabel`
+`func (o *RackUnitFace) GetLabel() RackUnitFaceLabel`
 
 GetLabel returns the Label field if non-nil, zero value otherwise.
 
 ### GetLabelOk
 
-`func (o *RackUnitFace) GetLabelOk() (*DeviceFaceLabel, bool)`
+`func (o *RackUnitFace) GetLabelOk() (*RackUnitFaceLabel, bool)`
 
 GetLabelOk returns a tuple with the Label field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLabel
 
-`func (o *RackUnitFace) SetLabel(v DeviceFaceLabel)`
+`func (o *RackUnitFace) SetLabel(v RackUnitFaceLabel)`
 
 SetLabel sets Label field to given value.
 

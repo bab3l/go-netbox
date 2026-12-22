@@ -11,6 +11,8 @@
 
 * `C15` (value: `"C15"`)
 
+* `C17` (value: `"C17"`)
+
 * `C19` (value: `"C19"`)
 
 * `C21` (value: `"C21"`)
@@ -174,6 +176,8 @@
 * `MOLEX_MICRO_FIT_1X2` (value: `"Molex Micro-Fit 1x2"`)
 
 * `MOLEX_MICRO_FIT_2X2` (value: `"Molex Micro-Fit 2x2"`)
+
+* `MOLEX_MICRO_FIT_2X3` (value: `"Molex Micro-Fit 2x3"`)
 
 * `MOLEX_MICRO_FIT_2X4` (value: `"Molex Micro-Fit 2x4"`)
 

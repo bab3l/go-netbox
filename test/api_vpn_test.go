@@ -74,7 +74,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnIkePoliciesDestroy(context.Background(), id).Execute()
 
@@ -99,7 +99,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkePoliciesPartialUpdate(context.Background(), id).Execute()
 
@@ -113,7 +113,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkePoliciesRetrieve(context.Background(), id).Execute()
 
@@ -127,7 +127,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkePoliciesUpdate(context.Background(), id).Execute()
 
@@ -188,7 +188,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnIkeProposalsDestroy(context.Background(), id).Execute()
 
@@ -213,7 +213,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkeProposalsPartialUpdate(context.Background(), id).Execute()
 
@@ -227,7 +227,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkeProposalsRetrieve(context.Background(), id).Execute()
 
@@ -241,7 +241,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIkeProposalsUpdate(context.Background(), id).Execute()
 
@@ -302,7 +302,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnIpsecPoliciesDestroy(context.Background(), id).Execute()
 
@@ -327,7 +327,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecPoliciesPartialUpdate(context.Background(), id).Execute()
 
@@ -341,7 +341,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecPoliciesRetrieve(context.Background(), id).Execute()
 
@@ -355,7 +355,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecPoliciesUpdate(context.Background(), id).Execute()
 
@@ -416,7 +416,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnIpsecProfilesDestroy(context.Background(), id).Execute()
 
@@ -441,7 +441,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProfilesPartialUpdate(context.Background(), id).Execute()
 
@@ -455,7 +455,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProfilesRetrieve(context.Background(), id).Execute()
 
@@ -469,7 +469,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProfilesUpdate(context.Background(), id).Execute()
 
@@ -530,7 +530,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnIpsecProposalsDestroy(context.Background(), id).Execute()
 
@@ -555,7 +555,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProposalsPartialUpdate(context.Background(), id).Execute()
 
@@ -569,7 +569,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProposalsRetrieve(context.Background(), id).Execute()
 
@@ -583,7 +583,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnIpsecProposalsUpdate(context.Background(), id).Execute()
 
@@ -644,7 +644,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnL2vpnTerminationsDestroy(context.Background(), id).Execute()
 
@@ -669,7 +669,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnTerminationsPartialUpdate(context.Background(), id).Execute()
 
@@ -683,7 +683,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnTerminationsRetrieve(context.Background(), id).Execute()
 
@@ -697,7 +697,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnTerminationsUpdate(context.Background(), id).Execute()
 
@@ -758,7 +758,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnL2vpnsDestroy(context.Background(), id).Execute()
 
@@ -783,7 +783,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnsPartialUpdate(context.Background(), id).Execute()
 
@@ -797,7 +797,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnsRetrieve(context.Background(), id).Execute()
 
@@ -811,7 +811,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnL2vpnsUpdate(context.Background(), id).Execute()
 
@@ -872,7 +872,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnTunnelGroupsDestroy(context.Background(), id).Execute()
 
@@ -897,7 +897,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelGroupsPartialUpdate(context.Background(), id).Execute()
 
@@ -911,7 +911,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelGroupsRetrieve(context.Background(), id).Execute()
 
@@ -925,7 +925,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelGroupsUpdate(context.Background(), id).Execute()
 
@@ -986,7 +986,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnTunnelTerminationsDestroy(context.Background(), id).Execute()
 
@@ -1011,7 +1011,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelTerminationsPartialUpdate(context.Background(), id).Execute()
 
@@ -1025,7 +1025,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelTerminationsRetrieve(context.Background(), id).Execute()
 
@@ -1039,7 +1039,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelTerminationsUpdate(context.Background(), id).Execute()
 
@@ -1100,7 +1100,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		httpRes, err := apiClient.VpnAPI.VpnTunnelsDestroy(context.Background(), id).Execute()
 
@@ -1125,7 +1125,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelsPartialUpdate(context.Background(), id).Execute()
 
@@ -1139,7 +1139,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelsRetrieve(context.Background(), id).Execute()
 
@@ -1153,7 +1153,7 @@ func Test_netbox_VpnAPIService(t *testing.T) {
 
 		t.Skip("skip test") // remove to run test
 
-		var id int32
+		var id int64
 
 		resp, httpRes, err := apiClient.VpnAPI.VpnTunnelsUpdate(context.Background(), id).Execute()
 

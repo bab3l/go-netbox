@@ -4,12 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DeviceType** | [**BriefDeviceType**](BriefDeviceType.md) |  | 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
+**Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -18,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewDeviceBayTemplate
 
-`func NewDeviceBayTemplate(id int32, url string, display string, deviceType BriefDeviceType, name string, ) *DeviceBayTemplate`
+`func NewDeviceBayTemplate(id int64, url string, display string, deviceType BriefDeviceType, name string, ) *DeviceBayTemplate`
 
 NewDeviceBayTemplate instantiates a new DeviceBayTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -35,20 +36,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *DeviceBayTemplate) GetId() int32`
+`func (o *DeviceBayTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *DeviceBayTemplate) GetIdOk() (*int32, bool)`
+`func (o *DeviceBayTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *DeviceBayTemplate) SetId(v int32)`
+`func (o *DeviceBayTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -157,6 +158,31 @@ SetLabel sets Label field to given value.
 `func (o *DeviceBayTemplate) HasLabel() bool`
 
 HasLabel returns a boolean if a field has been set.
+
+### GetEnabled
+
+`func (o *DeviceBayTemplate) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *DeviceBayTemplate) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *DeviceBayTemplate) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *DeviceBayTemplate) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
 
 ### GetDescription
 

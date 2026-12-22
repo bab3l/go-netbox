@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,11 +12,12 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**User** | Pointer to **NullableInt32** |  | [optional] 
+**User** | Pointer to **NullableInt64** |  | [optional] 
 **Weight** | Pointer to **int32** |  | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
 **Shared** | Pointer to **bool** |  | [optional] 
 **Parameters** | **interface{}** |  | 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewSavedFilter
 
-`func NewSavedFilter(id int32, url string, display string, objectTypes []string, name string, slug string, parameters interface{}, ) *SavedFilter`
+`func NewSavedFilter(id int64, url string, display string, objectTypes []string, name string, slug string, parameters interface{}, ) *SavedFilter`
 
 NewSavedFilter instantiates a new SavedFilter object
 This constructor will assign default values to properties that have it defined,
@@ -41,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *SavedFilter) GetId() int32`
+`func (o *SavedFilter) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *SavedFilter) GetIdOk() (*int32, bool)`
+`func (o *SavedFilter) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *SavedFilter) SetId(v int32)`
+`func (o *SavedFilter) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -211,20 +212,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetUser
 
-`func (o *SavedFilter) GetUser() int32`
+`func (o *SavedFilter) GetUser() int64`
 
 GetUser returns the User field if non-nil, zero value otherwise.
 
 ### GetUserOk
 
-`func (o *SavedFilter) GetUserOk() (*int32, bool)`
+`func (o *SavedFilter) GetUserOk() (*int64, bool)`
 
 GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUser
 
-`func (o *SavedFilter) SetUser(v int32)`
+`func (o *SavedFilter) SetUser(v int64)`
 
 SetUser sets User field to given value.
 
@@ -349,6 +350,41 @@ SetParameters sets Parameters field to given value.
 `func (o *SavedFilter) UnsetParameters()`
 
 UnsetParameters ensures that no value is present for Parameters, not even an explicit nil
+### GetOwner
+
+`func (o *SavedFilter) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *SavedFilter) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *SavedFilter) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *SavedFilter) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *SavedFilter) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *SavedFilter) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetCreated
 
 `func (o *SavedFilter) GetCreated() time.Time`

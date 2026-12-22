@@ -6,9 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**BaseChoices** | Pointer to [**PatchedWritableCustomFieldChoiceSetRequestBaseChoices**](PatchedWritableCustomFieldChoiceSetRequestBaseChoices.md) |  | [optional] 
+**BaseChoices** | Pointer to [**NullableCustomFieldChoiceSetBaseChoicesValue**](CustomFieldChoiceSetBaseChoicesValue.md) | Base set of predefined choices (optional)  * &#x60;IATA&#x60; - IATA (Airport codes) * &#x60;ISO_3166&#x60; - ISO 3166 (Country codes) * &#x60;UN_LOCODE&#x60; - UN/LOCODE (Location codes) | [optional] 
 **ExtraChoices** | **[][]interface{}** |  | 
+**ChoiceColors** | Pointer to [**map[string]WritableCustomFieldChoiceSetRequestChoiceColorsValue**](WritableCustomFieldChoiceSetRequestChoiceColorsValue.md) |  | [optional] 
 **OrderAlphabetically** | Pointer to **bool** | Choices are automatically ordered alphabetically | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -76,20 +78,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetBaseChoices
 
-`func (o *WritableCustomFieldChoiceSetRequest) GetBaseChoices() PatchedWritableCustomFieldChoiceSetRequestBaseChoices`
+`func (o *WritableCustomFieldChoiceSetRequest) GetBaseChoices() CustomFieldChoiceSetBaseChoicesValue`
 
 GetBaseChoices returns the BaseChoices field if non-nil, zero value otherwise.
 
 ### GetBaseChoicesOk
 
-`func (o *WritableCustomFieldChoiceSetRequest) GetBaseChoicesOk() (*PatchedWritableCustomFieldChoiceSetRequestBaseChoices, bool)`
+`func (o *WritableCustomFieldChoiceSetRequest) GetBaseChoicesOk() (*CustomFieldChoiceSetBaseChoicesValue, bool)`
 
 GetBaseChoicesOk returns a tuple with the BaseChoices field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBaseChoices
 
-`func (o *WritableCustomFieldChoiceSetRequest) SetBaseChoices(v PatchedWritableCustomFieldChoiceSetRequestBaseChoices)`
+`func (o *WritableCustomFieldChoiceSetRequest) SetBaseChoices(v CustomFieldChoiceSetBaseChoicesValue)`
 
 SetBaseChoices sets BaseChoices field to given value.
 
@@ -99,6 +101,16 @@ SetBaseChoices sets BaseChoices field to given value.
 
 HasBaseChoices returns a boolean if a field has been set.
 
+### SetBaseChoicesNil
+
+`func (o *WritableCustomFieldChoiceSetRequest) SetBaseChoicesNil(b bool)`
+
+ SetBaseChoicesNil sets the value for BaseChoices to be an explicit nil
+
+### UnsetBaseChoices
+`func (o *WritableCustomFieldChoiceSetRequest) UnsetBaseChoices()`
+
+UnsetBaseChoices ensures that no value is present for BaseChoices, not even an explicit nil
 ### GetExtraChoices
 
 `func (o *WritableCustomFieldChoiceSetRequest) GetExtraChoices() [][]interface{}`
@@ -118,6 +130,31 @@ and a boolean to check if the value has been set.
 
 SetExtraChoices sets ExtraChoices field to given value.
 
+
+### GetChoiceColors
+
+`func (o *WritableCustomFieldChoiceSetRequest) GetChoiceColors() map[string]WritableCustomFieldChoiceSetRequestChoiceColorsValue`
+
+GetChoiceColors returns the ChoiceColors field if non-nil, zero value otherwise.
+
+### GetChoiceColorsOk
+
+`func (o *WritableCustomFieldChoiceSetRequest) GetChoiceColorsOk() (*map[string]WritableCustomFieldChoiceSetRequestChoiceColorsValue, bool)`
+
+GetChoiceColorsOk returns a tuple with the ChoiceColors field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChoiceColors
+
+`func (o *WritableCustomFieldChoiceSetRequest) SetChoiceColors(v map[string]WritableCustomFieldChoiceSetRequestChoiceColorsValue)`
+
+SetChoiceColors sets ChoiceColors field to given value.
+
+### HasChoiceColors
+
+`func (o *WritableCustomFieldChoiceSetRequest) HasChoiceColors() bool`
+
+HasChoiceColors returns a boolean if a field has been set.
 
 ### GetOrderAlphabetically
 
@@ -144,6 +181,41 @@ SetOrderAlphabetically sets OrderAlphabetically field to given value.
 
 HasOrderAlphabetically returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableCustomFieldChoiceSetRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableCustomFieldChoiceSetRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableCustomFieldChoiceSetRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableCustomFieldChoiceSetRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableCustomFieldChoiceSetRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableCustomFieldChoiceSetRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

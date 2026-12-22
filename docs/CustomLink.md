@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -15,8 +15,9 @@ Name | Type | Description | Notes
 **LinkUrl** | **string** | Jinja2 template code for link URL | 
 **Weight** | Pointer to **int32** |  | [optional] 
 **GroupName** | Pointer to **string** | Links with the same group will appear as a dropdown menu | [optional] 
-**ButtonClass** | Pointer to [**CustomLinkButtonClass**](CustomLinkButtonClass.md) |  | [optional] 
+**ButtonClass** | Pointer to [**CustomLinkButtonClassValue**](CustomLinkButtonClassValue.md) |  | [optional] 
 **NewWindow** | Pointer to **bool** | Force link to open in a new window | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewCustomLink
 
-`func NewCustomLink(id int32, url string, display string, objectTypes []string, name string, linkText string, linkUrl string, ) *CustomLink`
+`func NewCustomLink(id int64, url string, display string, objectTypes []string, name string, linkText string, linkUrl string, ) *CustomLink`
 
 NewCustomLink instantiates a new CustomLink object
 This constructor will assign default values to properties that have it defined,
@@ -41,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *CustomLink) GetId() int32`
+`func (o *CustomLink) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *CustomLink) GetIdOk() (*int32, bool)`
+`func (o *CustomLink) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *CustomLink) SetId(v int32)`
+`func (o *CustomLink) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -281,20 +282,20 @@ HasGroupName returns a boolean if a field has been set.
 
 ### GetButtonClass
 
-`func (o *CustomLink) GetButtonClass() CustomLinkButtonClass`
+`func (o *CustomLink) GetButtonClass() CustomLinkButtonClassValue`
 
 GetButtonClass returns the ButtonClass field if non-nil, zero value otherwise.
 
 ### GetButtonClassOk
 
-`func (o *CustomLink) GetButtonClassOk() (*CustomLinkButtonClass, bool)`
+`func (o *CustomLink) GetButtonClassOk() (*CustomLinkButtonClassValue, bool)`
 
 GetButtonClassOk returns a tuple with the ButtonClass field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetButtonClass
 
-`func (o *CustomLink) SetButtonClass(v CustomLinkButtonClass)`
+`func (o *CustomLink) SetButtonClass(v CustomLinkButtonClassValue)`
 
 SetButtonClass sets ButtonClass field to given value.
 
@@ -329,6 +330,41 @@ SetNewWindow sets NewWindow field to given value.
 
 HasNewWindow returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *CustomLink) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *CustomLink) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *CustomLink) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *CustomLink) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *CustomLink) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *CustomLink) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetCreated
 
 `func (o *CustomLink) GetCreated() time.Time`

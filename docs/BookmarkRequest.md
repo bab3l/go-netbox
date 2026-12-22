@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ObjectType** | **string** |  | 
 **ObjectId** | **int64** |  | 
-**User** | [**BriefUserRequest**](BriefUserRequest.md) |  | 
+**User** | **int64** |  | 
 
 ## Methods
 
 ### NewBookmarkRequest
 
-`func NewBookmarkRequest(objectType string, objectId int64, user BriefUserRequest, ) *BookmarkRequest`
+`func NewBookmarkRequest(objectType string, objectId int64, user int64, ) *BookmarkRequest`
 
 NewBookmarkRequest instantiates a new BookmarkRequest object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetObjectId sets ObjectId field to given value.
 
 ### GetUser
 
-`func (o *BookmarkRequest) GetUser() BriefUserRequest`
+`func (o *BookmarkRequest) GetUser() int64`
 
 GetUser returns the User field if non-nil, zero value otherwise.
 
 ### GetUserOk
 
-`func (o *BookmarkRequest) GetUserOk() (*BriefUserRequest, bool)`
+`func (o *BookmarkRequest) GetUserOk() (*int64, bool)`
 
 GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUser
 
-`func (o *BookmarkRequest) SetUser(v BriefUserRequest)`
+`func (o *BookmarkRequest) SetUser(v int64)`
 
 SetUser sets User field to given value.
 

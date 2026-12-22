@@ -4,36 +4,42 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | 
-**Vdcs** | Pointer to **[]int32** |  | [optional] 
-**Module** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
+**Device** | **int64** |  | 
+**Vdcs** | Pointer to **[]int64** |  | [optional] 
+**Module** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
 **Label** | Pointer to **string** | Physical label | [optional] 
 **Type** | [**InterfaceTypeValue**](InterfaceTypeValue.md) |  | 
+**Channels** | Pointer to **NullableInt32** | The number of channels into which this interface is channelized | [optional] 
+**ChannelId** | Pointer to **NullableInt32** | The channel on the parent interface to which this subinterface is bound | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
-**Parent** | Pointer to **NullableInt32** |  | [optional] 
-**Bridge** | Pointer to **NullableInt32** |  | [optional] 
-**Lag** | Pointer to **NullableInt32** |  | [optional] 
+**Parent** | Pointer to **NullableInt64** |  | [optional] 
+**Bridge** | Pointer to **NullableInt64** |  | [optional] 
+**Lag** | Pointer to **NullableInt64** |  | [optional] 
 **Mtu** | Pointer to **NullableInt32** |  | [optional] 
 **MacAddress** | Pointer to **NullableString** |  | [optional] 
-**Speed** | Pointer to **NullableInt32** |  | [optional] 
-**Duplex** | Pointer to [**NullableInterfaceRequestDuplex**](InterfaceRequestDuplex.md) |  | [optional] 
+**PrimaryMacAddress** | Pointer to **NullableInt64** |  | [optional] 
+**Speed** | Pointer to **NullableInt64** |  | [optional] 
+**Duplex** | Pointer to [**NullableInterfaceDuplexValue**](InterfaceDuplexValue.md) | * &#x60;half&#x60; - Half * &#x60;full&#x60; - Full * &#x60;auto&#x60; - Auto | [optional] 
 **Wwn** | Pointer to **NullableString** |  | [optional] 
 **MgmtOnly** | Pointer to **bool** | This interface is used only for out-of-band management | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**Mode** | Pointer to [**PatchedWritableInterfaceRequestMode**](PatchedWritableInterfaceRequestMode.md) |  | [optional] 
-**RfRole** | Pointer to [**WirelessRole**](WirelessRole.md) |  | [optional] 
-**RfChannel** | Pointer to [**WirelessChannel**](WirelessChannel.md) |  | [optional] 
-**PoeMode** | Pointer to [**InterfacePoeModeValue**](InterfacePoeModeValue.md) |  | [optional] 
-**PoeType** | Pointer to [**InterfacePoeTypeValue**](InterfacePoeTypeValue.md) |  | [optional] 
+**Mode** | Pointer to [**NullableInterfaceModeValue**](InterfaceModeValue.md) | IEEE 802.1Q tagging strategy  * &#x60;access&#x60; - Access * &#x60;tagged&#x60; - Tagged * &#x60;tagged-all&#x60; - Tagged (All) * &#x60;q-in-q&#x60; - Q-in-Q (802.1ad) | [optional] 
+**RfRole** | Pointer to [**NullableInterfaceRfRoleValue**](InterfaceRfRoleValue.md) | * &#x60;ap&#x60; - Access point * &#x60;station&#x60; - Station | [optional] 
+**RfChannel** | Pointer to [**NullableInterfaceRfChannelValue**](InterfaceRfChannelValue.md) | * &#x60;2.4g-1-2412-22&#x60; - 1 (2412 MHz) * &#x60;2.4g-2-2417-22&#x60; - 2 (2417 MHz) * &#x60;2.4g-3-2422-22&#x60; - 3 (2422 MHz) * &#x60;2.4g-4-2427-22&#x60; - 4 (2427 MHz) * &#x60;2.4g-5-2432-22&#x60; - 5 (2432 MHz) * &#x60;2.4g-6-2437-22&#x60; - 6 (2437 MHz) * &#x60;2.4g-7-2442-22&#x60; - 7 (2442 MHz) * &#x60;2.4g-8-2447-22&#x60; - 8 (2447 MHz) * &#x60;2.4g-9-2452-22&#x60; - 9 (2452 MHz) * &#x60;2.4g-10-2457-22&#x60; - 10 (2457 MHz) * &#x60;2.4g-11-2462-22&#x60; - 11 (2462 MHz) * &#x60;2.4g-12-2467-22&#x60; - 12 (2467 MHz) * &#x60;2.4g-13-2472-22&#x60; - 13 (2472 MHz) * &#x60;5g-32-5160-20&#x60; - 32 (5160/20 MHz) * &#x60;5g-34-5170-40&#x60; - 34 (5170/40 MHz) * &#x60;5g-36-5180-20&#x60; - 36 (5180/20 MHz) * &#x60;5g-38-5190-40&#x60; - 38 (5190/40 MHz) * &#x60;5g-40-5200-20&#x60; - 40 (5200/20 MHz) * &#x60;5g-42-5210-80&#x60; - 42 (5210/80 MHz) * &#x60;5g-44-5220-20&#x60; - 44 (5220/20 MHz) * &#x60;5g-46-5230-40&#x60; - 46 (5230/40 MHz) * &#x60;5g-48-5240-20&#x60; - 48 (5240/20 MHz) * &#x60;5g-50-5250-160&#x60; - 50 (5250/160 MHz) * &#x60;5g-52-5260-20&#x60; - 52 (5260/20 MHz) * &#x60;5g-54-5270-40&#x60; - 54 (5270/40 MHz) * &#x60;5g-56-5280-20&#x60; - 56 (5280/20 MHz) * &#x60;5g-58-5290-80&#x60; - 58 (5290/80 MHz) * &#x60;5g-60-5300-20&#x60; - 60 (5300/20 MHz) * &#x60;5g-62-5310-40&#x60; - 62 (5310/40 MHz) * &#x60;5g-64-5320-20&#x60; - 64 (5320/20 MHz) * &#x60;5g-100-5500-20&#x60; - 100 (5500/20 MHz) * &#x60;5g-102-5510-40&#x60; - 102 (5510/40 MHz) * &#x60;5g-104-5520-20&#x60; - 104 (5520/20 MHz) * &#x60;5g-106-5530-80&#x60; - 106 (5530/80 MHz) * &#x60;5g-108-5540-20&#x60; - 108 (5540/20 MHz) * &#x60;5g-110-5550-40&#x60; - 110 (5550/40 MHz) * &#x60;5g-112-5560-20&#x60; - 112 (5560/20 MHz) * &#x60;5g-114-5570-160&#x60; - 114 (5570/160 MHz) * &#x60;5g-116-5580-20&#x60; - 116 (5580/20 MHz) * &#x60;5g-118-5590-40&#x60; - 118 (5590/40 MHz) * &#x60;5g-120-5600-20&#x60; - 120 (5600/20 MHz) * &#x60;5g-122-5610-80&#x60; - 122 (5610/80 MHz) * &#x60;5g-124-5620-20&#x60; - 124 (5620/20 MHz) * &#x60;5g-126-5630-40&#x60; - 126 (5630/40 MHz) * &#x60;5g-128-5640-20&#x60; - 128 (5640/20 MHz) * &#x60;5g-132-5660-20&#x60; - 132 (5660/20 MHz) * &#x60;5g-134-5670-40&#x60; - 134 (5670/40 MHz) * &#x60;5g-136-5680-20&#x60; - 136 (5680/20 MHz) * &#x60;5g-138-5690-80&#x60; - 138 (5690/80 MHz) * &#x60;5g-140-5700-20&#x60; - 140 (5700/20 MHz) * &#x60;5g-142-5710-40&#x60; - 142 (5710/40 MHz) * &#x60;5g-144-5720-20&#x60; - 144 (5720/20 MHz) * &#x60;5g-149-5745-20&#x60; - 149 (5745/20 MHz) * &#x60;5g-151-5755-40&#x60; - 151 (5755/40 MHz) * &#x60;5g-153-5765-20&#x60; - 153 (5765/20 MHz) * &#x60;5g-155-5775-80&#x60; - 155 (5775/80 MHz) * &#x60;5g-157-5785-20&#x60; - 157 (5785/20 MHz) * &#x60;5g-159-5795-40&#x60; - 159 (5795/40 MHz) * &#x60;5g-161-5805-20&#x60; - 161 (5805/20 MHz) * &#x60;5g-163-5815-160&#x60; - 163 (5815/160 MHz) * &#x60;5g-165-5825-20&#x60; - 165 (5825/20 MHz) * &#x60;5g-167-5835-40&#x60; - 167 (5835/40 MHz) * &#x60;5g-169-5845-20&#x60; - 169 (5845/20 MHz) * &#x60;5g-171-5855-80&#x60; - 171 (5855/80 MHz) * &#x60;5g-173-5865-20&#x60; - 173 (5865/20 MHz) * &#x60;5g-175-5875-40&#x60; - 175 (5875/40 MHz) * &#x60;5g-177-5885-20&#x60; - 177 (5885/20 MHz) * &#x60;6g-1-5955-20&#x60; - 1 (5955/20 MHz) * &#x60;6g-3-5965-40&#x60; - 3 (5965/40 MHz) * &#x60;6g-5-5975-20&#x60; - 5 (5975/20 MHz) * &#x60;6g-7-5985-80&#x60; - 7 (5985/80 MHz) * &#x60;6g-9-5995-20&#x60; - 9 (5995/20 MHz) * &#x60;6g-11-6005-40&#x60; - 11 (6005/40 MHz) * &#x60;6g-13-6015-20&#x60; - 13 (6015/20 MHz) * &#x60;6g-15-6025-160&#x60; - 15 (6025/160 MHz) * &#x60;6g-17-6035-20&#x60; - 17 (6035/20 MHz) * &#x60;6g-19-6045-40&#x60; - 19 (6045/40 MHz) * &#x60;6g-21-6055-20&#x60; - 21 (6055/20 MHz) * &#x60;6g-23-6065-80&#x60; - 23 (6065/80 MHz) * &#x60;6g-25-6075-20&#x60; - 25 (6075/20 MHz) * &#x60;6g-27-6085-40&#x60; - 27 (6085/40 MHz) * &#x60;6g-29-6095-20&#x60; - 29 (6095/20 MHz) * &#x60;6g-31-6105-320&#x60; - 31 (6105/320 MHz) * &#x60;6g-33-6115-20&#x60; - 33 (6115/20 MHz) * &#x60;6g-35-6125-40&#x60; - 35 (6125/40 MHz) * &#x60;6g-37-6135-20&#x60; - 37 (6135/20 MHz) * &#x60;6g-39-6145-80&#x60; - 39 (6145/80 MHz) * &#x60;6g-41-6155-20&#x60; - 41 (6155/20 MHz) * &#x60;6g-43-6165-40&#x60; - 43 (6165/40 MHz) * &#x60;6g-45-6175-20&#x60; - 45 (6175/20 MHz) * &#x60;6g-47-6185-160&#x60; - 47 (6185/160 MHz) * &#x60;6g-49-6195-20&#x60; - 49 (6195/20 MHz) * &#x60;6g-51-6205-40&#x60; - 51 (6205/40 MHz) * &#x60;6g-53-6215-20&#x60; - 53 (6215/20 MHz) * &#x60;6g-55-6225-80&#x60; - 55 (6225/80 MHz) * &#x60;6g-57-6235-20&#x60; - 57 (6235/20 MHz) * &#x60;6g-59-6245-40&#x60; - 59 (6245/40 MHz) * &#x60;6g-61-6255-20&#x60; - 61 (6255/20 MHz) * &#x60;6g-65-6275-20&#x60; - 65 (6275/20 MHz) * &#x60;6g-67-6285-40&#x60; - 67 (6285/40 MHz) * &#x60;6g-69-6295-20&#x60; - 69 (6295/20 MHz) * &#x60;6g-71-6305-80&#x60; - 71 (6305/80 MHz) * &#x60;6g-73-6315-20&#x60; - 73 (6315/20 MHz) * &#x60;6g-75-6325-40&#x60; - 75 (6325/40 MHz) * &#x60;6g-77-6335-20&#x60; - 77 (6335/20 MHz) * &#x60;6g-79-6345-160&#x60; - 79 (6345/160 MHz) * &#x60;6g-81-6355-20&#x60; - 81 (6355/20 MHz) * &#x60;6g-83-6365-40&#x60; - 83 (6365/40 MHz) * &#x60;6g-85-6375-20&#x60; - 85 (6375/20 MHz) * &#x60;6g-87-6385-80&#x60; - 87 (6385/80 MHz) * &#x60;6g-89-6395-20&#x60; - 89 (6395/20 MHz) * &#x60;6g-91-6405-40&#x60; - 91 (6405/40 MHz) * &#x60;6g-93-6415-20&#x60; - 93 (6415/20 MHz) * &#x60;6g-95-6425-320&#x60; - 95 (6425/320 MHz) * &#x60;6g-97-6435-20&#x60; - 97 (6435/20 MHz) * &#x60;6g-99-6445-40&#x60; - 99 (6445/40 MHz) * &#x60;6g-101-6455-20&#x60; - 101 (6455/20 MHz) * &#x60;6g-103-6465-80&#x60; - 103 (6465/80 MHz) * &#x60;6g-105-6475-20&#x60; - 105 (6475/20 MHz) * &#x60;6g-107-6485-40&#x60; - 107 (6485/40 MHz) * &#x60;6g-109-6495-20&#x60; - 109 (6495/20 MHz) * &#x60;6g-111-6505-160&#x60; - 111 (6505/160 MHz) * &#x60;6g-113-6515-20&#x60; - 113 (6515/20 MHz) * &#x60;6g-115-6525-40&#x60; - 115 (6525/40 MHz) * &#x60;6g-117-6535-20&#x60; - 117 (6535/20 MHz) * &#x60;6g-119-6545-80&#x60; - 119 (6545/80 MHz) * &#x60;6g-121-6555-20&#x60; - 121 (6555/20 MHz) * &#x60;6g-123-6565-40&#x60; - 123 (6565/40 MHz) * &#x60;6g-125-6575-20&#x60; - 125 (6575/20 MHz) * &#x60;6g-129-6595-20&#x60; - 129 (6595/20 MHz) * &#x60;6g-131-6605-40&#x60; - 131 (6605/40 MHz) * &#x60;6g-133-6615-20&#x60; - 133 (6615/20 MHz) * &#x60;6g-135-6625-80&#x60; - 135 (6625/80 MHz) * &#x60;6g-137-6635-20&#x60; - 137 (6635/20 MHz) * &#x60;6g-139-6645-40&#x60; - 139 (6645/40 MHz) * &#x60;6g-141-6655-20&#x60; - 141 (6655/20 MHz) * &#x60;6g-143-6665-160&#x60; - 143 (6665/160 MHz) * &#x60;6g-145-6675-20&#x60; - 145 (6675/20 MHz) * &#x60;6g-147-6685-40&#x60; - 147 (6685/40 MHz) * &#x60;6g-149-6695-20&#x60; - 149 (6695/20 MHz) * &#x60;6g-151-6705-80&#x60; - 151 (6705/80 MHz) * &#x60;6g-153-6715-20&#x60; - 153 (6715/20 MHz) * &#x60;6g-155-6725-40&#x60; - 155 (6725/40 MHz) * &#x60;6g-157-6735-20&#x60; - 157 (6735/20 MHz) * &#x60;6g-159-6745-320&#x60; - 159 (6745/320 MHz) * &#x60;6g-161-6755-20&#x60; - 161 (6755/20 MHz) * &#x60;6g-163-6765-40&#x60; - 163 (6765/40 MHz) * &#x60;6g-165-6775-20&#x60; - 165 (6775/20 MHz) * &#x60;6g-167-6785-80&#x60; - 167 (6785/80 MHz) * &#x60;6g-169-6795-20&#x60; - 169 (6795/20 MHz) * &#x60;6g-171-6805-40&#x60; - 171 (6805/40 MHz) * &#x60;6g-173-6815-20&#x60; - 173 (6815/20 MHz) * &#x60;6g-175-6825-160&#x60; - 175 (6825/160 MHz) * &#x60;6g-177-6835-20&#x60; - 177 (6835/20 MHz) * &#x60;6g-179-6845-40&#x60; - 179 (6845/40 MHz) * &#x60;6g-181-6855-20&#x60; - 181 (6855/20 MHz) * &#x60;6g-183-6865-80&#x60; - 183 (6865/80 MHz) * &#x60;6g-185-6875-20&#x60; - 185 (6875/20 MHz) * &#x60;6g-187-6885-40&#x60; - 187 (6885/40 MHz) * &#x60;6g-189-6895-20&#x60; - 189 (6895/20 MHz) * &#x60;6g-193-6915-20&#x60; - 193 (6915/20 MHz) * &#x60;6g-195-6925-40&#x60; - 195 (6925/40 MHz) * &#x60;6g-197-6935-20&#x60; - 197 (6935/20 MHz) * &#x60;6g-199-6945-80&#x60; - 199 (6945/80 MHz) * &#x60;6g-201-6955-20&#x60; - 201 (6955/20 MHz) * &#x60;6g-203-6965-40&#x60; - 203 (6965/40 MHz) * &#x60;6g-205-6975-20&#x60; - 205 (6975/20 MHz) * &#x60;6g-207-6985-160&#x60; - 207 (6985/160 MHz) * &#x60;6g-209-6995-20&#x60; - 209 (6995/20 MHz) * &#x60;6g-211-7005-40&#x60; - 211 (7005/40 MHz) * &#x60;6g-213-7015-20&#x60; - 213 (7015/20 MHz) * &#x60;6g-215-7025-80&#x60; - 215 (7025/80 MHz) * &#x60;6g-217-7035-20&#x60; - 217 (7035/20 MHz) * &#x60;6g-219-7045-40&#x60; - 219 (7045/40 MHz) * &#x60;6g-221-7055-20&#x60; - 221 (7055/20 MHz) * &#x60;6g-225-7075-20&#x60; - 225 (7075/20 MHz) * &#x60;6g-227-7085-40&#x60; - 227 (7085/40 MHz) * &#x60;6g-229-7095-20&#x60; - 229 (7095/20 MHz) * &#x60;6g-233-7115-20&#x60; - 233 (7115/20 MHz) * &#x60;60g-1-58320-2160&#x60; - 1 (58.32/2.16 GHz) * &#x60;60g-2-60480-2160&#x60; - 2 (60.48/2.16 GHz) * &#x60;60g-3-62640-2160&#x60; - 3 (62.64/2.16 GHz) * &#x60;60g-4-64800-2160&#x60; - 4 (64.80/2.16 GHz) * &#x60;60g-5-66960-2160&#x60; - 5 (66.96/2.16 GHz) * &#x60;60g-6-69120-2160&#x60; - 6 (69.12/2.16 GHz) * &#x60;60g-9-59400-4320&#x60; - 9 (59.40/4.32 GHz) * &#x60;60g-10-61560-4320&#x60; - 10 (61.56/4.32 GHz) * &#x60;60g-11-63720-4320&#x60; - 11 (63.72/4.32 GHz) * &#x60;60g-12-65880-4320&#x60; - 12 (65.88/4.32 GHz) * &#x60;60g-13-68040-4320&#x60; - 13 (68.04/4.32 GHz) * &#x60;60g-17-60480-6480&#x60; - 17 (60.48/6.48 GHz) * &#x60;60g-18-62640-6480&#x60; - 18 (62.64/6.48 GHz) * &#x60;60g-19-64800-6480&#x60; - 19 (64.80/6.48 GHz) * &#x60;60g-20-66960-6480&#x60; - 20 (66.96/6.48 GHz) * &#x60;60g-25-61560-6480&#x60; - 25 (61.56/8.64 GHz) * &#x60;60g-26-63720-6480&#x60; - 26 (63.72/8.64 GHz) * &#x60;60g-27-65880-6480&#x60; - 27 (65.88/8.64 GHz) | [optional] 
+**PoeMode** | Pointer to [**NullableInterfacePoeModeValue**](InterfacePoeModeValue.md) | * &#x60;pd&#x60; - PD * &#x60;pse&#x60; - PSE | [optional] 
+**PoeType** | Pointer to [**NullableInterfacePoeTypeValue**](InterfacePoeTypeValue.md) | * &#x60;type1-ieee802.3af&#x60; - 802.3af (Type 1) * &#x60;type2-ieee802.3at&#x60; - 802.3at (Type 2) * &#x60;type3-ieee802.3bt&#x60; - 802.3bt (Type 3) * &#x60;type4-ieee802.3bt&#x60; - 802.3bt (Type 4) * &#x60;passive-24v-2pair&#x60; - Passive 24V (2-pair) * &#x60;passive-24v-4pair&#x60; - Passive 24V (4-pair) * &#x60;passive-48v-2pair&#x60; - Passive 48V (2-pair) * &#x60;passive-48v-4pair&#x60; - Passive 48V (4-pair) | [optional] 
 **RfChannelFrequency** | Pointer to **NullableFloat64** | Populated by selected channel (if set) | [optional] 
 **RfChannelWidth** | Pointer to **NullableFloat64** | Populated by selected channel (if set) | [optional] 
 **TxPower** | Pointer to **NullableInt32** |  | [optional] 
-**UntaggedVlan** | Pointer to [**NullableBriefVLANRequest**](BriefVLANRequest.md) |  | [optional] 
-**TaggedVlans** | Pointer to **[]int32** |  | [optional] 
+**UntaggedVlan** | Pointer to **NullableInt64** |  | [optional] 
+**TaggedVlans** | Pointer to **[]int64** |  | [optional] 
+**QinqSvlan** | Pointer to **NullableInt64** |  | [optional] 
+**VlanTranslationPolicy** | Pointer to **NullableInt64** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
-**WirelessLans** | Pointer to **[]int32** |  | [optional] 
-**Vrf** | Pointer to [**NullableBriefVRFRequest**](BriefVRFRequest.md) |  | [optional] 
+**WirelessLans** | Pointer to **[]int64** |  | [optional] 
+**Vrf** | Pointer to **NullableInt64** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -41,7 +47,7 @@ Name | Type | Description | Notes
 
 ### NewWritableInterfaceRequest
 
-`func NewWritableInterfaceRequest(device BriefDeviceRequest, name string, type_ InterfaceTypeValue, ) *WritableInterfaceRequest`
+`func NewWritableInterfaceRequest(device int64, name string, type_ InterfaceTypeValue, ) *WritableInterfaceRequest`
 
 NewWritableInterfaceRequest instantiates a new WritableInterfaceRequest object
 This constructor will assign default values to properties that have it defined,
@@ -58,40 +64,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *WritableInterfaceRequest) GetDevice() BriefDeviceRequest`
+`func (o *WritableInterfaceRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *WritableInterfaceRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *WritableInterfaceRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *WritableInterfaceRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *WritableInterfaceRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
 
 ### GetVdcs
 
-`func (o *WritableInterfaceRequest) GetVdcs() []int32`
+`func (o *WritableInterfaceRequest) GetVdcs() []int64`
 
 GetVdcs returns the Vdcs field if non-nil, zero value otherwise.
 
 ### GetVdcsOk
 
-`func (o *WritableInterfaceRequest) GetVdcsOk() (*[]int32, bool)`
+`func (o *WritableInterfaceRequest) GetVdcsOk() (*[]int64, bool)`
 
 GetVdcsOk returns a tuple with the Vdcs field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVdcs
 
-`func (o *WritableInterfaceRequest) SetVdcs(v []int32)`
+`func (o *WritableInterfaceRequest) SetVdcs(v []int64)`
 
 SetVdcs sets Vdcs field to given value.
 
@@ -103,20 +109,20 @@ HasVdcs returns a boolean if a field has been set.
 
 ### GetModule
 
-`func (o *WritableInterfaceRequest) GetModule() BriefModuleRequest`
+`func (o *WritableInterfaceRequest) GetModule() int64`
 
 GetModule returns the Module field if non-nil, zero value otherwise.
 
 ### GetModuleOk
 
-`func (o *WritableInterfaceRequest) GetModuleOk() (*BriefModuleRequest, bool)`
+`func (o *WritableInterfaceRequest) GetModuleOk() (*int64, bool)`
 
 GetModuleOk returns a tuple with the Module field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModule
 
-`func (o *WritableInterfaceRequest) SetModule(v BriefModuleRequest)`
+`func (o *WritableInterfaceRequest) SetModule(v int64)`
 
 SetModule sets Module field to given value.
 
@@ -201,6 +207,76 @@ and a boolean to check if the value has been set.
 SetType sets Type field to given value.
 
 
+### GetChannels
+
+`func (o *WritableInterfaceRequest) GetChannels() int32`
+
+GetChannels returns the Channels field if non-nil, zero value otherwise.
+
+### GetChannelsOk
+
+`func (o *WritableInterfaceRequest) GetChannelsOk() (*int32, bool)`
+
+GetChannelsOk returns a tuple with the Channels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannels
+
+`func (o *WritableInterfaceRequest) SetChannels(v int32)`
+
+SetChannels sets Channels field to given value.
+
+### HasChannels
+
+`func (o *WritableInterfaceRequest) HasChannels() bool`
+
+HasChannels returns a boolean if a field has been set.
+
+### SetChannelsNil
+
+`func (o *WritableInterfaceRequest) SetChannelsNil(b bool)`
+
+ SetChannelsNil sets the value for Channels to be an explicit nil
+
+### UnsetChannels
+`func (o *WritableInterfaceRequest) UnsetChannels()`
+
+UnsetChannels ensures that no value is present for Channels, not even an explicit nil
+### GetChannelId
+
+`func (o *WritableInterfaceRequest) GetChannelId() int32`
+
+GetChannelId returns the ChannelId field if non-nil, zero value otherwise.
+
+### GetChannelIdOk
+
+`func (o *WritableInterfaceRequest) GetChannelIdOk() (*int32, bool)`
+
+GetChannelIdOk returns a tuple with the ChannelId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelId
+
+`func (o *WritableInterfaceRequest) SetChannelId(v int32)`
+
+SetChannelId sets ChannelId field to given value.
+
+### HasChannelId
+
+`func (o *WritableInterfaceRequest) HasChannelId() bool`
+
+HasChannelId returns a boolean if a field has been set.
+
+### SetChannelIdNil
+
+`func (o *WritableInterfaceRequest) SetChannelIdNil(b bool)`
+
+ SetChannelIdNil sets the value for ChannelId to be an explicit nil
+
+### UnsetChannelId
+`func (o *WritableInterfaceRequest) UnsetChannelId()`
+
+UnsetChannelId ensures that no value is present for ChannelId, not even an explicit nil
 ### GetEnabled
 
 `func (o *WritableInterfaceRequest) GetEnabled() bool`
@@ -228,20 +304,20 @@ HasEnabled returns a boolean if a field has been set.
 
 ### GetParent
 
-`func (o *WritableInterfaceRequest) GetParent() int32`
+`func (o *WritableInterfaceRequest) GetParent() int64`
 
 GetParent returns the Parent field if non-nil, zero value otherwise.
 
 ### GetParentOk
 
-`func (o *WritableInterfaceRequest) GetParentOk() (*int32, bool)`
+`func (o *WritableInterfaceRequest) GetParentOk() (*int64, bool)`
 
 GetParentOk returns a tuple with the Parent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParent
 
-`func (o *WritableInterfaceRequest) SetParent(v int32)`
+`func (o *WritableInterfaceRequest) SetParent(v int64)`
 
 SetParent sets Parent field to given value.
 
@@ -263,20 +339,20 @@ HasParent returns a boolean if a field has been set.
 UnsetParent ensures that no value is present for Parent, not even an explicit nil
 ### GetBridge
 
-`func (o *WritableInterfaceRequest) GetBridge() int32`
+`func (o *WritableInterfaceRequest) GetBridge() int64`
 
 GetBridge returns the Bridge field if non-nil, zero value otherwise.
 
 ### GetBridgeOk
 
-`func (o *WritableInterfaceRequest) GetBridgeOk() (*int32, bool)`
+`func (o *WritableInterfaceRequest) GetBridgeOk() (*int64, bool)`
 
 GetBridgeOk returns a tuple with the Bridge field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBridge
 
-`func (o *WritableInterfaceRequest) SetBridge(v int32)`
+`func (o *WritableInterfaceRequest) SetBridge(v int64)`
 
 SetBridge sets Bridge field to given value.
 
@@ -298,20 +374,20 @@ HasBridge returns a boolean if a field has been set.
 UnsetBridge ensures that no value is present for Bridge, not even an explicit nil
 ### GetLag
 
-`func (o *WritableInterfaceRequest) GetLag() int32`
+`func (o *WritableInterfaceRequest) GetLag() int64`
 
 GetLag returns the Lag field if non-nil, zero value otherwise.
 
 ### GetLagOk
 
-`func (o *WritableInterfaceRequest) GetLagOk() (*int32, bool)`
+`func (o *WritableInterfaceRequest) GetLagOk() (*int64, bool)`
 
 GetLagOk returns a tuple with the Lag field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLag
 
-`func (o *WritableInterfaceRequest) SetLag(v int32)`
+`func (o *WritableInterfaceRequest) SetLag(v int64)`
 
 SetLag sets Lag field to given value.
 
@@ -401,22 +477,57 @@ HasMacAddress returns a boolean if a field has been set.
 `func (o *WritableInterfaceRequest) UnsetMacAddress()`
 
 UnsetMacAddress ensures that no value is present for MacAddress, not even an explicit nil
+### GetPrimaryMacAddress
+
+`func (o *WritableInterfaceRequest) GetPrimaryMacAddress() int64`
+
+GetPrimaryMacAddress returns the PrimaryMacAddress field if non-nil, zero value otherwise.
+
+### GetPrimaryMacAddressOk
+
+`func (o *WritableInterfaceRequest) GetPrimaryMacAddressOk() (*int64, bool)`
+
+GetPrimaryMacAddressOk returns a tuple with the PrimaryMacAddress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrimaryMacAddress
+
+`func (o *WritableInterfaceRequest) SetPrimaryMacAddress(v int64)`
+
+SetPrimaryMacAddress sets PrimaryMacAddress field to given value.
+
+### HasPrimaryMacAddress
+
+`func (o *WritableInterfaceRequest) HasPrimaryMacAddress() bool`
+
+HasPrimaryMacAddress returns a boolean if a field has been set.
+
+### SetPrimaryMacAddressNil
+
+`func (o *WritableInterfaceRequest) SetPrimaryMacAddressNil(b bool)`
+
+ SetPrimaryMacAddressNil sets the value for PrimaryMacAddress to be an explicit nil
+
+### UnsetPrimaryMacAddress
+`func (o *WritableInterfaceRequest) UnsetPrimaryMacAddress()`
+
+UnsetPrimaryMacAddress ensures that no value is present for PrimaryMacAddress, not even an explicit nil
 ### GetSpeed
 
-`func (o *WritableInterfaceRequest) GetSpeed() int32`
+`func (o *WritableInterfaceRequest) GetSpeed() int64`
 
 GetSpeed returns the Speed field if non-nil, zero value otherwise.
 
 ### GetSpeedOk
 
-`func (o *WritableInterfaceRequest) GetSpeedOk() (*int32, bool)`
+`func (o *WritableInterfaceRequest) GetSpeedOk() (*int64, bool)`
 
 GetSpeedOk returns a tuple with the Speed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpeed
 
-`func (o *WritableInterfaceRequest) SetSpeed(v int32)`
+`func (o *WritableInterfaceRequest) SetSpeed(v int64)`
 
 SetSpeed sets Speed field to given value.
 
@@ -438,20 +549,20 @@ HasSpeed returns a boolean if a field has been set.
 UnsetSpeed ensures that no value is present for Speed, not even an explicit nil
 ### GetDuplex
 
-`func (o *WritableInterfaceRequest) GetDuplex() InterfaceRequestDuplex`
+`func (o *WritableInterfaceRequest) GetDuplex() InterfaceDuplexValue`
 
 GetDuplex returns the Duplex field if non-nil, zero value otherwise.
 
 ### GetDuplexOk
 
-`func (o *WritableInterfaceRequest) GetDuplexOk() (*InterfaceRequestDuplex, bool)`
+`func (o *WritableInterfaceRequest) GetDuplexOk() (*InterfaceDuplexValue, bool)`
 
 GetDuplexOk returns a tuple with the Duplex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDuplex
 
-`func (o *WritableInterfaceRequest) SetDuplex(v InterfaceRequestDuplex)`
+`func (o *WritableInterfaceRequest) SetDuplex(v InterfaceDuplexValue)`
 
 SetDuplex sets Duplex field to given value.
 
@@ -558,20 +669,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetMode
 
-`func (o *WritableInterfaceRequest) GetMode() PatchedWritableInterfaceRequestMode`
+`func (o *WritableInterfaceRequest) GetMode() InterfaceModeValue`
 
 GetMode returns the Mode field if non-nil, zero value otherwise.
 
 ### GetModeOk
 
-`func (o *WritableInterfaceRequest) GetModeOk() (*PatchedWritableInterfaceRequestMode, bool)`
+`func (o *WritableInterfaceRequest) GetModeOk() (*InterfaceModeValue, bool)`
 
 GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMode
 
-`func (o *WritableInterfaceRequest) SetMode(v PatchedWritableInterfaceRequestMode)`
+`func (o *WritableInterfaceRequest) SetMode(v InterfaceModeValue)`
 
 SetMode sets Mode field to given value.
 
@@ -581,22 +692,32 @@ SetMode sets Mode field to given value.
 
 HasMode returns a boolean if a field has been set.
 
+### SetModeNil
+
+`func (o *WritableInterfaceRequest) SetModeNil(b bool)`
+
+ SetModeNil sets the value for Mode to be an explicit nil
+
+### UnsetMode
+`func (o *WritableInterfaceRequest) UnsetMode()`
+
+UnsetMode ensures that no value is present for Mode, not even an explicit nil
 ### GetRfRole
 
-`func (o *WritableInterfaceRequest) GetRfRole() WirelessRole`
+`func (o *WritableInterfaceRequest) GetRfRole() InterfaceRfRoleValue`
 
 GetRfRole returns the RfRole field if non-nil, zero value otherwise.
 
 ### GetRfRoleOk
 
-`func (o *WritableInterfaceRequest) GetRfRoleOk() (*WirelessRole, bool)`
+`func (o *WritableInterfaceRequest) GetRfRoleOk() (*InterfaceRfRoleValue, bool)`
 
 GetRfRoleOk returns a tuple with the RfRole field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRfRole
 
-`func (o *WritableInterfaceRequest) SetRfRole(v WirelessRole)`
+`func (o *WritableInterfaceRequest) SetRfRole(v InterfaceRfRoleValue)`
 
 SetRfRole sets RfRole field to given value.
 
@@ -606,22 +727,32 @@ SetRfRole sets RfRole field to given value.
 
 HasRfRole returns a boolean if a field has been set.
 
+### SetRfRoleNil
+
+`func (o *WritableInterfaceRequest) SetRfRoleNil(b bool)`
+
+ SetRfRoleNil sets the value for RfRole to be an explicit nil
+
+### UnsetRfRole
+`func (o *WritableInterfaceRequest) UnsetRfRole()`
+
+UnsetRfRole ensures that no value is present for RfRole, not even an explicit nil
 ### GetRfChannel
 
-`func (o *WritableInterfaceRequest) GetRfChannel() WirelessChannel`
+`func (o *WritableInterfaceRequest) GetRfChannel() InterfaceRfChannelValue`
 
 GetRfChannel returns the RfChannel field if non-nil, zero value otherwise.
 
 ### GetRfChannelOk
 
-`func (o *WritableInterfaceRequest) GetRfChannelOk() (*WirelessChannel, bool)`
+`func (o *WritableInterfaceRequest) GetRfChannelOk() (*InterfaceRfChannelValue, bool)`
 
 GetRfChannelOk returns a tuple with the RfChannel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRfChannel
 
-`func (o *WritableInterfaceRequest) SetRfChannel(v WirelessChannel)`
+`func (o *WritableInterfaceRequest) SetRfChannel(v InterfaceRfChannelValue)`
 
 SetRfChannel sets RfChannel field to given value.
 
@@ -631,6 +762,16 @@ SetRfChannel sets RfChannel field to given value.
 
 HasRfChannel returns a boolean if a field has been set.
 
+### SetRfChannelNil
+
+`func (o *WritableInterfaceRequest) SetRfChannelNil(b bool)`
+
+ SetRfChannelNil sets the value for RfChannel to be an explicit nil
+
+### UnsetRfChannel
+`func (o *WritableInterfaceRequest) UnsetRfChannel()`
+
+UnsetRfChannel ensures that no value is present for RfChannel, not even an explicit nil
 ### GetPoeMode
 
 `func (o *WritableInterfaceRequest) GetPoeMode() InterfacePoeModeValue`
@@ -656,6 +797,16 @@ SetPoeMode sets PoeMode field to given value.
 
 HasPoeMode returns a boolean if a field has been set.
 
+### SetPoeModeNil
+
+`func (o *WritableInterfaceRequest) SetPoeModeNil(b bool)`
+
+ SetPoeModeNil sets the value for PoeMode to be an explicit nil
+
+### UnsetPoeMode
+`func (o *WritableInterfaceRequest) UnsetPoeMode()`
+
+UnsetPoeMode ensures that no value is present for PoeMode, not even an explicit nil
 ### GetPoeType
 
 `func (o *WritableInterfaceRequest) GetPoeType() InterfacePoeTypeValue`
@@ -681,6 +832,16 @@ SetPoeType sets PoeType field to given value.
 
 HasPoeType returns a boolean if a field has been set.
 
+### SetPoeTypeNil
+
+`func (o *WritableInterfaceRequest) SetPoeTypeNil(b bool)`
+
+ SetPoeTypeNil sets the value for PoeType to be an explicit nil
+
+### UnsetPoeType
+`func (o *WritableInterfaceRequest) UnsetPoeType()`
+
+UnsetPoeType ensures that no value is present for PoeType, not even an explicit nil
 ### GetRfChannelFrequency
 
 `func (o *WritableInterfaceRequest) GetRfChannelFrequency() float64`
@@ -788,20 +949,20 @@ HasTxPower returns a boolean if a field has been set.
 UnsetTxPower ensures that no value is present for TxPower, not even an explicit nil
 ### GetUntaggedVlan
 
-`func (o *WritableInterfaceRequest) GetUntaggedVlan() BriefVLANRequest`
+`func (o *WritableInterfaceRequest) GetUntaggedVlan() int64`
 
 GetUntaggedVlan returns the UntaggedVlan field if non-nil, zero value otherwise.
 
 ### GetUntaggedVlanOk
 
-`func (o *WritableInterfaceRequest) GetUntaggedVlanOk() (*BriefVLANRequest, bool)`
+`func (o *WritableInterfaceRequest) GetUntaggedVlanOk() (*int64, bool)`
 
 GetUntaggedVlanOk returns a tuple with the UntaggedVlan field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUntaggedVlan
 
-`func (o *WritableInterfaceRequest) SetUntaggedVlan(v BriefVLANRequest)`
+`func (o *WritableInterfaceRequest) SetUntaggedVlan(v int64)`
 
 SetUntaggedVlan sets UntaggedVlan field to given value.
 
@@ -823,20 +984,20 @@ HasUntaggedVlan returns a boolean if a field has been set.
 UnsetUntaggedVlan ensures that no value is present for UntaggedVlan, not even an explicit nil
 ### GetTaggedVlans
 
-`func (o *WritableInterfaceRequest) GetTaggedVlans() []int32`
+`func (o *WritableInterfaceRequest) GetTaggedVlans() []int64`
 
 GetTaggedVlans returns the TaggedVlans field if non-nil, zero value otherwise.
 
 ### GetTaggedVlansOk
 
-`func (o *WritableInterfaceRequest) GetTaggedVlansOk() (*[]int32, bool)`
+`func (o *WritableInterfaceRequest) GetTaggedVlansOk() (*[]int64, bool)`
 
 GetTaggedVlansOk returns a tuple with the TaggedVlans field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTaggedVlans
 
-`func (o *WritableInterfaceRequest) SetTaggedVlans(v []int32)`
+`func (o *WritableInterfaceRequest) SetTaggedVlans(v []int64)`
 
 SetTaggedVlans sets TaggedVlans field to given value.
 
@@ -846,6 +1007,76 @@ SetTaggedVlans sets TaggedVlans field to given value.
 
 HasTaggedVlans returns a boolean if a field has been set.
 
+### GetQinqSvlan
+
+`func (o *WritableInterfaceRequest) GetQinqSvlan() int64`
+
+GetQinqSvlan returns the QinqSvlan field if non-nil, zero value otherwise.
+
+### GetQinqSvlanOk
+
+`func (o *WritableInterfaceRequest) GetQinqSvlanOk() (*int64, bool)`
+
+GetQinqSvlanOk returns a tuple with the QinqSvlan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQinqSvlan
+
+`func (o *WritableInterfaceRequest) SetQinqSvlan(v int64)`
+
+SetQinqSvlan sets QinqSvlan field to given value.
+
+### HasQinqSvlan
+
+`func (o *WritableInterfaceRequest) HasQinqSvlan() bool`
+
+HasQinqSvlan returns a boolean if a field has been set.
+
+### SetQinqSvlanNil
+
+`func (o *WritableInterfaceRequest) SetQinqSvlanNil(b bool)`
+
+ SetQinqSvlanNil sets the value for QinqSvlan to be an explicit nil
+
+### UnsetQinqSvlan
+`func (o *WritableInterfaceRequest) UnsetQinqSvlan()`
+
+UnsetQinqSvlan ensures that no value is present for QinqSvlan, not even an explicit nil
+### GetVlanTranslationPolicy
+
+`func (o *WritableInterfaceRequest) GetVlanTranslationPolicy() int64`
+
+GetVlanTranslationPolicy returns the VlanTranslationPolicy field if non-nil, zero value otherwise.
+
+### GetVlanTranslationPolicyOk
+
+`func (o *WritableInterfaceRequest) GetVlanTranslationPolicyOk() (*int64, bool)`
+
+GetVlanTranslationPolicyOk returns a tuple with the VlanTranslationPolicy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVlanTranslationPolicy
+
+`func (o *WritableInterfaceRequest) SetVlanTranslationPolicy(v int64)`
+
+SetVlanTranslationPolicy sets VlanTranslationPolicy field to given value.
+
+### HasVlanTranslationPolicy
+
+`func (o *WritableInterfaceRequest) HasVlanTranslationPolicy() bool`
+
+HasVlanTranslationPolicy returns a boolean if a field has been set.
+
+### SetVlanTranslationPolicyNil
+
+`func (o *WritableInterfaceRequest) SetVlanTranslationPolicyNil(b bool)`
+
+ SetVlanTranslationPolicyNil sets the value for VlanTranslationPolicy to be an explicit nil
+
+### UnsetVlanTranslationPolicy
+`func (o *WritableInterfaceRequest) UnsetVlanTranslationPolicy()`
+
+UnsetVlanTranslationPolicy ensures that no value is present for VlanTranslationPolicy, not even an explicit nil
 ### GetMarkConnected
 
 `func (o *WritableInterfaceRequest) GetMarkConnected() bool`
@@ -873,20 +1104,20 @@ HasMarkConnected returns a boolean if a field has been set.
 
 ### GetWirelessLans
 
-`func (o *WritableInterfaceRequest) GetWirelessLans() []int32`
+`func (o *WritableInterfaceRequest) GetWirelessLans() []int64`
 
 GetWirelessLans returns the WirelessLans field if non-nil, zero value otherwise.
 
 ### GetWirelessLansOk
 
-`func (o *WritableInterfaceRequest) GetWirelessLansOk() (*[]int32, bool)`
+`func (o *WritableInterfaceRequest) GetWirelessLansOk() (*[]int64, bool)`
 
 GetWirelessLansOk returns a tuple with the WirelessLans field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWirelessLans
 
-`func (o *WritableInterfaceRequest) SetWirelessLans(v []int32)`
+`func (o *WritableInterfaceRequest) SetWirelessLans(v []int64)`
 
 SetWirelessLans sets WirelessLans field to given value.
 
@@ -898,20 +1129,20 @@ HasWirelessLans returns a boolean if a field has been set.
 
 ### GetVrf
 
-`func (o *WritableInterfaceRequest) GetVrf() BriefVRFRequest`
+`func (o *WritableInterfaceRequest) GetVrf() int64`
 
 GetVrf returns the Vrf field if non-nil, zero value otherwise.
 
 ### GetVrfOk
 
-`func (o *WritableInterfaceRequest) GetVrfOk() (*BriefVRFRequest, bool)`
+`func (o *WritableInterfaceRequest) GetVrfOk() (*int64, bool)`
 
 GetVrfOk returns a tuple with the Vrf field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVrf
 
-`func (o *WritableInterfaceRequest) SetVrf(v BriefVRFRequest)`
+`func (o *WritableInterfaceRequest) SetVrf(v int64)`
 
 SetVrf sets Vrf field to given value.
 
@@ -931,6 +1162,41 @@ HasVrf returns a boolean if a field has been set.
 `func (o *WritableInterfaceRequest) UnsetVrf()`
 
 UnsetVrf ensures that no value is present for Vrf, not even an explicit nil
+### GetOwner
+
+`func (o *WritableInterfaceRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableInterfaceRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableInterfaceRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableInterfaceRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableInterfaceRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableInterfaceRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *WritableInterfaceRequest) GetTags() []NestedTagRequest`

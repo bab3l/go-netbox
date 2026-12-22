@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | 
-**Module** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
+**Device** | **int64** |  | 
+**Module** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**PatchedWritableConsolePortRequestType**](PatchedWritableConsolePortRequestType.md) |  | [optional] 
-**Speed** | Pointer to [**NullablePatchedWritableConsolePortRequestSpeed**](PatchedWritableConsolePortRequestSpeed.md) |  | [optional] 
+**Type** | Pointer to [**NullableConsoleServerPortTypeValue**](ConsoleServerPortTypeValue.md) | Physical port type  * &#x60;de-9&#x60; - DE-9 * &#x60;db-25&#x60; - DB-25 * &#x60;rj-11&#x60; - RJ-11 * &#x60;rj-12&#x60; - RJ-12 * &#x60;rj-45&#x60; - RJ-45 * &#x60;mini-din-8&#x60; - Mini-DIN 8 * &#x60;usb-a&#x60; - USB Type A * &#x60;usb-b&#x60; - USB Type B * &#x60;usb-c&#x60; - USB Type C * &#x60;usb-mini-a&#x60; - USB Mini A * &#x60;usb-mini-b&#x60; - USB Mini B * &#x60;usb-micro-a&#x60; - USB Micro A * &#x60;usb-micro-b&#x60; - USB Micro B * &#x60;usb-micro-ab&#x60; - USB Micro AB * &#x60;other&#x60; - Other | [optional] 
+**Speed** | Pointer to [**NullableConsoleServerPortSpeedValue**](ConsoleServerPortSpeedValue.md) | Port speed in bits per second  * &#x60;1200&#x60; - 1200 bps * &#x60;2400&#x60; - 2400 bps * &#x60;4800&#x60; - 4800 bps * &#x60;9600&#x60; - 9600 bps * &#x60;19200&#x60; - 19.2 kbps * &#x60;38400&#x60; - 38.4 kbps * &#x60;57600&#x60; - 57.6 kbps * &#x60;115200&#x60; - 115.2 kbps | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -19,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewWritableConsoleServerPortRequest
 
-`func NewWritableConsoleServerPortRequest(device BriefDeviceRequest, name string, ) *WritableConsoleServerPortRequest`
+`func NewWritableConsoleServerPortRequest(device int64, name string, ) *WritableConsoleServerPortRequest`
 
 NewWritableConsoleServerPortRequest instantiates a new WritableConsoleServerPortRequest object
 This constructor will assign default values to properties that have it defined,
@@ -36,40 +37,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *WritableConsoleServerPortRequest) GetDevice() BriefDeviceRequest`
+`func (o *WritableConsoleServerPortRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *WritableConsoleServerPortRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *WritableConsoleServerPortRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *WritableConsoleServerPortRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *WritableConsoleServerPortRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
 
 ### GetModule
 
-`func (o *WritableConsoleServerPortRequest) GetModule() BriefModuleRequest`
+`func (o *WritableConsoleServerPortRequest) GetModule() int64`
 
 GetModule returns the Module field if non-nil, zero value otherwise.
 
 ### GetModuleOk
 
-`func (o *WritableConsoleServerPortRequest) GetModuleOk() (*BriefModuleRequest, bool)`
+`func (o *WritableConsoleServerPortRequest) GetModuleOk() (*int64, bool)`
 
 GetModuleOk returns a tuple with the Module field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModule
 
-`func (o *WritableConsoleServerPortRequest) SetModule(v BriefModuleRequest)`
+`func (o *WritableConsoleServerPortRequest) SetModule(v int64)`
 
 SetModule sets Module field to given value.
 
@@ -136,20 +137,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *WritableConsoleServerPortRequest) GetType() PatchedWritableConsolePortRequestType`
+`func (o *WritableConsoleServerPortRequest) GetType() ConsoleServerPortTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *WritableConsoleServerPortRequest) GetTypeOk() (*PatchedWritableConsolePortRequestType, bool)`
+`func (o *WritableConsoleServerPortRequest) GetTypeOk() (*ConsoleServerPortTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *WritableConsoleServerPortRequest) SetType(v PatchedWritableConsolePortRequestType)`
+`func (o *WritableConsoleServerPortRequest) SetType(v ConsoleServerPortTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -159,22 +160,32 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *WritableConsoleServerPortRequest) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *WritableConsoleServerPortRequest) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetSpeed
 
-`func (o *WritableConsoleServerPortRequest) GetSpeed() PatchedWritableConsolePortRequestSpeed`
+`func (o *WritableConsoleServerPortRequest) GetSpeed() ConsoleServerPortSpeedValue`
 
 GetSpeed returns the Speed field if non-nil, zero value otherwise.
 
 ### GetSpeedOk
 
-`func (o *WritableConsoleServerPortRequest) GetSpeedOk() (*PatchedWritableConsolePortRequestSpeed, bool)`
+`func (o *WritableConsoleServerPortRequest) GetSpeedOk() (*ConsoleServerPortSpeedValue, bool)`
 
 GetSpeedOk returns a tuple with the Speed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpeed
 
-`func (o *WritableConsoleServerPortRequest) SetSpeed(v PatchedWritableConsolePortRequestSpeed)`
+`func (o *WritableConsoleServerPortRequest) SetSpeed(v ConsoleServerPortSpeedValue)`
 
 SetSpeed sets Speed field to given value.
 
@@ -244,6 +255,41 @@ SetMarkConnected sets MarkConnected field to given value.
 
 HasMarkConnected returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableConsoleServerPortRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableConsoleServerPortRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableConsoleServerPortRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableConsoleServerPortRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableConsoleServerPortRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableConsoleServerPortRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *WritableConsoleServerPortRequest) GetTags() []NestedTagRequest`

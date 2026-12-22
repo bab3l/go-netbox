@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -13,19 +13,23 @@ Name | Type | Description | Notes
 **Color** | Pointer to **string** |  | [optional] 
 **VmRole** | Pointer to **bool** | Virtual machines may be assigned to this role | [optional] 
 **ConfigTemplate** | Pointer to [**NullableBriefConfigTemplate**](BriefConfigTemplate.md) |  | [optional] 
+**Parent** | Pointer to [**NullableNestedDeviceRole**](NestedDeviceRole.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
-**DeviceCount** | Pointer to **int64** |  | [optional] [readonly] 
-**VirtualmachineCount** | Pointer to **int64** |  | [optional] [readonly] 
+**DeviceCount** | Pointer to **int32** |  | [optional] [readonly] [default to 0]
+**VirtualmachineCount** | Pointer to **int32** |  | [optional] [readonly] [default to 0]
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
+**Comments** | Pointer to **string** |  | [optional] 
+**Depth** | **int32** |  | [readonly] 
 
 ## Methods
 
 ### NewDeviceRole
 
-`func NewDeviceRole(id int32, url string, display string, name string, slug string, ) *DeviceRole`
+`func NewDeviceRole(id int64, url string, display string, name string, slug string, depth int32, ) *DeviceRole`
 
 NewDeviceRole instantiates a new DeviceRole object
 This constructor will assign default values to properties that have it defined,
@@ -42,20 +46,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *DeviceRole) GetId() int32`
+`func (o *DeviceRole) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *DeviceRole) GetIdOk() (*int32, bool)`
+`func (o *DeviceRole) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *DeviceRole) SetId(v int32)`
+`func (o *DeviceRole) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -250,6 +254,41 @@ HasConfigTemplate returns a boolean if a field has been set.
 `func (o *DeviceRole) UnsetConfigTemplate()`
 
 UnsetConfigTemplate ensures that no value is present for ConfigTemplate, not even an explicit nil
+### GetParent
+
+`func (o *DeviceRole) GetParent() NestedDeviceRole`
+
+GetParent returns the Parent field if non-nil, zero value otherwise.
+
+### GetParentOk
+
+`func (o *DeviceRole) GetParentOk() (*NestedDeviceRole, bool)`
+
+GetParentOk returns a tuple with the Parent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetParent
+
+`func (o *DeviceRole) SetParent(v NestedDeviceRole)`
+
+SetParent sets Parent field to given value.
+
+### HasParent
+
+`func (o *DeviceRole) HasParent() bool`
+
+HasParent returns a boolean if a field has been set.
+
+### SetParentNil
+
+`func (o *DeviceRole) SetParentNil(b bool)`
+
+ SetParentNil sets the value for Parent to be an explicit nil
+
+### UnsetParent
+`func (o *DeviceRole) UnsetParent()`
+
+UnsetParent ensures that no value is present for Parent, not even an explicit nil
 ### GetDescription
 
 `func (o *DeviceRole) GetDescription() string`
@@ -397,20 +436,20 @@ HasLastUpdated returns a boolean if a field has been set.
 UnsetLastUpdated ensures that no value is present for LastUpdated, not even an explicit nil
 ### GetDeviceCount
 
-`func (o *DeviceRole) GetDeviceCount() int64`
+`func (o *DeviceRole) GetDeviceCount() int32`
 
 GetDeviceCount returns the DeviceCount field if non-nil, zero value otherwise.
 
 ### GetDeviceCountOk
 
-`func (o *DeviceRole) GetDeviceCountOk() (*int64, bool)`
+`func (o *DeviceRole) GetDeviceCountOk() (*int32, bool)`
 
 GetDeviceCountOk returns a tuple with the DeviceCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceCount
 
-`func (o *DeviceRole) SetDeviceCount(v int64)`
+`func (o *DeviceRole) SetDeviceCount(v int32)`
 
 SetDeviceCount sets DeviceCount field to given value.
 
@@ -422,20 +461,20 @@ HasDeviceCount returns a boolean if a field has been set.
 
 ### GetVirtualmachineCount
 
-`func (o *DeviceRole) GetVirtualmachineCount() int64`
+`func (o *DeviceRole) GetVirtualmachineCount() int32`
 
 GetVirtualmachineCount returns the VirtualmachineCount field if non-nil, zero value otherwise.
 
 ### GetVirtualmachineCountOk
 
-`func (o *DeviceRole) GetVirtualmachineCountOk() (*int64, bool)`
+`func (o *DeviceRole) GetVirtualmachineCountOk() (*int32, bool)`
 
 GetVirtualmachineCountOk returns a tuple with the VirtualmachineCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVirtualmachineCount
 
-`func (o *DeviceRole) SetVirtualmachineCount(v int64)`
+`func (o *DeviceRole) SetVirtualmachineCount(v int32)`
 
 SetVirtualmachineCount sets VirtualmachineCount field to given value.
 
@@ -444,6 +483,86 @@ SetVirtualmachineCount sets VirtualmachineCount field to given value.
 `func (o *DeviceRole) HasVirtualmachineCount() bool`
 
 HasVirtualmachineCount returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *DeviceRole) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *DeviceRole) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *DeviceRole) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *DeviceRole) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *DeviceRole) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *DeviceRole) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+### GetComments
+
+`func (o *DeviceRole) GetComments() string`
+
+GetComments returns the Comments field if non-nil, zero value otherwise.
+
+### GetCommentsOk
+
+`func (o *DeviceRole) GetCommentsOk() (*string, bool)`
+
+GetCommentsOk returns a tuple with the Comments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComments
+
+`func (o *DeviceRole) SetComments(v string)`
+
+SetComments sets Comments field to given value.
+
+### HasComments
+
+`func (o *DeviceRole) HasComments() bool`
+
+HasComments returns a boolean if a field has been set.
+
+### GetDepth
+
+`func (o *DeviceRole) GetDepth() int32`
+
+GetDepth returns the Depth field if non-nil, zero value otherwise.
+
+### GetDepthOk
+
+`func (o *DeviceRole) GetDepthOk() (*int32, bool)`
+
+GetDepthOk returns a tuple with the Depth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDepth
+
+`func (o *DeviceRole) SetDepth(v int32)`
+
+SetDepth sets Depth field to given value.
+
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

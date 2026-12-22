@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,8 +12,9 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** |  | [optional] 
 **Version** | [**IKEPolicyVersion**](IKEPolicyVersion.md) |  | 
 **Mode** | Pointer to [**IKEPolicyMode**](IKEPolicyMode.md) |  | [optional] 
-**Proposals** | Pointer to [**[]IKEProposal**](IKEProposal.md) |  | [optional] 
+**Proposals** | Pointer to [**[]BriefIKEProposal**](BriefIKEProposal.md) |  | [optional] 
 **PresharedKey** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewIKEPolicy
 
-`func NewIKEPolicy(id int32, url string, display string, name string, version IKEPolicyVersion, ) *IKEPolicy`
+`func NewIKEPolicy(id int64, url string, display string, name string, version IKEPolicyVersion, ) *IKEPolicy`
 
 NewIKEPolicy instantiates a new IKEPolicy object
 This constructor will assign default values to properties that have it defined,
@@ -41,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *IKEPolicy) GetId() int32`
+`func (o *IKEPolicy) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *IKEPolicy) GetIdOk() (*int32, bool)`
+`func (o *IKEPolicy) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *IKEPolicy) SetId(v int32)`
+`func (o *IKEPolicy) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -216,20 +217,20 @@ HasMode returns a boolean if a field has been set.
 
 ### GetProposals
 
-`func (o *IKEPolicy) GetProposals() []IKEProposal`
+`func (o *IKEPolicy) GetProposals() []BriefIKEProposal`
 
 GetProposals returns the Proposals field if non-nil, zero value otherwise.
 
 ### GetProposalsOk
 
-`func (o *IKEPolicy) GetProposalsOk() (*[]IKEProposal, bool)`
+`func (o *IKEPolicy) GetProposalsOk() (*[]BriefIKEProposal, bool)`
 
 GetProposalsOk returns a tuple with the Proposals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProposals
 
-`func (o *IKEPolicy) SetProposals(v []IKEProposal)`
+`func (o *IKEPolicy) SetProposals(v []BriefIKEProposal)`
 
 SetProposals sets Proposals field to given value.
 
@@ -264,6 +265,41 @@ SetPresharedKey sets PresharedKey field to given value.
 
 HasPresharedKey returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *IKEPolicy) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IKEPolicy) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IKEPolicy) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IKEPolicy) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IKEPolicy) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IKEPolicy) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IKEPolicy) GetComments() string`

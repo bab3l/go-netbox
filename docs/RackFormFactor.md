@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**PatchedWritableRackRequestFormFactor**](PatchedWritableRackRequestFormFactor.md) |  | [optional] 
+**Value** | Pointer to [**RackFormFactorValue**](RackFormFactorValue.md) |  | [optional] 
 **Label** | Pointer to [**RackFormFactorLabel**](RackFormFactorLabel.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *RackFormFactor) GetValue() PatchedWritableRackRequestFormFactor`
+`func (o *RackFormFactor) GetValue() RackFormFactorValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *RackFormFactor) GetValueOk() (*PatchedWritableRackRequestFormFactor, bool)`
+`func (o *RackFormFactor) GetValueOk() (*RackFormFactorValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *RackFormFactor) SetValue(v PatchedWritableRackRequestFormFactor)`
+`func (o *RackFormFactor) SetValue(v RackFormFactorValue)`
 
 SetValue sets Value field to given value.
 

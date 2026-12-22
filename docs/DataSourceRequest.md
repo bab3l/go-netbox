@@ -5,20 +5,23 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Type** | [**DataSourceTypeValue**](DataSourceTypeValue.md) |  | 
+**Type** | [**DataSourceRequestType**](DataSourceRequestType.md) |  | 
 **SourceUrl** | **string** |  | 
 **Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**SyncInterval** | Pointer to [**NullableDataSourceSyncIntervalValue**](DataSourceSyncIntervalValue.md) | * &#x60;1&#x60; - Minutely * &#x60;60&#x60; - Hourly * &#x60;720&#x60; - 12 hours * &#x60;1440&#x60; - Daily * &#x60;10080&#x60; - Weekly * &#x60;43200&#x60; - 30 days | [optional] 
 **Parameters** | Pointer to **interface{}** |  | [optional] 
-**IgnoreRules** | Pointer to **string** | Patterns (one per line) matching files to ignore when syncing | [optional] 
+**IgnoreRules** | Pointer to **string** | Patterns (one per line) matching files or paths to ignore when syncing | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
+**Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
 
 ### NewDataSourceRequest
 
-`func NewDataSourceRequest(name string, type_ DataSourceTypeValue, sourceUrl string, ) *DataSourceRequest`
+`func NewDataSourceRequest(name string, type_ DataSourceRequestType, sourceUrl string, ) *DataSourceRequest`
 
 NewDataSourceRequest instantiates a new DataSourceRequest object
 This constructor will assign default values to properties that have it defined,
@@ -55,20 +58,20 @@ SetName sets Name field to given value.
 
 ### GetType
 
-`func (o *DataSourceRequest) GetType() DataSourceTypeValue`
+`func (o *DataSourceRequest) GetType() DataSourceRequestType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *DataSourceRequest) GetTypeOk() (*DataSourceTypeValue, bool)`
+`func (o *DataSourceRequest) GetTypeOk() (*DataSourceRequestType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *DataSourceRequest) SetType(v DataSourceTypeValue)`
+`func (o *DataSourceRequest) SetType(v DataSourceRequestType)`
 
 SetType sets Type field to given value.
 
@@ -143,6 +146,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetSyncInterval
+
+`func (o *DataSourceRequest) GetSyncInterval() DataSourceSyncIntervalValue`
+
+GetSyncInterval returns the SyncInterval field if non-nil, zero value otherwise.
+
+### GetSyncIntervalOk
+
+`func (o *DataSourceRequest) GetSyncIntervalOk() (*DataSourceSyncIntervalValue, bool)`
+
+GetSyncIntervalOk returns a tuple with the SyncInterval field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSyncInterval
+
+`func (o *DataSourceRequest) SetSyncInterval(v DataSourceSyncIntervalValue)`
+
+SetSyncInterval sets SyncInterval field to given value.
+
+### HasSyncInterval
+
+`func (o *DataSourceRequest) HasSyncInterval() bool`
+
+HasSyncInterval returns a boolean if a field has been set.
+
+### SetSyncIntervalNil
+
+`func (o *DataSourceRequest) SetSyncIntervalNil(b bool)`
+
+ SetSyncIntervalNil sets the value for SyncInterval to be an explicit nil
+
+### UnsetSyncInterval
+`func (o *DataSourceRequest) UnsetSyncInterval()`
+
+UnsetSyncInterval ensures that no value is present for SyncInterval, not even an explicit nil
 ### GetParameters
 
 `func (o *DataSourceRequest) GetParameters() interface{}`
@@ -203,6 +241,41 @@ SetIgnoreRules sets IgnoreRules field to given value.
 
 HasIgnoreRules returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *DataSourceRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *DataSourceRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *DataSourceRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *DataSourceRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *DataSourceRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *DataSourceRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *DataSourceRequest) GetComments() string`
@@ -227,6 +300,31 @@ SetComments sets Comments field to given value.
 `func (o *DataSourceRequest) HasComments() bool`
 
 HasComments returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *DataSourceRequest) GetTags() []NestedTagRequest`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *DataSourceRequest) GetTagsOk() (*[]NestedTagRequest, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *DataSourceRequest) SetTags(v []NestedTagRequest)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *DataSourceRequest) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 ### GetCustomFields
 

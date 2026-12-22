@@ -5,15 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Address** | **string** |  | 
-**Vrf** | Pointer to [**NullableBriefVRFRequest**](BriefVRFRequest.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**Status** | Pointer to [**PatchedWritableIPAddressRequestStatus**](PatchedWritableIPAddressRequestStatus.md) |  | [optional] 
-**Role** | Pointer to [**PatchedWritableIPAddressRequestRole**](PatchedWritableIPAddressRequestRole.md) |  | [optional] 
+**Vrf** | Pointer to **NullableInt64** |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**Status** | Pointer to [**IPAddressStatusValue**](IPAddressStatusValue.md) |  | [optional] 
+**Role** | Pointer to [**NullableIPAddressRoleValue**](IPAddressRoleValue.md) | The functional role of this IP  * &#x60;loopback&#x60; - Loopback * &#x60;secondary&#x60; - Secondary * &#x60;anycast&#x60; - Anycast * &#x60;vip&#x60; - VIP * &#x60;vrrp&#x60; - VRRP * &#x60;hsrp&#x60; - HSRP * &#x60;glbp&#x60; - GLBP * &#x60;carp&#x60; - CARP | [optional] 
 **AssignedObjectType** | Pointer to **NullableString** |  | [optional] 
 **AssignedObjectId** | Pointer to **NullableInt64** |  | [optional] 
-**NatInside** | Pointer to **NullableInt32** | The IP for which this address is the \&quot;outside\&quot; IP | [optional] 
+**NatInside** | Pointer to **NullableInt64** | The IP for which this address is the \&quot;outside\&quot; IP | [optional] 
 **DnsName** | Pointer to **string** | Hostname or FQDN (not case-sensitive) | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -59,20 +60,20 @@ SetAddress sets Address field to given value.
 
 ### GetVrf
 
-`func (o *WritableIPAddressRequest) GetVrf() BriefVRFRequest`
+`func (o *WritableIPAddressRequest) GetVrf() int64`
 
 GetVrf returns the Vrf field if non-nil, zero value otherwise.
 
 ### GetVrfOk
 
-`func (o *WritableIPAddressRequest) GetVrfOk() (*BriefVRFRequest, bool)`
+`func (o *WritableIPAddressRequest) GetVrfOk() (*int64, bool)`
 
 GetVrfOk returns a tuple with the Vrf field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVrf
 
-`func (o *WritableIPAddressRequest) SetVrf(v BriefVRFRequest)`
+`func (o *WritableIPAddressRequest) SetVrf(v int64)`
 
 SetVrf sets Vrf field to given value.
 
@@ -94,20 +95,20 @@ HasVrf returns a boolean if a field has been set.
 UnsetVrf ensures that no value is present for Vrf, not even an explicit nil
 ### GetTenant
 
-`func (o *WritableIPAddressRequest) GetTenant() BriefTenantRequest`
+`func (o *WritableIPAddressRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritableIPAddressRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritableIPAddressRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritableIPAddressRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritableIPAddressRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -129,20 +130,20 @@ HasTenant returns a boolean if a field has been set.
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetStatus
 
-`func (o *WritableIPAddressRequest) GetStatus() PatchedWritableIPAddressRequestStatus`
+`func (o *WritableIPAddressRequest) GetStatus() IPAddressStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritableIPAddressRequest) GetStatusOk() (*PatchedWritableIPAddressRequestStatus, bool)`
+`func (o *WritableIPAddressRequest) GetStatusOk() (*IPAddressStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritableIPAddressRequest) SetStatus(v PatchedWritableIPAddressRequestStatus)`
+`func (o *WritableIPAddressRequest) SetStatus(v IPAddressStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -154,20 +155,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetRole
 
-`func (o *WritableIPAddressRequest) GetRole() PatchedWritableIPAddressRequestRole`
+`func (o *WritableIPAddressRequest) GetRole() IPAddressRoleValue`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *WritableIPAddressRequest) GetRoleOk() (*PatchedWritableIPAddressRequestRole, bool)`
+`func (o *WritableIPAddressRequest) GetRoleOk() (*IPAddressRoleValue, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *WritableIPAddressRequest) SetRole(v PatchedWritableIPAddressRequestRole)`
+`func (o *WritableIPAddressRequest) SetRole(v IPAddressRoleValue)`
 
 SetRole sets Role field to given value.
 
@@ -177,6 +178,16 @@ SetRole sets Role field to given value.
 
 HasRole returns a boolean if a field has been set.
 
+### SetRoleNil
+
+`func (o *WritableIPAddressRequest) SetRoleNil(b bool)`
+
+ SetRoleNil sets the value for Role to be an explicit nil
+
+### UnsetRole
+`func (o *WritableIPAddressRequest) UnsetRole()`
+
+UnsetRole ensures that no value is present for Role, not even an explicit nil
 ### GetAssignedObjectType
 
 `func (o *WritableIPAddressRequest) GetAssignedObjectType() string`
@@ -249,20 +260,20 @@ HasAssignedObjectId returns a boolean if a field has been set.
 UnsetAssignedObjectId ensures that no value is present for AssignedObjectId, not even an explicit nil
 ### GetNatInside
 
-`func (o *WritableIPAddressRequest) GetNatInside() int32`
+`func (o *WritableIPAddressRequest) GetNatInside() int64`
 
 GetNatInside returns the NatInside field if non-nil, zero value otherwise.
 
 ### GetNatInsideOk
 
-`func (o *WritableIPAddressRequest) GetNatInsideOk() (*int32, bool)`
+`func (o *WritableIPAddressRequest) GetNatInsideOk() (*int64, bool)`
 
 GetNatInsideOk returns a tuple with the NatInside field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetNatInside
 
-`func (o *WritableIPAddressRequest) SetNatInside(v int32)`
+`func (o *WritableIPAddressRequest) SetNatInside(v int64)`
 
 SetNatInside sets NatInside field to given value.
 
@@ -332,6 +343,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableIPAddressRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableIPAddressRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableIPAddressRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableIPAddressRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableIPAddressRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableIPAddressRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableIPAddressRequest) GetComments() string`

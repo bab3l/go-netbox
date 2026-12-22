@@ -13,6 +13,8 @@
 
 * `HMAC_MD5` (value: `"hmac-md5"`)
 
+* `EMPTY` (value: `""`)
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

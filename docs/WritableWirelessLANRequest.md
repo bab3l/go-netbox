@@ -6,13 +6,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ssid** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**Group** | Pointer to [**NullableBriefWirelessLANGroupRequest**](BriefWirelessLANGroupRequest.md) |  | [optional] 
-**Status** | Pointer to [**PatchedWritableWirelessLANRequestStatus**](PatchedWritableWirelessLANRequestStatus.md) |  | [optional] 
-**Vlan** | Pointer to [**NullableBriefVLANRequest**](BriefVLANRequest.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**AuthType** | Pointer to [**AuthenticationType1**](AuthenticationType1.md) |  | [optional] 
-**AuthCipher** | Pointer to [**AuthenticationCipher**](AuthenticationCipher.md) |  | [optional] 
+**Group** | Pointer to **NullableInt64** |  | [optional] 
+**Status** | Pointer to [**WirelessLANStatusValue**](WirelessLANStatusValue.md) |  | [optional] 
+**Vlan** | Pointer to **NullableInt64** |  | [optional] 
+**ScopeType** | Pointer to **NullableString** |  | [optional] 
+**ScopeId** | Pointer to **NullableInt64** |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**AuthType** | Pointer to [**NullableWirelessLANAuthTypeValue**](WirelessLANAuthTypeValue.md) | * &#x60;open&#x60; - Open * &#x60;wep&#x60; - WEP * &#x60;wpa-personal&#x60; - WPA Personal (PSK) * &#x60;wpa-enterprise&#x60; - WPA Enterprise | [optional] 
+**AuthCipher** | Pointer to [**NullableWirelessLANAuthCipherValue**](WirelessLANAuthCipherValue.md) | * &#x60;auto&#x60; - Auto * &#x60;tkip&#x60; - TKIP * &#x60;aes&#x60; - AES | [optional] 
 **AuthPsk** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -83,20 +86,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetGroup
 
-`func (o *WritableWirelessLANRequest) GetGroup() BriefWirelessLANGroupRequest`
+`func (o *WritableWirelessLANRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *WritableWirelessLANRequest) GetGroupOk() (*BriefWirelessLANGroupRequest, bool)`
+`func (o *WritableWirelessLANRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *WritableWirelessLANRequest) SetGroup(v BriefWirelessLANGroupRequest)`
+`func (o *WritableWirelessLANRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
@@ -118,20 +121,20 @@ HasGroup returns a boolean if a field has been set.
 UnsetGroup ensures that no value is present for Group, not even an explicit nil
 ### GetStatus
 
-`func (o *WritableWirelessLANRequest) GetStatus() PatchedWritableWirelessLANRequestStatus`
+`func (o *WritableWirelessLANRequest) GetStatus() WirelessLANStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritableWirelessLANRequest) GetStatusOk() (*PatchedWritableWirelessLANRequestStatus, bool)`
+`func (o *WritableWirelessLANRequest) GetStatusOk() (*WirelessLANStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritableWirelessLANRequest) SetStatus(v PatchedWritableWirelessLANRequestStatus)`
+`func (o *WritableWirelessLANRequest) SetStatus(v WirelessLANStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -143,20 +146,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetVlan
 
-`func (o *WritableWirelessLANRequest) GetVlan() BriefVLANRequest`
+`func (o *WritableWirelessLANRequest) GetVlan() int64`
 
 GetVlan returns the Vlan field if non-nil, zero value otherwise.
 
 ### GetVlanOk
 
-`func (o *WritableWirelessLANRequest) GetVlanOk() (*BriefVLANRequest, bool)`
+`func (o *WritableWirelessLANRequest) GetVlanOk() (*int64, bool)`
 
 GetVlanOk returns a tuple with the Vlan field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVlan
 
-`func (o *WritableWirelessLANRequest) SetVlan(v BriefVLANRequest)`
+`func (o *WritableWirelessLANRequest) SetVlan(v int64)`
 
 SetVlan sets Vlan field to given value.
 
@@ -176,22 +179,92 @@ HasVlan returns a boolean if a field has been set.
 `func (o *WritableWirelessLANRequest) UnsetVlan()`
 
 UnsetVlan ensures that no value is present for Vlan, not even an explicit nil
+### GetScopeType
+
+`func (o *WritableWirelessLANRequest) GetScopeType() string`
+
+GetScopeType returns the ScopeType field if non-nil, zero value otherwise.
+
+### GetScopeTypeOk
+
+`func (o *WritableWirelessLANRequest) GetScopeTypeOk() (*string, bool)`
+
+GetScopeTypeOk returns a tuple with the ScopeType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopeType
+
+`func (o *WritableWirelessLANRequest) SetScopeType(v string)`
+
+SetScopeType sets ScopeType field to given value.
+
+### HasScopeType
+
+`func (o *WritableWirelessLANRequest) HasScopeType() bool`
+
+HasScopeType returns a boolean if a field has been set.
+
+### SetScopeTypeNil
+
+`func (o *WritableWirelessLANRequest) SetScopeTypeNil(b bool)`
+
+ SetScopeTypeNil sets the value for ScopeType to be an explicit nil
+
+### UnsetScopeType
+`func (o *WritableWirelessLANRequest) UnsetScopeType()`
+
+UnsetScopeType ensures that no value is present for ScopeType, not even an explicit nil
+### GetScopeId
+
+`func (o *WritableWirelessLANRequest) GetScopeId() int64`
+
+GetScopeId returns the ScopeId field if non-nil, zero value otherwise.
+
+### GetScopeIdOk
+
+`func (o *WritableWirelessLANRequest) GetScopeIdOk() (*int64, bool)`
+
+GetScopeIdOk returns a tuple with the ScopeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopeId
+
+`func (o *WritableWirelessLANRequest) SetScopeId(v int64)`
+
+SetScopeId sets ScopeId field to given value.
+
+### HasScopeId
+
+`func (o *WritableWirelessLANRequest) HasScopeId() bool`
+
+HasScopeId returns a boolean if a field has been set.
+
+### SetScopeIdNil
+
+`func (o *WritableWirelessLANRequest) SetScopeIdNil(b bool)`
+
+ SetScopeIdNil sets the value for ScopeId to be an explicit nil
+
+### UnsetScopeId
+`func (o *WritableWirelessLANRequest) UnsetScopeId()`
+
+UnsetScopeId ensures that no value is present for ScopeId, not even an explicit nil
 ### GetTenant
 
-`func (o *WritableWirelessLANRequest) GetTenant() BriefTenantRequest`
+`func (o *WritableWirelessLANRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritableWirelessLANRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritableWirelessLANRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritableWirelessLANRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritableWirelessLANRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -213,20 +286,20 @@ HasTenant returns a boolean if a field has been set.
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetAuthType
 
-`func (o *WritableWirelessLANRequest) GetAuthType() AuthenticationType1`
+`func (o *WritableWirelessLANRequest) GetAuthType() WirelessLANAuthTypeValue`
 
 GetAuthType returns the AuthType field if non-nil, zero value otherwise.
 
 ### GetAuthTypeOk
 
-`func (o *WritableWirelessLANRequest) GetAuthTypeOk() (*AuthenticationType1, bool)`
+`func (o *WritableWirelessLANRequest) GetAuthTypeOk() (*WirelessLANAuthTypeValue, bool)`
 
 GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthType
 
-`func (o *WritableWirelessLANRequest) SetAuthType(v AuthenticationType1)`
+`func (o *WritableWirelessLANRequest) SetAuthType(v WirelessLANAuthTypeValue)`
 
 SetAuthType sets AuthType field to given value.
 
@@ -236,22 +309,32 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
+### SetAuthTypeNil
+
+`func (o *WritableWirelessLANRequest) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *WritableWirelessLANRequest) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAuthCipher
 
-`func (o *WritableWirelessLANRequest) GetAuthCipher() AuthenticationCipher`
+`func (o *WritableWirelessLANRequest) GetAuthCipher() WirelessLANAuthCipherValue`
 
 GetAuthCipher returns the AuthCipher field if non-nil, zero value otherwise.
 
 ### GetAuthCipherOk
 
-`func (o *WritableWirelessLANRequest) GetAuthCipherOk() (*AuthenticationCipher, bool)`
+`func (o *WritableWirelessLANRequest) GetAuthCipherOk() (*WirelessLANAuthCipherValue, bool)`
 
 GetAuthCipherOk returns a tuple with the AuthCipher field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthCipher
 
-`func (o *WritableWirelessLANRequest) SetAuthCipher(v AuthenticationCipher)`
+`func (o *WritableWirelessLANRequest) SetAuthCipher(v WirelessLANAuthCipherValue)`
 
 SetAuthCipher sets AuthCipher field to given value.
 
@@ -261,6 +344,16 @@ SetAuthCipher sets AuthCipher field to given value.
 
 HasAuthCipher returns a boolean if a field has been set.
 
+### SetAuthCipherNil
+
+`func (o *WritableWirelessLANRequest) SetAuthCipherNil(b bool)`
+
+ SetAuthCipherNil sets the value for AuthCipher to be an explicit nil
+
+### UnsetAuthCipher
+`func (o *WritableWirelessLANRequest) UnsetAuthCipher()`
+
+UnsetAuthCipher ensures that no value is present for AuthCipher, not even an explicit nil
 ### GetAuthPsk
 
 `func (o *WritableWirelessLANRequest) GetAuthPsk() string`
@@ -286,6 +379,41 @@ SetAuthPsk sets AuthPsk field to given value.
 
 HasAuthPsk returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableWirelessLANRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableWirelessLANRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableWirelessLANRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableWirelessLANRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableWirelessLANRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableWirelessLANRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableWirelessLANRequest) GetComments() string`

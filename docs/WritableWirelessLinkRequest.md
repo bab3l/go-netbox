@@ -4,17 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**InterfaceA** | [**BriefInterfaceRequest**](BriefInterfaceRequest.md) |  | 
-**InterfaceB** | [**BriefInterfaceRequest**](BriefInterfaceRequest.md) |  | 
+**InterfaceA** | **int64** |  | 
+**InterfaceB** | **int64** |  | 
 **Ssid** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to [**CableStatusValue**](CableStatusValue.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**AuthType** | Pointer to [**AuthenticationType1**](AuthenticationType1.md) |  | [optional] 
-**AuthCipher** | Pointer to [**AuthenticationCipher**](AuthenticationCipher.md) |  | [optional] 
+**Status** | Pointer to [**WirelessLinkStatusValue**](WirelessLinkStatusValue.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**AuthType** | Pointer to [**NullableWirelessLinkAuthTypeValue**](WirelessLinkAuthTypeValue.md) | * &#x60;open&#x60; - Open * &#x60;wep&#x60; - WEP * &#x60;wpa-personal&#x60; - WPA Personal (PSK) * &#x60;wpa-enterprise&#x60; - WPA Enterprise | [optional] 
+**AuthCipher** | Pointer to [**NullableWirelessLinkAuthCipherValue**](WirelessLinkAuthCipherValue.md) | * &#x60;auto&#x60; - Auto * &#x60;tkip&#x60; - TKIP * &#x60;aes&#x60; - AES | [optional] 
 **AuthPsk** | Pointer to **string** |  | [optional] 
 **Distance** | Pointer to **NullableFloat64** |  | [optional] 
-**DistanceUnit** | Pointer to [**PatchedWritableWirelessLinkRequestDistanceUnit**](PatchedWritableWirelessLinkRequestDistanceUnit.md) |  | [optional] 
+**DistanceUnit** | Pointer to [**NullableWirelessLinkDistanceUnitValue**](WirelessLinkDistanceUnitValue.md) | * &#x60;km&#x60; - Kilometers * &#x60;m&#x60; - Meters * &#x60;mi&#x60; - Miles * &#x60;ft&#x60; - Feet | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -23,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewWritableWirelessLinkRequest
 
-`func NewWritableWirelessLinkRequest(interfaceA BriefInterfaceRequest, interfaceB BriefInterfaceRequest, ) *WritableWirelessLinkRequest`
+`func NewWritableWirelessLinkRequest(interfaceA int64, interfaceB int64, ) *WritableWirelessLinkRequest`
 
 NewWritableWirelessLinkRequest instantiates a new WritableWirelessLinkRequest object
 This constructor will assign default values to properties that have it defined,
@@ -40,40 +41,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetInterfaceA
 
-`func (o *WritableWirelessLinkRequest) GetInterfaceA() BriefInterfaceRequest`
+`func (o *WritableWirelessLinkRequest) GetInterfaceA() int64`
 
 GetInterfaceA returns the InterfaceA field if non-nil, zero value otherwise.
 
 ### GetInterfaceAOk
 
-`func (o *WritableWirelessLinkRequest) GetInterfaceAOk() (*BriefInterfaceRequest, bool)`
+`func (o *WritableWirelessLinkRequest) GetInterfaceAOk() (*int64, bool)`
 
 GetInterfaceAOk returns a tuple with the InterfaceA field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInterfaceA
 
-`func (o *WritableWirelessLinkRequest) SetInterfaceA(v BriefInterfaceRequest)`
+`func (o *WritableWirelessLinkRequest) SetInterfaceA(v int64)`
 
 SetInterfaceA sets InterfaceA field to given value.
 
 
 ### GetInterfaceB
 
-`func (o *WritableWirelessLinkRequest) GetInterfaceB() BriefInterfaceRequest`
+`func (o *WritableWirelessLinkRequest) GetInterfaceB() int64`
 
 GetInterfaceB returns the InterfaceB field if non-nil, zero value otherwise.
 
 ### GetInterfaceBOk
 
-`func (o *WritableWirelessLinkRequest) GetInterfaceBOk() (*BriefInterfaceRequest, bool)`
+`func (o *WritableWirelessLinkRequest) GetInterfaceBOk() (*int64, bool)`
 
 GetInterfaceBOk returns a tuple with the InterfaceB field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInterfaceB
 
-`func (o *WritableWirelessLinkRequest) SetInterfaceB(v BriefInterfaceRequest)`
+`func (o *WritableWirelessLinkRequest) SetInterfaceB(v int64)`
 
 SetInterfaceB sets InterfaceB field to given value.
 
@@ -105,20 +106,20 @@ HasSsid returns a boolean if a field has been set.
 
 ### GetStatus
 
-`func (o *WritableWirelessLinkRequest) GetStatus() CableStatusValue`
+`func (o *WritableWirelessLinkRequest) GetStatus() WirelessLinkStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritableWirelessLinkRequest) GetStatusOk() (*CableStatusValue, bool)`
+`func (o *WritableWirelessLinkRequest) GetStatusOk() (*WirelessLinkStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritableWirelessLinkRequest) SetStatus(v CableStatusValue)`
+`func (o *WritableWirelessLinkRequest) SetStatus(v WirelessLinkStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -130,20 +131,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetTenant
 
-`func (o *WritableWirelessLinkRequest) GetTenant() BriefTenantRequest`
+`func (o *WritableWirelessLinkRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritableWirelessLinkRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritableWirelessLinkRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritableWirelessLinkRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritableWirelessLinkRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -165,20 +166,20 @@ HasTenant returns a boolean if a field has been set.
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetAuthType
 
-`func (o *WritableWirelessLinkRequest) GetAuthType() AuthenticationType1`
+`func (o *WritableWirelessLinkRequest) GetAuthType() WirelessLinkAuthTypeValue`
 
 GetAuthType returns the AuthType field if non-nil, zero value otherwise.
 
 ### GetAuthTypeOk
 
-`func (o *WritableWirelessLinkRequest) GetAuthTypeOk() (*AuthenticationType1, bool)`
+`func (o *WritableWirelessLinkRequest) GetAuthTypeOk() (*WirelessLinkAuthTypeValue, bool)`
 
 GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthType
 
-`func (o *WritableWirelessLinkRequest) SetAuthType(v AuthenticationType1)`
+`func (o *WritableWirelessLinkRequest) SetAuthType(v WirelessLinkAuthTypeValue)`
 
 SetAuthType sets AuthType field to given value.
 
@@ -188,22 +189,32 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
+### SetAuthTypeNil
+
+`func (o *WritableWirelessLinkRequest) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *WritableWirelessLinkRequest) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAuthCipher
 
-`func (o *WritableWirelessLinkRequest) GetAuthCipher() AuthenticationCipher`
+`func (o *WritableWirelessLinkRequest) GetAuthCipher() WirelessLinkAuthCipherValue`
 
 GetAuthCipher returns the AuthCipher field if non-nil, zero value otherwise.
 
 ### GetAuthCipherOk
 
-`func (o *WritableWirelessLinkRequest) GetAuthCipherOk() (*AuthenticationCipher, bool)`
+`func (o *WritableWirelessLinkRequest) GetAuthCipherOk() (*WirelessLinkAuthCipherValue, bool)`
 
 GetAuthCipherOk returns a tuple with the AuthCipher field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthCipher
 
-`func (o *WritableWirelessLinkRequest) SetAuthCipher(v AuthenticationCipher)`
+`func (o *WritableWirelessLinkRequest) SetAuthCipher(v WirelessLinkAuthCipherValue)`
 
 SetAuthCipher sets AuthCipher field to given value.
 
@@ -213,6 +224,16 @@ SetAuthCipher sets AuthCipher field to given value.
 
 HasAuthCipher returns a boolean if a field has been set.
 
+### SetAuthCipherNil
+
+`func (o *WritableWirelessLinkRequest) SetAuthCipherNil(b bool)`
+
+ SetAuthCipherNil sets the value for AuthCipher to be an explicit nil
+
+### UnsetAuthCipher
+`func (o *WritableWirelessLinkRequest) UnsetAuthCipher()`
+
+UnsetAuthCipher ensures that no value is present for AuthCipher, not even an explicit nil
 ### GetAuthPsk
 
 `func (o *WritableWirelessLinkRequest) GetAuthPsk() string`
@@ -275,20 +296,20 @@ HasDistance returns a boolean if a field has been set.
 UnsetDistance ensures that no value is present for Distance, not even an explicit nil
 ### GetDistanceUnit
 
-`func (o *WritableWirelessLinkRequest) GetDistanceUnit() PatchedWritableWirelessLinkRequestDistanceUnit`
+`func (o *WritableWirelessLinkRequest) GetDistanceUnit() WirelessLinkDistanceUnitValue`
 
 GetDistanceUnit returns the DistanceUnit field if non-nil, zero value otherwise.
 
 ### GetDistanceUnitOk
 
-`func (o *WritableWirelessLinkRequest) GetDistanceUnitOk() (*PatchedWritableWirelessLinkRequestDistanceUnit, bool)`
+`func (o *WritableWirelessLinkRequest) GetDistanceUnitOk() (*WirelessLinkDistanceUnitValue, bool)`
 
 GetDistanceUnitOk returns a tuple with the DistanceUnit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDistanceUnit
 
-`func (o *WritableWirelessLinkRequest) SetDistanceUnit(v PatchedWritableWirelessLinkRequestDistanceUnit)`
+`func (o *WritableWirelessLinkRequest) SetDistanceUnit(v WirelessLinkDistanceUnitValue)`
 
 SetDistanceUnit sets DistanceUnit field to given value.
 
@@ -298,6 +319,16 @@ SetDistanceUnit sets DistanceUnit field to given value.
 
 HasDistanceUnit returns a boolean if a field has been set.
 
+### SetDistanceUnitNil
+
+`func (o *WritableWirelessLinkRequest) SetDistanceUnitNil(b bool)`
+
+ SetDistanceUnitNil sets the value for DistanceUnit to be an explicit nil
+
+### UnsetDistanceUnit
+`func (o *WritableWirelessLinkRequest) UnsetDistanceUnit()`
+
+UnsetDistanceUnit ensures that no value is present for DistanceUnit, not even an explicit nil
 ### GetDescription
 
 `func (o *WritableWirelessLinkRequest) GetDescription() string`
@@ -323,6 +354,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableWirelessLinkRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableWirelessLinkRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableWirelessLinkRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableWirelessLinkRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableWirelessLinkRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableWirelessLinkRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableWirelessLinkRequest) GetComments() string`

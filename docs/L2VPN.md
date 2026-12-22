@@ -4,17 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Identifier** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
-**Type** | Pointer to [**BriefL2VPNType**](BriefL2VPNType.md) |  | [optional] 
-**ImportTargets** | Pointer to [**[]RouteTarget**](RouteTarget.md) |  | [optional] 
-**ExportTargets** | Pointer to [**[]RouteTarget**](RouteTarget.md) |  | [optional] 
+**Type** | [**L2VPNType**](L2VPNType.md) |  | 
+**Status** | Pointer to [**L2VPNStatus**](L2VPNStatus.md) |  | [optional] 
+**ImportTargets** | Pointer to [**[]BriefRouteTarget**](BriefRouteTarget.md) |  | [optional] 
+**ExportTargets** | Pointer to [**[]BriefRouteTarget**](BriefRouteTarget.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tenant** | Pointer to [**NullableBriefTenant**](BriefTenant.md) |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
@@ -26,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewL2VPN
 
-`func NewL2VPN(id int32, url string, display string, name string, slug string, ) *L2VPN`
+`func NewL2VPN(id int64, url string, display string, name string, slug string, type_ L2VPNType, ) *L2VPN`
 
 NewL2VPN instantiates a new L2VPN object
 This constructor will assign default values to properties that have it defined,
@@ -43,20 +45,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *L2VPN) GetId() int32`
+`func (o *L2VPN) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *L2VPN) GetIdOk() (*int32, bool)`
+`func (o *L2VPN) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *L2VPN) SetId(v int32)`
+`func (o *L2VPN) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -203,45 +205,65 @@ SetSlug sets Slug field to given value.
 
 ### GetType
 
-`func (o *L2VPN) GetType() BriefL2VPNType`
+`func (o *L2VPN) GetType() L2VPNType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *L2VPN) GetTypeOk() (*BriefL2VPNType, bool)`
+`func (o *L2VPN) GetTypeOk() (*L2VPNType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *L2VPN) SetType(v BriefL2VPNType)`
+`func (o *L2VPN) SetType(v L2VPNType)`
 
 SetType sets Type field to given value.
 
-### HasType
 
-`func (o *L2VPN) HasType() bool`
+### GetStatus
 
-HasType returns a boolean if a field has been set.
+`func (o *L2VPN) GetStatus() L2VPNStatus`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *L2VPN) GetStatusOk() (*L2VPNStatus, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *L2VPN) SetStatus(v L2VPNStatus)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *L2VPN) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
 
 ### GetImportTargets
 
-`func (o *L2VPN) GetImportTargets() []RouteTarget`
+`func (o *L2VPN) GetImportTargets() []BriefRouteTarget`
 
 GetImportTargets returns the ImportTargets field if non-nil, zero value otherwise.
 
 ### GetImportTargetsOk
 
-`func (o *L2VPN) GetImportTargetsOk() (*[]RouteTarget, bool)`
+`func (o *L2VPN) GetImportTargetsOk() (*[]BriefRouteTarget, bool)`
 
 GetImportTargetsOk returns a tuple with the ImportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImportTargets
 
-`func (o *L2VPN) SetImportTargets(v []RouteTarget)`
+`func (o *L2VPN) SetImportTargets(v []BriefRouteTarget)`
 
 SetImportTargets sets ImportTargets field to given value.
 
@@ -253,20 +275,20 @@ HasImportTargets returns a boolean if a field has been set.
 
 ### GetExportTargets
 
-`func (o *L2VPN) GetExportTargets() []RouteTarget`
+`func (o *L2VPN) GetExportTargets() []BriefRouteTarget`
 
 GetExportTargets returns the ExportTargets field if non-nil, zero value otherwise.
 
 ### GetExportTargetsOk
 
-`func (o *L2VPN) GetExportTargetsOk() (*[]RouteTarget, bool)`
+`func (o *L2VPN) GetExportTargetsOk() (*[]BriefRouteTarget, bool)`
 
 GetExportTargetsOk returns a tuple with the ExportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExportTargets
 
-`func (o *L2VPN) SetExportTargets(v []RouteTarget)`
+`func (o *L2VPN) SetExportTargets(v []BriefRouteTarget)`
 
 SetExportTargets sets ExportTargets field to given value.
 
@@ -301,6 +323,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *L2VPN) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *L2VPN) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *L2VPN) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *L2VPN) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *L2VPN) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *L2VPN) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *L2VPN) GetComments() string`

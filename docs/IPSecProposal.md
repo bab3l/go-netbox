@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**EncryptionAlgorithm** | Pointer to [**IKEProposalEncryptionAlgorithm**](IKEProposalEncryptionAlgorithm.md) |  | [optional] 
-**AuthenticationAlgorithm** | Pointer to [**IKEProposalAuthenticationAlgorithm**](IKEProposalAuthenticationAlgorithm.md) |  | [optional] 
+**EncryptionAlgorithm** | Pointer to [**IPSecProposalEncryptionAlgorithm**](IPSecProposalEncryptionAlgorithm.md) |  | [optional] 
+**AuthenticationAlgorithm** | Pointer to [**IPSecProposalAuthenticationAlgorithm**](IPSecProposalAuthenticationAlgorithm.md) |  | [optional] 
 **SaLifetimeSeconds** | Pointer to **NullableInt32** | Security association lifetime (seconds) | [optional] 
 **SaLifetimeData** | Pointer to **NullableInt32** | Security association lifetime (in kilobytes) | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewIPSecProposal
 
-`func NewIPSecProposal(id int32, url string, display string, name string, ) *IPSecProposal`
+`func NewIPSecProposal(id int64, url string, display string, name string, ) *IPSecProposal`
 
 NewIPSecProposal instantiates a new IPSecProposal object
 This constructor will assign default values to properties that have it defined,
@@ -41,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *IPSecProposal) GetId() int32`
+`func (o *IPSecProposal) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *IPSecProposal) GetIdOk() (*int32, bool)`
+`func (o *IPSecProposal) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *IPSecProposal) SetId(v int32)`
+`func (o *IPSecProposal) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -171,20 +172,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetEncryptionAlgorithm
 
-`func (o *IPSecProposal) GetEncryptionAlgorithm() IKEProposalEncryptionAlgorithm`
+`func (o *IPSecProposal) GetEncryptionAlgorithm() IPSecProposalEncryptionAlgorithm`
 
 GetEncryptionAlgorithm returns the EncryptionAlgorithm field if non-nil, zero value otherwise.
 
 ### GetEncryptionAlgorithmOk
 
-`func (o *IPSecProposal) GetEncryptionAlgorithmOk() (*IKEProposalEncryptionAlgorithm, bool)`
+`func (o *IPSecProposal) GetEncryptionAlgorithmOk() (*IPSecProposalEncryptionAlgorithm, bool)`
 
 GetEncryptionAlgorithmOk returns a tuple with the EncryptionAlgorithm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEncryptionAlgorithm
 
-`func (o *IPSecProposal) SetEncryptionAlgorithm(v IKEProposalEncryptionAlgorithm)`
+`func (o *IPSecProposal) SetEncryptionAlgorithm(v IPSecProposalEncryptionAlgorithm)`
 
 SetEncryptionAlgorithm sets EncryptionAlgorithm field to given value.
 
@@ -196,20 +197,20 @@ HasEncryptionAlgorithm returns a boolean if a field has been set.
 
 ### GetAuthenticationAlgorithm
 
-`func (o *IPSecProposal) GetAuthenticationAlgorithm() IKEProposalAuthenticationAlgorithm`
+`func (o *IPSecProposal) GetAuthenticationAlgorithm() IPSecProposalAuthenticationAlgorithm`
 
 GetAuthenticationAlgorithm returns the AuthenticationAlgorithm field if non-nil, zero value otherwise.
 
 ### GetAuthenticationAlgorithmOk
 
-`func (o *IPSecProposal) GetAuthenticationAlgorithmOk() (*IKEProposalAuthenticationAlgorithm, bool)`
+`func (o *IPSecProposal) GetAuthenticationAlgorithmOk() (*IPSecProposalAuthenticationAlgorithm, bool)`
 
 GetAuthenticationAlgorithmOk returns a tuple with the AuthenticationAlgorithm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthenticationAlgorithm
 
-`func (o *IPSecProposal) SetAuthenticationAlgorithm(v IKEProposalAuthenticationAlgorithm)`
+`func (o *IPSecProposal) SetAuthenticationAlgorithm(v IPSecProposalAuthenticationAlgorithm)`
 
 SetAuthenticationAlgorithm sets AuthenticationAlgorithm field to given value.
 
@@ -289,6 +290,41 @@ HasSaLifetimeData returns a boolean if a field has been set.
 `func (o *IPSecProposal) UnsetSaLifetimeData()`
 
 UnsetSaLifetimeData ensures that no value is present for SaLifetimeData, not even an explicit nil
+### GetOwner
+
+`func (o *IPSecProposal) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IPSecProposal) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IPSecProposal) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IPSecProposal) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IPSecProposal) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IPSecProposal) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IPSecProposal) GetComments() string`

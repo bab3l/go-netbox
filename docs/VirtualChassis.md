@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,19 +12,20 @@ Name | Type | Description | Notes
 **Domain** | Pointer to **string** |  | [optional] 
 **Master** | Pointer to [**NullableNestedDevice**](NestedDevice.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
-**MemberCount** | **int32** |  | [readonly] 
+**MemberCount** | **int64** |  | [readonly] 
 **Members** | [**[]NestedDevice**](NestedDevice.md) |  | [readonly] 
 
 ## Methods
 
 ### NewVirtualChassis
 
-`func NewVirtualChassis(id int32, url string, display string, name string, memberCount int32, members []NestedDevice, ) *VirtualChassis`
+`func NewVirtualChassis(id int64, url string, display string, name string, memberCount int64, members []NestedDevice, ) *VirtualChassis`
 
 NewVirtualChassis instantiates a new VirtualChassis object
 This constructor will assign default values to properties that have it defined,
@@ -41,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VirtualChassis) GetId() int32`
+`func (o *VirtualChassis) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VirtualChassis) GetIdOk() (*int32, bool)`
+`func (o *VirtualChassis) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VirtualChassis) SetId(v int32)`
+`func (o *VirtualChassis) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -229,6 +230,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *VirtualChassis) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *VirtualChassis) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *VirtualChassis) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *VirtualChassis) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *VirtualChassis) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *VirtualChassis) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *VirtualChassis) GetComments() string`
@@ -376,20 +412,20 @@ HasLastUpdated returns a boolean if a field has been set.
 UnsetLastUpdated ensures that no value is present for LastUpdated, not even an explicit nil
 ### GetMemberCount
 
-`func (o *VirtualChassis) GetMemberCount() int32`
+`func (o *VirtualChassis) GetMemberCount() int64`
 
 GetMemberCount returns the MemberCount field if non-nil, zero value otherwise.
 
 ### GetMemberCountOk
 
-`func (o *VirtualChassis) GetMemberCountOk() (*int32, bool)`
+`func (o *VirtualChassis) GetMemberCountOk() (*int64, bool)`
 
 GetMemberCountOk returns a tuple with the MemberCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMemberCount
 
-`func (o *VirtualChassis) SetMemberCount(v int32)`
+`func (o *VirtualChassis) SetMemberCount(v int64)`
 
 SetMemberCount sets MemberCount field to given value.
 

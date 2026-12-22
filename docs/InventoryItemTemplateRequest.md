@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceType** | [**BriefDeviceTypeRequest**](BriefDeviceTypeRequest.md) |  | 
-**Parent** | Pointer to **NullableInt32** |  | [optional] 
+**DeviceType** | **int64** |  | 
+**Parent** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Role** | Pointer to [**NullableBriefInventoryItemRoleRequest**](BriefInventoryItemRoleRequest.md) |  | [optional] 
-**Manufacturer** | Pointer to [**NullableBriefManufacturerRequest**](BriefManufacturerRequest.md) |  | [optional] 
+**Role** | Pointer to **NullableInt64** |  | [optional] 
+**Manufacturer** | Pointer to **NullableInt64** |  | [optional] 
 **PartId** | Pointer to **string** | Manufacturer-assigned part identifier | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **ComponentType** | Pointer to **NullableString** |  | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewInventoryItemTemplateRequest
 
-`func NewInventoryItemTemplateRequest(deviceType BriefDeviceTypeRequest, name string, ) *InventoryItemTemplateRequest`
+`func NewInventoryItemTemplateRequest(deviceType int64, name string, ) *InventoryItemTemplateRequest`
 
 NewInventoryItemTemplateRequest instantiates a new InventoryItemTemplateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -36,40 +36,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeviceType
 
-`func (o *InventoryItemTemplateRequest) GetDeviceType() BriefDeviceTypeRequest`
+`func (o *InventoryItemTemplateRequest) GetDeviceType() int64`
 
 GetDeviceType returns the DeviceType field if non-nil, zero value otherwise.
 
 ### GetDeviceTypeOk
 
-`func (o *InventoryItemTemplateRequest) GetDeviceTypeOk() (*BriefDeviceTypeRequest, bool)`
+`func (o *InventoryItemTemplateRequest) GetDeviceTypeOk() (*int64, bool)`
 
 GetDeviceTypeOk returns a tuple with the DeviceType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceType
 
-`func (o *InventoryItemTemplateRequest) SetDeviceType(v BriefDeviceTypeRequest)`
+`func (o *InventoryItemTemplateRequest) SetDeviceType(v int64)`
 
 SetDeviceType sets DeviceType field to given value.
 
 
 ### GetParent
 
-`func (o *InventoryItemTemplateRequest) GetParent() int32`
+`func (o *InventoryItemTemplateRequest) GetParent() int64`
 
 GetParent returns the Parent field if non-nil, zero value otherwise.
 
 ### GetParentOk
 
-`func (o *InventoryItemTemplateRequest) GetParentOk() (*int32, bool)`
+`func (o *InventoryItemTemplateRequest) GetParentOk() (*int64, bool)`
 
 GetParentOk returns a tuple with the Parent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetParent
 
-`func (o *InventoryItemTemplateRequest) SetParent(v int32)`
+`func (o *InventoryItemTemplateRequest) SetParent(v int64)`
 
 SetParent sets Parent field to given value.
 
@@ -136,20 +136,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetRole
 
-`func (o *InventoryItemTemplateRequest) GetRole() BriefInventoryItemRoleRequest`
+`func (o *InventoryItemTemplateRequest) GetRole() int64`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *InventoryItemTemplateRequest) GetRoleOk() (*BriefInventoryItemRoleRequest, bool)`
+`func (o *InventoryItemTemplateRequest) GetRoleOk() (*int64, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *InventoryItemTemplateRequest) SetRole(v BriefInventoryItemRoleRequest)`
+`func (o *InventoryItemTemplateRequest) SetRole(v int64)`
 
 SetRole sets Role field to given value.
 
@@ -171,20 +171,20 @@ HasRole returns a boolean if a field has been set.
 UnsetRole ensures that no value is present for Role, not even an explicit nil
 ### GetManufacturer
 
-`func (o *InventoryItemTemplateRequest) GetManufacturer() BriefManufacturerRequest`
+`func (o *InventoryItemTemplateRequest) GetManufacturer() int64`
 
 GetManufacturer returns the Manufacturer field if non-nil, zero value otherwise.
 
 ### GetManufacturerOk
 
-`func (o *InventoryItemTemplateRequest) GetManufacturerOk() (*BriefManufacturerRequest, bool)`
+`func (o *InventoryItemTemplateRequest) GetManufacturerOk() (*int64, bool)`
 
 GetManufacturerOk returns a tuple with the Manufacturer field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetManufacturer
 
-`func (o *InventoryItemTemplateRequest) SetManufacturer(v BriefManufacturerRequest)`
+`func (o *InventoryItemTemplateRequest) SetManufacturer(v int64)`
 
 SetManufacturer sets Manufacturer field to given value.
 

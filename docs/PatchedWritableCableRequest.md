@@ -4,16 +4,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to [**CableType**](CableType.md) |  | [optional] 
+**Type** | Pointer to [**NullableCableTypeValue**](CableTypeValue.md) | * &#x60;cat3&#x60; - CAT3 * &#x60;cat5&#x60; - CAT5 * &#x60;cat5e&#x60; - CAT5e * &#x60;cat6&#x60; - CAT6 * &#x60;cat6a&#x60; - CAT6a * &#x60;cat7&#x60; - CAT7 * &#x60;cat7a&#x60; - CAT7a * &#x60;cat8&#x60; - CAT8 * &#x60;mrj21-trunk&#x60; - MRJ21 Trunk * &#x60;dac-active&#x60; - Direct Attach Copper (Active) * &#x60;dac-passive&#x60; - Direct Attach Copper (Passive) * &#x60;coaxial&#x60; - Coaxial * &#x60;rg-6&#x60; - RG-6 * &#x60;rg-8&#x60; - RG-8 * &#x60;rg-11&#x60; - RG-11 * &#x60;rg-59&#x60; - RG-59 * &#x60;rg-62&#x60; - RG-62 * &#x60;rg-213&#x60; - RG-213 * &#x60;lmr-100&#x60; - LMR-100 * &#x60;lmr-200&#x60; - LMR-200 * &#x60;lmr-400&#x60; - LMR-400 * &#x60;mmf&#x60; - Multimode Fiber * &#x60;mmf-om1&#x60; - Multimode Fiber (OM1) * &#x60;mmf-om2&#x60; - Multimode Fiber (OM2) * &#x60;mmf-om3&#x60; - Multimode Fiber (OM3) * &#x60;mmf-om4&#x60; - Multimode Fiber (OM4) * &#x60;mmf-om5&#x60; - Multimode Fiber (OM5) * &#x60;smf&#x60; - Single-mode Fiber * &#x60;smf-os1&#x60; - Single-mode Fiber (OS1) * &#x60;smf-os2&#x60; - Single-mode Fiber (OS2) * &#x60;aoc&#x60; - Active Optical Cabling (AOC) * &#x60;power&#x60; - Power * &#x60;usb&#x60; - USB | [optional] 
 **ATerminations** | Pointer to [**[]GenericObjectRequest**](GenericObjectRequest.md) |  | [optional] 
 **BTerminations** | Pointer to [**[]GenericObjectRequest**](GenericObjectRequest.md) |  | [optional] 
 **Status** | Pointer to [**CableStatusValue**](CableStatusValue.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Profile** | Pointer to [**CableProfileValue**](CableProfileValue.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**Bundle** | Pointer to **NullableInt64** |  | [optional] 
 **Label** | Pointer to **string** |  | [optional] 
 **Color** | Pointer to **string** |  | [optional] 
 **Length** | Pointer to **NullableFloat64** |  | [optional] 
-**LengthUnit** | Pointer to [**CableLengthUnitValue**](CableLengthUnitValue.md) |  | [optional] 
+**LengthUnit** | Pointer to [**NullableCableLengthUnitValue**](CableLengthUnitValue.md) | * &#x60;km&#x60; - Kilometers * &#x60;m&#x60; - Meters * &#x60;cm&#x60; - Centimeters * &#x60;mi&#x60; - Miles * &#x60;ft&#x60; - Feet * &#x60;in&#x60; - Inches | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -39,20 +42,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetType
 
-`func (o *PatchedWritableCableRequest) GetType() CableType`
+`func (o *PatchedWritableCableRequest) GetType() CableTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PatchedWritableCableRequest) GetTypeOk() (*CableType, bool)`
+`func (o *PatchedWritableCableRequest) GetTypeOk() (*CableTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PatchedWritableCableRequest) SetType(v CableType)`
+`func (o *PatchedWritableCableRequest) SetType(v CableTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -62,6 +65,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *PatchedWritableCableRequest) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *PatchedWritableCableRequest) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetATerminations
 
 `func (o *PatchedWritableCableRequest) GetATerminations() []GenericObjectRequest`
@@ -137,22 +150,47 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetProfile
+
+`func (o *PatchedWritableCableRequest) GetProfile() CableProfileValue`
+
+GetProfile returns the Profile field if non-nil, zero value otherwise.
+
+### GetProfileOk
+
+`func (o *PatchedWritableCableRequest) GetProfileOk() (*CableProfileValue, bool)`
+
+GetProfileOk returns a tuple with the Profile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProfile
+
+`func (o *PatchedWritableCableRequest) SetProfile(v CableProfileValue)`
+
+SetProfile sets Profile field to given value.
+
+### HasProfile
+
+`func (o *PatchedWritableCableRequest) HasProfile() bool`
+
+HasProfile returns a boolean if a field has been set.
+
 ### GetTenant
 
-`func (o *PatchedWritableCableRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedWritableCableRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedWritableCableRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedWritableCableRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedWritableCableRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedWritableCableRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -172,6 +210,41 @@ HasTenant returns a boolean if a field has been set.
 `func (o *PatchedWritableCableRequest) UnsetTenant()`
 
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
+### GetBundle
+
+`func (o *PatchedWritableCableRequest) GetBundle() int64`
+
+GetBundle returns the Bundle field if non-nil, zero value otherwise.
+
+### GetBundleOk
+
+`func (o *PatchedWritableCableRequest) GetBundleOk() (*int64, bool)`
+
+GetBundleOk returns a tuple with the Bundle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundle
+
+`func (o *PatchedWritableCableRequest) SetBundle(v int64)`
+
+SetBundle sets Bundle field to given value.
+
+### HasBundle
+
+`func (o *PatchedWritableCableRequest) HasBundle() bool`
+
+HasBundle returns a boolean if a field has been set.
+
+### SetBundleNil
+
+`func (o *PatchedWritableCableRequest) SetBundleNil(b bool)`
+
+ SetBundleNil sets the value for Bundle to be an explicit nil
+
+### UnsetBundle
+`func (o *PatchedWritableCableRequest) UnsetBundle()`
+
+UnsetBundle ensures that no value is present for Bundle, not even an explicit nil
 ### GetLabel
 
 `func (o *PatchedWritableCableRequest) GetLabel() string`
@@ -282,6 +355,16 @@ SetLengthUnit sets LengthUnit field to given value.
 
 HasLengthUnit returns a boolean if a field has been set.
 
+### SetLengthUnitNil
+
+`func (o *PatchedWritableCableRequest) SetLengthUnitNil(b bool)`
+
+ SetLengthUnitNil sets the value for LengthUnit to be an explicit nil
+
+### UnsetLengthUnit
+`func (o *PatchedWritableCableRequest) UnsetLengthUnit()`
+
+UnsetLengthUnit ensures that no value is present for LengthUnit, not even an explicit nil
 ### GetDescription
 
 `func (o *PatchedWritableCableRequest) GetDescription() string`
@@ -307,6 +390,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableCableRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableCableRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableCableRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableCableRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableCableRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableCableRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableCableRequest) GetComments() string`

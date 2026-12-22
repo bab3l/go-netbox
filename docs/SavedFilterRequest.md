@@ -8,11 +8,12 @@ Name | Type | Description | Notes
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**User** | Pointer to **NullableInt32** |  | [optional] 
+**User** | Pointer to **NullableInt64** |  | [optional] 
 **Weight** | Pointer to **int32** |  | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
 **Shared** | Pointer to **bool** |  | [optional] 
 **Parameters** | **interface{}** |  | 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 
 ## Methods
 
@@ -120,20 +121,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetUser
 
-`func (o *SavedFilterRequest) GetUser() int32`
+`func (o *SavedFilterRequest) GetUser() int64`
 
 GetUser returns the User field if non-nil, zero value otherwise.
 
 ### GetUserOk
 
-`func (o *SavedFilterRequest) GetUserOk() (*int32, bool)`
+`func (o *SavedFilterRequest) GetUserOk() (*int64, bool)`
 
 GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUser
 
-`func (o *SavedFilterRequest) SetUser(v int32)`
+`func (o *SavedFilterRequest) SetUser(v int64)`
 
 SetUser sets User field to given value.
 
@@ -258,6 +259,41 @@ SetParameters sets Parameters field to given value.
 `func (o *SavedFilterRequest) UnsetParameters()`
 
 UnsetParameters ensures that no value is present for Parameters, not even an explicit nil
+### GetOwner
+
+`func (o *SavedFilterRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *SavedFilterRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *SavedFilterRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *SavedFilterRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *SavedFilterRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *SavedFilterRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

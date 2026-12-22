@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**RackCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefRackRole
 
-`func NewBriefRackRole(id int32, url string, display string, name string, slug string, ) *BriefRackRole`
+`func NewBriefRackRole(id int64, url string, display string, name string, slug string, ) *BriefRackRole`
 
 NewBriefRackRole instantiates a new BriefRackRole object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefRackRole) GetId() int32`
+`func (o *BriefRackRole) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefRackRole) GetIdOk() (*int32, bool)`
+`func (o *BriefRackRole) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefRackRole) SetId(v int32)`
+`func (o *BriefRackRole) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefRackRole) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetRackCount
-
-`func (o *BriefRackRole) GetRackCount() int64`
-
-GetRackCount returns the RackCount field if non-nil, zero value otherwise.
-
-### GetRackCountOk
-
-`func (o *BriefRackRole) GetRackCountOk() (*int64, bool)`
-
-GetRackCountOk returns a tuple with the RackCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetRackCount
-
-`func (o *BriefRackRole) SetRackCount(v int64)`
-
-SetRackCount sets RackCount field to given value.
-
-### HasRackCount
-
-`func (o *BriefRackRole) HasRackCount() bool`
-
-HasRackCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

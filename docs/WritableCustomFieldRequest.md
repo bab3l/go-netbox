@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ObjectTypes** | **[]string** |  | 
-**Type** | Pointer to [**PatchedWritableCustomFieldRequestType**](PatchedWritableCustomFieldRequestType.md) |  | [optional] 
+**Type** | Pointer to [**CustomFieldTypeValue**](CustomFieldTypeValue.md) |  | [optional] 
 **RelatedObjectType** | Pointer to **NullableString** |  | [optional] 
 **Name** | **string** | Internal field name | 
 **Label** | Pointer to **string** | Name of the field as displayed to users (if not provided, &#39;the field&#39;s name will be used) | [optional] 
@@ -14,17 +14,20 @@ Name | Type | Description | Notes
 **Required** | Pointer to **bool** | This field is required when creating new objects or editing an existing object. | [optional] 
 **Unique** | Pointer to **bool** | The value of this field must be unique for the assigned object | [optional] 
 **SearchWeight** | Pointer to **int32** | Weighting for search. Lower values are considered more important. Fields with a search weight of zero will be ignored. | [optional] 
-**FilterLogic** | Pointer to [**PatchedWritableCustomFieldRequestFilterLogic**](PatchedWritableCustomFieldRequestFilterLogic.md) |  | [optional] 
-**UiVisible** | Pointer to [**PatchedWritableCustomFieldRequestUiVisible**](PatchedWritableCustomFieldRequestUiVisible.md) |  | [optional] 
-**UiEditable** | Pointer to [**PatchedWritableCustomFieldRequestUiEditable**](PatchedWritableCustomFieldRequestUiEditable.md) |  | [optional] 
+**FilterLogic** | Pointer to [**CustomFieldFilterLogicValue**](CustomFieldFilterLogicValue.md) |  | [optional] 
+**UiVisible** | Pointer to [**CustomFieldUiVisibleValue**](CustomFieldUiVisibleValue.md) |  | [optional] 
+**UiEditable** | Pointer to [**CustomFieldUiEditableValue**](CustomFieldUiEditableValue.md) |  | [optional] 
 **IsCloneable** | Pointer to **bool** | Replicate this value when cloning objects | [optional] 
+**NullsFirst** | Pointer to **bool** | Sort null values before non-null values when ordering by this field | [optional] 
 **Default** | Pointer to **interface{}** | Default value for the field (must be a JSON value). Encapsulate strings with double quotes (e.g. \&quot;Foo\&quot;). | [optional] 
 **RelatedObjectFilter** | Pointer to **interface{}** | Filter the object selection choices using a query_params dict (must be a JSON value).Encapsulate strings with double quotes (e.g. \&quot;Foo\&quot;). | [optional] 
 **Weight** | Pointer to **int32** | Fields with higher weights appear lower in a form. | [optional] 
-**ValidationMinimum** | Pointer to **NullableInt64** | Minimum allowed value (for numeric fields) | [optional] 
-**ValidationMaximum** | Pointer to **NullableInt64** | Maximum allowed value (for numeric fields) | [optional] 
+**ValidationMinimum** | Pointer to **NullableFloat64** | Minimum allowed value (for numeric fields) | [optional] 
+**ValidationMaximum** | Pointer to **NullableFloat64** | Maximum allowed value (for numeric fields) | [optional] 
 **ValidationRegex** | Pointer to **string** | Regular expression to enforce on text field values. Use ^ and $ to force matching of entire string. For example, &lt;code&gt;^[A-Z]{3}$&lt;/code&gt; will limit values to exactly three uppercase letters. | [optional] 
-**ChoiceSet** | Pointer to [**NullableBriefCustomFieldChoiceSetRequest**](BriefCustomFieldChoiceSetRequest.md) |  | [optional] 
+**ValidationSchema** | Pointer to **interface{}** | A JSON schema definition for validating the custom field value | [optional] 
+**ChoiceSet** | Pointer to **NullableInt64** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -68,20 +71,20 @@ SetObjectTypes sets ObjectTypes field to given value.
 
 ### GetType
 
-`func (o *WritableCustomFieldRequest) GetType() PatchedWritableCustomFieldRequestType`
+`func (o *WritableCustomFieldRequest) GetType() CustomFieldTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *WritableCustomFieldRequest) GetTypeOk() (*PatchedWritableCustomFieldRequestType, bool)`
+`func (o *WritableCustomFieldRequest) GetTypeOk() (*CustomFieldTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *WritableCustomFieldRequest) SetType(v PatchedWritableCustomFieldRequestType)`
+`func (o *WritableCustomFieldRequest) SetType(v CustomFieldTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -298,20 +301,20 @@ HasSearchWeight returns a boolean if a field has been set.
 
 ### GetFilterLogic
 
-`func (o *WritableCustomFieldRequest) GetFilterLogic() PatchedWritableCustomFieldRequestFilterLogic`
+`func (o *WritableCustomFieldRequest) GetFilterLogic() CustomFieldFilterLogicValue`
 
 GetFilterLogic returns the FilterLogic field if non-nil, zero value otherwise.
 
 ### GetFilterLogicOk
 
-`func (o *WritableCustomFieldRequest) GetFilterLogicOk() (*PatchedWritableCustomFieldRequestFilterLogic, bool)`
+`func (o *WritableCustomFieldRequest) GetFilterLogicOk() (*CustomFieldFilterLogicValue, bool)`
 
 GetFilterLogicOk returns a tuple with the FilterLogic field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilterLogic
 
-`func (o *WritableCustomFieldRequest) SetFilterLogic(v PatchedWritableCustomFieldRequestFilterLogic)`
+`func (o *WritableCustomFieldRequest) SetFilterLogic(v CustomFieldFilterLogicValue)`
 
 SetFilterLogic sets FilterLogic field to given value.
 
@@ -323,20 +326,20 @@ HasFilterLogic returns a boolean if a field has been set.
 
 ### GetUiVisible
 
-`func (o *WritableCustomFieldRequest) GetUiVisible() PatchedWritableCustomFieldRequestUiVisible`
+`func (o *WritableCustomFieldRequest) GetUiVisible() CustomFieldUiVisibleValue`
 
 GetUiVisible returns the UiVisible field if non-nil, zero value otherwise.
 
 ### GetUiVisibleOk
 
-`func (o *WritableCustomFieldRequest) GetUiVisibleOk() (*PatchedWritableCustomFieldRequestUiVisible, bool)`
+`func (o *WritableCustomFieldRequest) GetUiVisibleOk() (*CustomFieldUiVisibleValue, bool)`
 
 GetUiVisibleOk returns a tuple with the UiVisible field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUiVisible
 
-`func (o *WritableCustomFieldRequest) SetUiVisible(v PatchedWritableCustomFieldRequestUiVisible)`
+`func (o *WritableCustomFieldRequest) SetUiVisible(v CustomFieldUiVisibleValue)`
 
 SetUiVisible sets UiVisible field to given value.
 
@@ -348,20 +351,20 @@ HasUiVisible returns a boolean if a field has been set.
 
 ### GetUiEditable
 
-`func (o *WritableCustomFieldRequest) GetUiEditable() PatchedWritableCustomFieldRequestUiEditable`
+`func (o *WritableCustomFieldRequest) GetUiEditable() CustomFieldUiEditableValue`
 
 GetUiEditable returns the UiEditable field if non-nil, zero value otherwise.
 
 ### GetUiEditableOk
 
-`func (o *WritableCustomFieldRequest) GetUiEditableOk() (*PatchedWritableCustomFieldRequestUiEditable, bool)`
+`func (o *WritableCustomFieldRequest) GetUiEditableOk() (*CustomFieldUiEditableValue, bool)`
 
 GetUiEditableOk returns a tuple with the UiEditable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUiEditable
 
-`func (o *WritableCustomFieldRequest) SetUiEditable(v PatchedWritableCustomFieldRequestUiEditable)`
+`func (o *WritableCustomFieldRequest) SetUiEditable(v CustomFieldUiEditableValue)`
 
 SetUiEditable sets UiEditable field to given value.
 
@@ -395,6 +398,31 @@ SetIsCloneable sets IsCloneable field to given value.
 `func (o *WritableCustomFieldRequest) HasIsCloneable() bool`
 
 HasIsCloneable returns a boolean if a field has been set.
+
+### GetNullsFirst
+
+`func (o *WritableCustomFieldRequest) GetNullsFirst() bool`
+
+GetNullsFirst returns the NullsFirst field if non-nil, zero value otherwise.
+
+### GetNullsFirstOk
+
+`func (o *WritableCustomFieldRequest) GetNullsFirstOk() (*bool, bool)`
+
+GetNullsFirstOk returns a tuple with the NullsFirst field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNullsFirst
+
+`func (o *WritableCustomFieldRequest) SetNullsFirst(v bool)`
+
+SetNullsFirst sets NullsFirst field to given value.
+
+### HasNullsFirst
+
+`func (o *WritableCustomFieldRequest) HasNullsFirst() bool`
+
+HasNullsFirst returns a boolean if a field has been set.
 
 ### GetDefault
 
@@ -493,20 +521,20 @@ HasWeight returns a boolean if a field has been set.
 
 ### GetValidationMinimum
 
-`func (o *WritableCustomFieldRequest) GetValidationMinimum() int64`
+`func (o *WritableCustomFieldRequest) GetValidationMinimum() float64`
 
 GetValidationMinimum returns the ValidationMinimum field if non-nil, zero value otherwise.
 
 ### GetValidationMinimumOk
 
-`func (o *WritableCustomFieldRequest) GetValidationMinimumOk() (*int64, bool)`
+`func (o *WritableCustomFieldRequest) GetValidationMinimumOk() (*float64, bool)`
 
 GetValidationMinimumOk returns a tuple with the ValidationMinimum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValidationMinimum
 
-`func (o *WritableCustomFieldRequest) SetValidationMinimum(v int64)`
+`func (o *WritableCustomFieldRequest) SetValidationMinimum(v float64)`
 
 SetValidationMinimum sets ValidationMinimum field to given value.
 
@@ -528,20 +556,20 @@ HasValidationMinimum returns a boolean if a field has been set.
 UnsetValidationMinimum ensures that no value is present for ValidationMinimum, not even an explicit nil
 ### GetValidationMaximum
 
-`func (o *WritableCustomFieldRequest) GetValidationMaximum() int64`
+`func (o *WritableCustomFieldRequest) GetValidationMaximum() float64`
 
 GetValidationMaximum returns the ValidationMaximum field if non-nil, zero value otherwise.
 
 ### GetValidationMaximumOk
 
-`func (o *WritableCustomFieldRequest) GetValidationMaximumOk() (*int64, bool)`
+`func (o *WritableCustomFieldRequest) GetValidationMaximumOk() (*float64, bool)`
 
 GetValidationMaximumOk returns a tuple with the ValidationMaximum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValidationMaximum
 
-`func (o *WritableCustomFieldRequest) SetValidationMaximum(v int64)`
+`func (o *WritableCustomFieldRequest) SetValidationMaximum(v float64)`
 
 SetValidationMaximum sets ValidationMaximum field to given value.
 
@@ -586,22 +614,57 @@ SetValidationRegex sets ValidationRegex field to given value.
 
 HasValidationRegex returns a boolean if a field has been set.
 
+### GetValidationSchema
+
+`func (o *WritableCustomFieldRequest) GetValidationSchema() interface{}`
+
+GetValidationSchema returns the ValidationSchema field if non-nil, zero value otherwise.
+
+### GetValidationSchemaOk
+
+`func (o *WritableCustomFieldRequest) GetValidationSchemaOk() (*interface{}, bool)`
+
+GetValidationSchemaOk returns a tuple with the ValidationSchema field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetValidationSchema
+
+`func (o *WritableCustomFieldRequest) SetValidationSchema(v interface{})`
+
+SetValidationSchema sets ValidationSchema field to given value.
+
+### HasValidationSchema
+
+`func (o *WritableCustomFieldRequest) HasValidationSchema() bool`
+
+HasValidationSchema returns a boolean if a field has been set.
+
+### SetValidationSchemaNil
+
+`func (o *WritableCustomFieldRequest) SetValidationSchemaNil(b bool)`
+
+ SetValidationSchemaNil sets the value for ValidationSchema to be an explicit nil
+
+### UnsetValidationSchema
+`func (o *WritableCustomFieldRequest) UnsetValidationSchema()`
+
+UnsetValidationSchema ensures that no value is present for ValidationSchema, not even an explicit nil
 ### GetChoiceSet
 
-`func (o *WritableCustomFieldRequest) GetChoiceSet() BriefCustomFieldChoiceSetRequest`
+`func (o *WritableCustomFieldRequest) GetChoiceSet() int64`
 
 GetChoiceSet returns the ChoiceSet field if non-nil, zero value otherwise.
 
 ### GetChoiceSetOk
 
-`func (o *WritableCustomFieldRequest) GetChoiceSetOk() (*BriefCustomFieldChoiceSetRequest, bool)`
+`func (o *WritableCustomFieldRequest) GetChoiceSetOk() (*int64, bool)`
 
 GetChoiceSetOk returns a tuple with the ChoiceSet field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetChoiceSet
 
-`func (o *WritableCustomFieldRequest) SetChoiceSet(v BriefCustomFieldChoiceSetRequest)`
+`func (o *WritableCustomFieldRequest) SetChoiceSet(v int64)`
 
 SetChoiceSet sets ChoiceSet field to given value.
 
@@ -621,6 +684,41 @@ HasChoiceSet returns a boolean if a field has been set.
 `func (o *WritableCustomFieldRequest) UnsetChoiceSet()`
 
 UnsetChoiceSet ensures that no value is present for ChoiceSet, not even an explicit nil
+### GetOwner
+
+`func (o *WritableCustomFieldRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableCustomFieldRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableCustomFieldRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableCustomFieldRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableCustomFieldRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableCustomFieldRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableCustomFieldRequest) GetComments() string`

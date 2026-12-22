@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**VlanCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefVLANGroup
 
-`func NewBriefVLANGroup(id int32, url string, display string, name string, slug string, ) *BriefVLANGroup`
+`func NewBriefVLANGroup(id int64, url string, display string, name string, slug string, ) *BriefVLANGroup`
 
 NewBriefVLANGroup instantiates a new BriefVLANGroup object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefVLANGroup) GetId() int32`
+`func (o *BriefVLANGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefVLANGroup) GetIdOk() (*int32, bool)`
+`func (o *BriefVLANGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefVLANGroup) SetId(v int32)`
+`func (o *BriefVLANGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefVLANGroup) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetVlanCount
-
-`func (o *BriefVLANGroup) GetVlanCount() int64`
-
-GetVlanCount returns the VlanCount field if non-nil, zero value otherwise.
-
-### GetVlanCountOk
-
-`func (o *BriefVLANGroup) GetVlanCountOk() (*int64, bool)`
-
-GetVlanCountOk returns a tuple with the VlanCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetVlanCount
-
-`func (o *BriefVLANGroup) SetVlanCount(v int64)`
-
-SetVlanCount sets VlanCount field to given value.
-
-### HasVlanCount
-
-`func (o *BriefVLANGroup) HasVlanCount() bool`
-
-HasVlanCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

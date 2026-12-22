@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**BriefCircuitGroupAssignmentSerializerPriorityValue**](BriefCircuitGroupAssignmentSerializerPriorityValue.md) |  | [optional] 
+**Value** | Pointer to [**CircuitGroupAssignmentSerializerPriorityValue**](CircuitGroupAssignmentSerializerPriorityValue.md) |  | [optional] 
 **Label** | Pointer to [**BriefCircuitGroupAssignmentSerializerPriorityLabel**](BriefCircuitGroupAssignmentSerializerPriorityLabel.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *BriefCircuitGroupAssignmentSerializerPriority) GetValue() BriefCircuitGroupAssignmentSerializerPriorityValue`
+`func (o *BriefCircuitGroupAssignmentSerializerPriority) GetValue() CircuitGroupAssignmentSerializerPriorityValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *BriefCircuitGroupAssignmentSerializerPriority) GetValueOk() (*BriefCircuitGroupAssignmentSerializerPriorityValue, bool)`
+`func (o *BriefCircuitGroupAssignmentSerializerPriority) GetValueOk() (*CircuitGroupAssignmentSerializerPriorityValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *BriefCircuitGroupAssignmentSerializerPriority) SetValue(v BriefCircuitGroupAssignmentSerializerPriorityValue)`
+`func (o *BriefCircuitGroupAssignmentSerializerPriority) SetValue(v CircuitGroupAssignmentSerializerPriorityValue)`
 
 SetValue sets Value field to given value.
 

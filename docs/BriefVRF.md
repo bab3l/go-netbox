@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Rd** | Pointer to **NullableString** | Unique route distinguisher (as defined in RFC 4364) | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**PrefixCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefVRF
 
-`func NewBriefVRF(id int32, url string, display string, name string, ) *BriefVRF`
+`func NewBriefVRF(id int64, url string, display string, name string, ) *BriefVRF`
 
 NewBriefVRF instantiates a new BriefVRF object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefVRF) GetId() int32`
+`func (o *BriefVRF) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefVRF) GetIdOk() (*int32, bool)`
+`func (o *BriefVRF) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefVRF) SetId(v int32)`
+`func (o *BriefVRF) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -170,31 +169,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefVRF) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetPrefixCount
-
-`func (o *BriefVRF) GetPrefixCount() int64`
-
-GetPrefixCount returns the PrefixCount field if non-nil, zero value otherwise.
-
-### GetPrefixCountOk
-
-`func (o *BriefVRF) GetPrefixCountOk() (*int64, bool)`
-
-GetPrefixCountOk returns a tuple with the PrefixCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPrefixCount
-
-`func (o *BriefVRF) SetPrefixCount(v int64)`
-
-SetPrefixCount sets PrefixCount field to given value.
-
-### HasPrefixCount
-
-`func (o *BriefVRF) HasPrefixCount() bool`
-
-HasPrefixCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

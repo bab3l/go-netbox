@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Name** | Pointer to **string** |  | [optional] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
-**Protocol** | [**BriefFHRPGroupProtocol**](BriefFHRPGroupProtocol.md) |  | 
+**Protocol** | [**FHRPGroupProtocolValue**](FHRPGroupProtocolValue.md) |  | 
 **GroupId** | **int32** |  | 
-**AuthType** | Pointer to [**AuthenticationType**](AuthenticationType.md) |  | [optional] 
+**AuthType** | Pointer to [**NullableFHRPGroupAuthTypeValue**](FHRPGroupAuthTypeValue.md) | * &#x60;plaintext&#x60; - Plaintext * &#x60;md5&#x60; - MD5 | [optional] 
 **AuthKey** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -25,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewFHRPGroup
 
-`func NewFHRPGroup(id int32, url string, display string, protocol BriefFHRPGroupProtocol, groupId int32, ipAddresses []BriefIPAddress, ) *FHRPGroup`
+`func NewFHRPGroup(id int64, url string, display string, protocol FHRPGroupProtocolValue, groupId int32, ipAddresses []BriefIPAddress, ) *FHRPGroup`
 
 NewFHRPGroup instantiates a new FHRPGroup object
 This constructor will assign default values to properties that have it defined,
@@ -42,20 +43,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *FHRPGroup) GetId() int32`
+`func (o *FHRPGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *FHRPGroup) GetIdOk() (*int32, bool)`
+`func (o *FHRPGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *FHRPGroup) SetId(v int32)`
+`func (o *FHRPGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -152,20 +153,20 @@ SetDisplay sets Display field to given value.
 
 ### GetProtocol
 
-`func (o *FHRPGroup) GetProtocol() BriefFHRPGroupProtocol`
+`func (o *FHRPGroup) GetProtocol() FHRPGroupProtocolValue`
 
 GetProtocol returns the Protocol field if non-nil, zero value otherwise.
 
 ### GetProtocolOk
 
-`func (o *FHRPGroup) GetProtocolOk() (*BriefFHRPGroupProtocol, bool)`
+`func (o *FHRPGroup) GetProtocolOk() (*FHRPGroupProtocolValue, bool)`
 
 GetProtocolOk returns a tuple with the Protocol field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProtocol
 
-`func (o *FHRPGroup) SetProtocol(v BriefFHRPGroupProtocol)`
+`func (o *FHRPGroup) SetProtocol(v FHRPGroupProtocolValue)`
 
 SetProtocol sets Protocol field to given value.
 
@@ -192,20 +193,20 @@ SetGroupId sets GroupId field to given value.
 
 ### GetAuthType
 
-`func (o *FHRPGroup) GetAuthType() AuthenticationType`
+`func (o *FHRPGroup) GetAuthType() FHRPGroupAuthTypeValue`
 
 GetAuthType returns the AuthType field if non-nil, zero value otherwise.
 
 ### GetAuthTypeOk
 
-`func (o *FHRPGroup) GetAuthTypeOk() (*AuthenticationType, bool)`
+`func (o *FHRPGroup) GetAuthTypeOk() (*FHRPGroupAuthTypeValue, bool)`
 
 GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthType
 
-`func (o *FHRPGroup) SetAuthType(v AuthenticationType)`
+`func (o *FHRPGroup) SetAuthType(v FHRPGroupAuthTypeValue)`
 
 SetAuthType sets AuthType field to given value.
 
@@ -215,6 +216,16 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
+### SetAuthTypeNil
+
+`func (o *FHRPGroup) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *FHRPGroup) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAuthKey
 
 `func (o *FHRPGroup) GetAuthKey() string`
@@ -265,6 +276,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *FHRPGroup) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *FHRPGroup) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *FHRPGroup) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *FHRPGroup) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *FHRPGroup) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *FHRPGroup) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *FHRPGroup) GetComments() string`

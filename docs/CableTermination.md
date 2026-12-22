@@ -4,14 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
-**Cable** | **int32** |  | 
-**CableEnd** | [**End1**](End1.md) |  | 
-**TerminationType** | **string** |  | 
-**TerminationId** | **int64** |  | 
+**Cable** | **int64** |  | [readonly] 
+**CableEnd** | [**CableTerminationCableEndValue**](CableTerminationCableEndValue.md) |  | 
+**TerminationType** | **string** |  | [readonly] 
+**TerminationId** | **int64** |  | [readonly] 
 **Termination** | **interface{}** |  | [readonly] 
+**Connector** | **NullableInt32** |  | [readonly] 
+**Positions** | **[]int32** |  | [readonly] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -19,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewCableTermination
 
-`func NewCableTermination(id int32, url string, display string, cable int32, cableEnd End1, terminationType string, terminationId int64, termination interface{}, ) *CableTermination`
+`func NewCableTermination(id int64, url string, display string, cable int64, cableEnd CableTerminationCableEndValue, terminationType string, terminationId int64, termination interface{}, connector NullableInt32, positions []int32, ) *CableTermination`
 
 NewCableTermination instantiates a new CableTermination object
 This constructor will assign default values to properties that have it defined,
@@ -36,20 +38,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *CableTermination) GetId() int32`
+`func (o *CableTermination) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *CableTermination) GetIdOk() (*int32, bool)`
+`func (o *CableTermination) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *CableTermination) SetId(v int32)`
+`func (o *CableTermination) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -96,40 +98,40 @@ SetDisplay sets Display field to given value.
 
 ### GetCable
 
-`func (o *CableTermination) GetCable() int32`
+`func (o *CableTermination) GetCable() int64`
 
 GetCable returns the Cable field if non-nil, zero value otherwise.
 
 ### GetCableOk
 
-`func (o *CableTermination) GetCableOk() (*int32, bool)`
+`func (o *CableTermination) GetCableOk() (*int64, bool)`
 
 GetCableOk returns a tuple with the Cable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCable
 
-`func (o *CableTermination) SetCable(v int32)`
+`func (o *CableTermination) SetCable(v int64)`
 
 SetCable sets Cable field to given value.
 
 
 ### GetCableEnd
 
-`func (o *CableTermination) GetCableEnd() End1`
+`func (o *CableTermination) GetCableEnd() CableTerminationCableEndValue`
 
 GetCableEnd returns the CableEnd field if non-nil, zero value otherwise.
 
 ### GetCableEndOk
 
-`func (o *CableTermination) GetCableEndOk() (*End1, bool)`
+`func (o *CableTermination) GetCableEndOk() (*CableTerminationCableEndValue, bool)`
 
 GetCableEndOk returns a tuple with the CableEnd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCableEnd
 
-`func (o *CableTermination) SetCableEnd(v End1)`
+`func (o *CableTermination) SetCableEnd(v CableTerminationCableEndValue)`
 
 SetCableEnd sets CableEnd field to given value.
 
@@ -204,6 +206,66 @@ SetTermination sets Termination field to given value.
 `func (o *CableTermination) UnsetTermination()`
 
 UnsetTermination ensures that no value is present for Termination, not even an explicit nil
+### GetConnector
+
+`func (o *CableTermination) GetConnector() int32`
+
+GetConnector returns the Connector field if non-nil, zero value otherwise.
+
+### GetConnectorOk
+
+`func (o *CableTermination) GetConnectorOk() (*int32, bool)`
+
+GetConnectorOk returns a tuple with the Connector field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConnector
+
+`func (o *CableTermination) SetConnector(v int32)`
+
+SetConnector sets Connector field to given value.
+
+
+### SetConnectorNil
+
+`func (o *CableTermination) SetConnectorNil(b bool)`
+
+ SetConnectorNil sets the value for Connector to be an explicit nil
+
+### UnsetConnector
+`func (o *CableTermination) UnsetConnector()`
+
+UnsetConnector ensures that no value is present for Connector, not even an explicit nil
+### GetPositions
+
+`func (o *CableTermination) GetPositions() []int32`
+
+GetPositions returns the Positions field if non-nil, zero value otherwise.
+
+### GetPositionsOk
+
+`func (o *CableTermination) GetPositionsOk() (*[]int32, bool)`
+
+GetPositionsOk returns a tuple with the Positions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPositions
+
+`func (o *CableTermination) SetPositions(v []int32)`
+
+SetPositions sets Positions field to given value.
+
+
+### SetPositionsNil
+
+`func (o *CableTermination) SetPositionsNil(b bool)`
+
+ SetPositionsNil sets the value for Positions to be an explicit nil
+
+### UnsetPositions
+`func (o *CableTermination) UnsetPositions()`
+
+UnsetPositions ensures that no value is present for Positions, not even an explicit nil
 ### GetCreated
 
 `func (o *CableTermination) GetCreated() time.Time`

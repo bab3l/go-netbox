@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
-**Protocol** | [**BriefFHRPGroupProtocol**](BriefFHRPGroupProtocol.md) |  | 
+**Protocol** | [**FHRPGroupProtocolValue**](FHRPGroupProtocolValue.md) |  | 
 **GroupId** | **int32** |  | 
 **Description** | Pointer to **string** |  | [optional] 
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewBriefFHRPGroup
 
-`func NewBriefFHRPGroup(id int32, url string, display string, protocol BriefFHRPGroupProtocol, groupId int32, ) *BriefFHRPGroup`
+`func NewBriefFHRPGroup(id int64, url string, display string, protocol FHRPGroupProtocolValue, groupId int32, ) *BriefFHRPGroup`
 
 NewBriefFHRPGroup instantiates a new BriefFHRPGroup object
 This constructor will assign default values to properties that have it defined,
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefFHRPGroup) GetId() int32`
+`func (o *BriefFHRPGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefFHRPGroup) GetIdOk() (*int32, bool)`
+`func (o *BriefFHRPGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefFHRPGroup) SetId(v int32)`
+`func (o *BriefFHRPGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -92,20 +92,20 @@ SetDisplay sets Display field to given value.
 
 ### GetProtocol
 
-`func (o *BriefFHRPGroup) GetProtocol() BriefFHRPGroupProtocol`
+`func (o *BriefFHRPGroup) GetProtocol() FHRPGroupProtocolValue`
 
 GetProtocol returns the Protocol field if non-nil, zero value otherwise.
 
 ### GetProtocolOk
 
-`func (o *BriefFHRPGroup) GetProtocolOk() (*BriefFHRPGroupProtocol, bool)`
+`func (o *BriefFHRPGroup) GetProtocolOk() (*FHRPGroupProtocolValue, bool)`
 
 GetProtocolOk returns a tuple with the Protocol field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProtocol
 
-`func (o *BriefFHRPGroup) SetProtocol(v BriefFHRPGroupProtocol)`
+`func (o *BriefFHRPGroup) SetProtocol(v FHRPGroupProtocolValue)`
 
 SetProtocol sets Protocol field to given value.
 

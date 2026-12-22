@@ -4,13 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | 
-**Module** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
+**Device** | **int64** |  | 
+**Module** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
-**InstalledModule** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
 **Label** | Pointer to **string** | Physical label | [optional] 
 **Position** | Pointer to **string** | Identifier to reference when renaming installed components | [optional] 
+**Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**ModuleBayTypes** | Pointer to **[]int64** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -18,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewModuleBayRequest
 
-`func NewModuleBayRequest(device BriefDeviceRequest, name string, ) *ModuleBayRequest`
+`func NewModuleBayRequest(device int64, name string, ) *ModuleBayRequest`
 
 NewModuleBayRequest instantiates a new ModuleBayRequest object
 This constructor will assign default values to properties that have it defined,
@@ -35,40 +37,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *ModuleBayRequest) GetDevice() BriefDeviceRequest`
+`func (o *ModuleBayRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *ModuleBayRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *ModuleBayRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *ModuleBayRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *ModuleBayRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
 
 ### GetModule
 
-`func (o *ModuleBayRequest) GetModule() BriefModuleRequest`
+`func (o *ModuleBayRequest) GetModule() int64`
 
 GetModule returns the Module field if non-nil, zero value otherwise.
 
 ### GetModuleOk
 
-`func (o *ModuleBayRequest) GetModuleOk() (*BriefModuleRequest, bool)`
+`func (o *ModuleBayRequest) GetModuleOk() (*int64, bool)`
 
 GetModuleOk returns a tuple with the Module field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModule
 
-`func (o *ModuleBayRequest) SetModule(v BriefModuleRequest)`
+`func (o *ModuleBayRequest) SetModule(v int64)`
 
 SetModule sets Module field to given value.
 
@@ -108,41 +110,6 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
-### GetInstalledModule
-
-`func (o *ModuleBayRequest) GetInstalledModule() BriefModuleRequest`
-
-GetInstalledModule returns the InstalledModule field if non-nil, zero value otherwise.
-
-### GetInstalledModuleOk
-
-`func (o *ModuleBayRequest) GetInstalledModuleOk() (*BriefModuleRequest, bool)`
-
-GetInstalledModuleOk returns a tuple with the InstalledModule field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInstalledModule
-
-`func (o *ModuleBayRequest) SetInstalledModule(v BriefModuleRequest)`
-
-SetInstalledModule sets InstalledModule field to given value.
-
-### HasInstalledModule
-
-`func (o *ModuleBayRequest) HasInstalledModule() bool`
-
-HasInstalledModule returns a boolean if a field has been set.
-
-### SetInstalledModuleNil
-
-`func (o *ModuleBayRequest) SetInstalledModuleNil(b bool)`
-
- SetInstalledModuleNil sets the value for InstalledModule to be an explicit nil
-
-### UnsetInstalledModule
-`func (o *ModuleBayRequest) UnsetInstalledModule()`
-
-UnsetInstalledModule ensures that no value is present for InstalledModule, not even an explicit nil
 ### GetLabel
 
 `func (o *ModuleBayRequest) GetLabel() string`
@@ -193,6 +160,31 @@ SetPosition sets Position field to given value.
 
 HasPosition returns a boolean if a field has been set.
 
+### GetEnabled
+
+`func (o *ModuleBayRequest) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *ModuleBayRequest) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *ModuleBayRequest) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *ModuleBayRequest) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *ModuleBayRequest) GetDescription() string`
@@ -218,6 +210,66 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetModuleBayTypes
+
+`func (o *ModuleBayRequest) GetModuleBayTypes() []int64`
+
+GetModuleBayTypes returns the ModuleBayTypes field if non-nil, zero value otherwise.
+
+### GetModuleBayTypesOk
+
+`func (o *ModuleBayRequest) GetModuleBayTypesOk() (*[]int64, bool)`
+
+GetModuleBayTypesOk returns a tuple with the ModuleBayTypes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModuleBayTypes
+
+`func (o *ModuleBayRequest) SetModuleBayTypes(v []int64)`
+
+SetModuleBayTypes sets ModuleBayTypes field to given value.
+
+### HasModuleBayTypes
+
+`func (o *ModuleBayRequest) HasModuleBayTypes() bool`
+
+HasModuleBayTypes returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *ModuleBayRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ModuleBayRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ModuleBayRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ModuleBayRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ModuleBayRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ModuleBayRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *ModuleBayRequest) GetTags() []NestedTagRequest`

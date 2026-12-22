@@ -4,18 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**DeviceCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefRack
 
-`func NewBriefRack(id int32, url string, display string, name string, ) *BriefRack`
+`func NewBriefRack(id int64, url string, display string, name string, ) *BriefRack`
 
 NewBriefRack instantiates a new BriefRack object
 This constructor will assign default values to properties that have it defined,
@@ -32,20 +31,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefRack) GetId() int32`
+`func (o *BriefRack) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefRack) GetIdOk() (*int32, bool)`
+`func (o *BriefRack) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefRack) SetId(v int32)`
+`func (o *BriefRack) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -134,31 +133,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefRack) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetDeviceCount
-
-`func (o *BriefRack) GetDeviceCount() int64`
-
-GetDeviceCount returns the DeviceCount field if non-nil, zero value otherwise.
-
-### GetDeviceCountOk
-
-`func (o *BriefRack) GetDeviceCountOk() (*int64, bool)`
-
-GetDeviceCountOk returns a tuple with the DeviceCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDeviceCount
-
-`func (o *BriefRack) SetDeviceCount(v int64)`
-
-SetDeviceCount sets DeviceCount field to given value.
-
-### HasDeviceCount
-
-`func (o *BriefRack) HasDeviceCount() bool`
-
-HasDeviceCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

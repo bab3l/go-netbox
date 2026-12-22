@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**ClusterCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefClusterGroup
 
-`func NewBriefClusterGroup(id int32, url string, display string, name string, slug string, ) *BriefClusterGroup`
+`func NewBriefClusterGroup(id int64, url string, display string, name string, slug string, ) *BriefClusterGroup`
 
 NewBriefClusterGroup instantiates a new BriefClusterGroup object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefClusterGroup) GetId() int32`
+`func (o *BriefClusterGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefClusterGroup) GetIdOk() (*int32, bool)`
+`func (o *BriefClusterGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefClusterGroup) SetId(v int32)`
+`func (o *BriefClusterGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefClusterGroup) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetClusterCount
-
-`func (o *BriefClusterGroup) GetClusterCount() int64`
-
-GetClusterCount returns the ClusterCount field if non-nil, zero value otherwise.
-
-### GetClusterCountOk
-
-`func (o *BriefClusterGroup) GetClusterCountOk() (*int64, bool)`
-
-GetClusterCountOk returns a tuple with the ClusterCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetClusterCount
-
-`func (o *BriefClusterGroup) SetClusterCount(v int64)`
-
-SetClusterCount sets ClusterCount field to given value.
-
-### HasClusterCount
-
-`func (o *BriefClusterGroup) HasClusterCount() bool`
-
-HasClusterCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

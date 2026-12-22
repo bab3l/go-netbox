@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DeviceType** | Pointer to [**NullableBriefDeviceType**](BriefDeviceType.md) |  | [optional] 
 **ModuleType** | Pointer to [**NullableBriefModuleType**](BriefModuleType.md) |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**NullablePowerOutletType**](PowerOutletType.md) |  | [optional] 
+**Type** | Pointer to [**NullablePowerOutletTemplateType**](PowerOutletTemplateType.md) |  | [optional] 
+**Color** | Pointer to **string** |  | [optional] 
 **PowerPort** | Pointer to [**NullableBriefPowerPortTemplate**](BriefPowerPortTemplate.md) |  | [optional] 
-**FeedLeg** | Pointer to [**NullablePowerOutletFeedLeg**](PowerOutletFeedLeg.md) |  | [optional] 
+**FeedLeg** | Pointer to [**NullablePowerOutletTemplateFeedLeg**](PowerOutletTemplateFeedLeg.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -22,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewPowerOutletTemplate
 
-`func NewPowerOutletTemplate(id int32, url string, display string, name string, ) *PowerOutletTemplate`
+`func NewPowerOutletTemplate(id int64, url string, display string, name string, ) *PowerOutletTemplate`
 
 NewPowerOutletTemplate instantiates a new PowerOutletTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +40,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *PowerOutletTemplate) GetId() int32`
+`func (o *PowerOutletTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *PowerOutletTemplate) GetIdOk() (*int32, bool)`
+`func (o *PowerOutletTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *PowerOutletTemplate) SetId(v int32)`
+`func (o *PowerOutletTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -214,20 +215,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *PowerOutletTemplate) GetType() PowerOutletType`
+`func (o *PowerOutletTemplate) GetType() PowerOutletTemplateType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PowerOutletTemplate) GetTypeOk() (*PowerOutletType, bool)`
+`func (o *PowerOutletTemplate) GetTypeOk() (*PowerOutletTemplateType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PowerOutletTemplate) SetType(v PowerOutletType)`
+`func (o *PowerOutletTemplate) SetType(v PowerOutletTemplateType)`
 
 SetType sets Type field to given value.
 
@@ -247,6 +248,31 @@ HasType returns a boolean if a field has been set.
 `func (o *PowerOutletTemplate) UnsetType()`
 
 UnsetType ensures that no value is present for Type, not even an explicit nil
+### GetColor
+
+`func (o *PowerOutletTemplate) GetColor() string`
+
+GetColor returns the Color field if non-nil, zero value otherwise.
+
+### GetColorOk
+
+`func (o *PowerOutletTemplate) GetColorOk() (*string, bool)`
+
+GetColorOk returns a tuple with the Color field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetColor
+
+`func (o *PowerOutletTemplate) SetColor(v string)`
+
+SetColor sets Color field to given value.
+
+### HasColor
+
+`func (o *PowerOutletTemplate) HasColor() bool`
+
+HasColor returns a boolean if a field has been set.
+
 ### GetPowerPort
 
 `func (o *PowerOutletTemplate) GetPowerPort() BriefPowerPortTemplate`
@@ -284,20 +310,20 @@ HasPowerPort returns a boolean if a field has been set.
 UnsetPowerPort ensures that no value is present for PowerPort, not even an explicit nil
 ### GetFeedLeg
 
-`func (o *PowerOutletTemplate) GetFeedLeg() PowerOutletFeedLeg`
+`func (o *PowerOutletTemplate) GetFeedLeg() PowerOutletTemplateFeedLeg`
 
 GetFeedLeg returns the FeedLeg field if non-nil, zero value otherwise.
 
 ### GetFeedLegOk
 
-`func (o *PowerOutletTemplate) GetFeedLegOk() (*PowerOutletFeedLeg, bool)`
+`func (o *PowerOutletTemplate) GetFeedLegOk() (*PowerOutletTemplateFeedLeg, bool)`
 
 GetFeedLegOk returns a tuple with the FeedLeg field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFeedLeg
 
-`func (o *PowerOutletTemplate) SetFeedLeg(v PowerOutletFeedLeg)`
+`func (o *PowerOutletTemplate) SetFeedLeg(v PowerOutletTemplateFeedLeg)`
 
 SetFeedLeg sets FeedLeg field to given value.
 

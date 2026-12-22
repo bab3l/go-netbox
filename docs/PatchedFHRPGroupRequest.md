@@ -5,11 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
-**Protocol** | Pointer to [**BriefFHRPGroupProtocol**](BriefFHRPGroupProtocol.md) |  | [optional] 
+**Protocol** | Pointer to [**FHRPGroupProtocolValue**](FHRPGroupProtocolValue.md) |  | [optional] 
 **GroupId** | Pointer to **int32** |  | [optional] 
-**AuthType** | Pointer to [**AuthenticationType**](AuthenticationType.md) |  | [optional] 
+**AuthType** | Pointer to [**NullableFHRPGroupAuthTypeValue**](FHRPGroupAuthTypeValue.md) | * &#x60;plaintext&#x60; - Plaintext * &#x60;md5&#x60; - MD5 | [optional] 
 **AuthKey** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -60,20 +61,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetProtocol
 
-`func (o *PatchedFHRPGroupRequest) GetProtocol() BriefFHRPGroupProtocol`
+`func (o *PatchedFHRPGroupRequest) GetProtocol() FHRPGroupProtocolValue`
 
 GetProtocol returns the Protocol field if non-nil, zero value otherwise.
 
 ### GetProtocolOk
 
-`func (o *PatchedFHRPGroupRequest) GetProtocolOk() (*BriefFHRPGroupProtocol, bool)`
+`func (o *PatchedFHRPGroupRequest) GetProtocolOk() (*FHRPGroupProtocolValue, bool)`
 
 GetProtocolOk returns a tuple with the Protocol field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProtocol
 
-`func (o *PatchedFHRPGroupRequest) SetProtocol(v BriefFHRPGroupProtocol)`
+`func (o *PatchedFHRPGroupRequest) SetProtocol(v FHRPGroupProtocolValue)`
 
 SetProtocol sets Protocol field to given value.
 
@@ -110,20 +111,20 @@ HasGroupId returns a boolean if a field has been set.
 
 ### GetAuthType
 
-`func (o *PatchedFHRPGroupRequest) GetAuthType() AuthenticationType`
+`func (o *PatchedFHRPGroupRequest) GetAuthType() FHRPGroupAuthTypeValue`
 
 GetAuthType returns the AuthType field if non-nil, zero value otherwise.
 
 ### GetAuthTypeOk
 
-`func (o *PatchedFHRPGroupRequest) GetAuthTypeOk() (*AuthenticationType, bool)`
+`func (o *PatchedFHRPGroupRequest) GetAuthTypeOk() (*FHRPGroupAuthTypeValue, bool)`
 
 GetAuthTypeOk returns a tuple with the AuthType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthType
 
-`func (o *PatchedFHRPGroupRequest) SetAuthType(v AuthenticationType)`
+`func (o *PatchedFHRPGroupRequest) SetAuthType(v FHRPGroupAuthTypeValue)`
 
 SetAuthType sets AuthType field to given value.
 
@@ -133,6 +134,16 @@ SetAuthType sets AuthType field to given value.
 
 HasAuthType returns a boolean if a field has been set.
 
+### SetAuthTypeNil
+
+`func (o *PatchedFHRPGroupRequest) SetAuthTypeNil(b bool)`
+
+ SetAuthTypeNil sets the value for AuthType to be an explicit nil
+
+### UnsetAuthType
+`func (o *PatchedFHRPGroupRequest) UnsetAuthType()`
+
+UnsetAuthType ensures that no value is present for AuthType, not even an explicit nil
 ### GetAuthKey
 
 `func (o *PatchedFHRPGroupRequest) GetAuthKey() string`
@@ -183,6 +194,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedFHRPGroupRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedFHRPGroupRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedFHRPGroupRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedFHRPGroupRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedFHRPGroupRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedFHRPGroupRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedFHRPGroupRequest) GetComments() string`

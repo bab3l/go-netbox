@@ -4,14 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Group** | [**BriefCircuitGroup**](BriefCircuitGroup.md) |  | 
-**Circuit** | [**BriefCircuit**](BriefCircuit.md) |  | 
-**Priority** | Pointer to [**BriefCircuitGroupAssignmentSerializerPriority**](BriefCircuitGroupAssignmentSerializerPriority.md) |  | [optional] 
+**MemberType** | **string** |  | 
+**MemberId** | **int64** |  | 
+**Member** | **interface{}** |  | [readonly] 
+**Priority** | Pointer to [**CircuitGroupAssignmentPriority**](CircuitGroupAssignmentPriority.md) |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
+**CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -19,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewCircuitGroupAssignment
 
-`func NewCircuitGroupAssignment(id int32, url string, display string, group BriefCircuitGroup, circuit BriefCircuit, ) *CircuitGroupAssignment`
+`func NewCircuitGroupAssignment(id int64, url string, display string, group BriefCircuitGroup, memberType string, memberId int64, member interface{}, ) *CircuitGroupAssignment`
 
 NewCircuitGroupAssignment instantiates a new CircuitGroupAssignment object
 This constructor will assign default values to properties that have it defined,
@@ -36,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *CircuitGroupAssignment) GetId() int32`
+`func (o *CircuitGroupAssignment) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *CircuitGroupAssignment) GetIdOk() (*int32, bool)`
+`func (o *CircuitGroupAssignment) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *CircuitGroupAssignment) SetId(v int32)`
+`func (o *CircuitGroupAssignment) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -139,42 +142,92 @@ and a boolean to check if the value has been set.
 SetGroup sets Group field to given value.
 
 
-### GetCircuit
+### GetMemberType
 
-`func (o *CircuitGroupAssignment) GetCircuit() BriefCircuit`
+`func (o *CircuitGroupAssignment) GetMemberType() string`
 
-GetCircuit returns the Circuit field if non-nil, zero value otherwise.
+GetMemberType returns the MemberType field if non-nil, zero value otherwise.
 
-### GetCircuitOk
+### GetMemberTypeOk
 
-`func (o *CircuitGroupAssignment) GetCircuitOk() (*BriefCircuit, bool)`
+`func (o *CircuitGroupAssignment) GetMemberTypeOk() (*string, bool)`
 
-GetCircuitOk returns a tuple with the Circuit field if it's non-nil, zero value otherwise
+GetMemberTypeOk returns a tuple with the MemberType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCircuit
+### SetMemberType
 
-`func (o *CircuitGroupAssignment) SetCircuit(v BriefCircuit)`
+`func (o *CircuitGroupAssignment) SetMemberType(v string)`
 
-SetCircuit sets Circuit field to given value.
+SetMemberType sets MemberType field to given value.
 
 
+### GetMemberId
+
+`func (o *CircuitGroupAssignment) GetMemberId() int64`
+
+GetMemberId returns the MemberId field if non-nil, zero value otherwise.
+
+### GetMemberIdOk
+
+`func (o *CircuitGroupAssignment) GetMemberIdOk() (*int64, bool)`
+
+GetMemberIdOk returns a tuple with the MemberId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMemberId
+
+`func (o *CircuitGroupAssignment) SetMemberId(v int64)`
+
+SetMemberId sets MemberId field to given value.
+
+
+### GetMember
+
+`func (o *CircuitGroupAssignment) GetMember() interface{}`
+
+GetMember returns the Member field if non-nil, zero value otherwise.
+
+### GetMemberOk
+
+`func (o *CircuitGroupAssignment) GetMemberOk() (*interface{}, bool)`
+
+GetMemberOk returns a tuple with the Member field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMember
+
+`func (o *CircuitGroupAssignment) SetMember(v interface{})`
+
+SetMember sets Member field to given value.
+
+
+### SetMemberNil
+
+`func (o *CircuitGroupAssignment) SetMemberNil(b bool)`
+
+ SetMemberNil sets the value for Member to be an explicit nil
+
+### UnsetMember
+`func (o *CircuitGroupAssignment) UnsetMember()`
+
+UnsetMember ensures that no value is present for Member, not even an explicit nil
 ### GetPriority
 
-`func (o *CircuitGroupAssignment) GetPriority() BriefCircuitGroupAssignmentSerializerPriority`
+`func (o *CircuitGroupAssignment) GetPriority() CircuitGroupAssignmentPriority`
 
 GetPriority returns the Priority field if non-nil, zero value otherwise.
 
 ### GetPriorityOk
 
-`func (o *CircuitGroupAssignment) GetPriorityOk() (*BriefCircuitGroupAssignmentSerializerPriority, bool)`
+`func (o *CircuitGroupAssignment) GetPriorityOk() (*CircuitGroupAssignmentPriority, bool)`
 
 GetPriorityOk returns a tuple with the Priority field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriority
 
-`func (o *CircuitGroupAssignment) SetPriority(v BriefCircuitGroupAssignmentSerializerPriority)`
+`func (o *CircuitGroupAssignment) SetPriority(v CircuitGroupAssignmentPriority)`
 
 SetPriority sets Priority field to given value.
 
@@ -208,6 +261,31 @@ SetTags sets Tags field to given value.
 `func (o *CircuitGroupAssignment) HasTags() bool`
 
 HasTags returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *CircuitGroupAssignment) GetCustomFields() map[string]interface{}`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *CircuitGroupAssignment) GetCustomFieldsOk() (*map[string]interface{}, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *CircuitGroupAssignment) SetCustomFields(v map[string]interface{})`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *CircuitGroupAssignment) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 ### GetCreated
 

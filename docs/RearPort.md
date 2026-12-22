@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,15 +12,17 @@ Name | Type | Description | Notes
 **Module** | Pointer to [**NullableBriefModule**](BriefModule.md) |  | [optional] 
 **Name** | **string** |  | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | [**FrontPortType**](FrontPortType.md) |  | 
+**Type** | [**RearPortType**](RearPortType.md) |  | 
 **Color** | Pointer to **string** |  | [optional] 
-**Positions** | Pointer to **int32** | Number of front ports which may be mapped | [optional] 
+**Positions** | Pointer to **int32** |  | [optional] 
+**FrontPorts** | Pointer to [**[]RearPortMapping**](RearPortMapping.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
 **Cable** | [**NullableBriefCable**](BriefCable.md) |  | [readonly] 
-**CableEnd** | Pointer to **string** |  | [optional] [readonly] 
+**CableEnd** | Pointer to [**NullableRearPortCableEndValue**](RearPortCableEndValue.md) | * &#x60;A&#x60; - A * &#x60;B&#x60; - B | [optional] [readonly] 
 **LinkPeers** | **[]interface{}** |  | [readonly] 
 **LinkPeersType** | **NullableString** | Return the type of the peer link terminations, or None. | [readonly] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -31,7 +33,7 @@ Name | Type | Description | Notes
 
 ### NewRearPort
 
-`func NewRearPort(id int32, url string, display string, device BriefDevice, name string, type_ FrontPortType, cable NullableBriefCable, linkPeers []interface{}, linkPeersType NullableString, occupied bool, ) *RearPort`
+`func NewRearPort(id int64, url string, display string, device BriefDevice, name string, type_ RearPortType, cable NullableBriefCable, linkPeers []interface{}, linkPeersType NullableString, occupied bool, ) *RearPort`
 
 NewRearPort instantiates a new RearPort object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +50,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *RearPort) GetId() int32`
+`func (o *RearPort) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *RearPort) GetIdOk() (*int32, bool)`
+`func (o *RearPort) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *RearPort) SetId(v int32)`
+`func (o *RearPort) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -233,20 +235,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *RearPort) GetType() FrontPortType`
+`func (o *RearPort) GetType() RearPortType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *RearPort) GetTypeOk() (*FrontPortType, bool)`
+`func (o *RearPort) GetTypeOk() (*RearPortType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *RearPort) SetType(v FrontPortType)`
+`func (o *RearPort) SetType(v RearPortType)`
 
 SetType sets Type field to given value.
 
@@ -300,6 +302,31 @@ SetPositions sets Positions field to given value.
 `func (o *RearPort) HasPositions() bool`
 
 HasPositions returns a boolean if a field has been set.
+
+### GetFrontPorts
+
+`func (o *RearPort) GetFrontPorts() []RearPortMapping`
+
+GetFrontPorts returns the FrontPorts field if non-nil, zero value otherwise.
+
+### GetFrontPortsOk
+
+`func (o *RearPort) GetFrontPortsOk() (*[]RearPortMapping, bool)`
+
+GetFrontPortsOk returns a tuple with the FrontPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFrontPorts
+
+`func (o *RearPort) SetFrontPorts(v []RearPortMapping)`
+
+SetFrontPorts sets FrontPorts field to given value.
+
+### HasFrontPorts
+
+`func (o *RearPort) HasFrontPorts() bool`
+
+HasFrontPorts returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -383,20 +410,20 @@ SetCable sets Cable field to given value.
 UnsetCable ensures that no value is present for Cable, not even an explicit nil
 ### GetCableEnd
 
-`func (o *RearPort) GetCableEnd() string`
+`func (o *RearPort) GetCableEnd() RearPortCableEndValue`
 
 GetCableEnd returns the CableEnd field if non-nil, zero value otherwise.
 
 ### GetCableEndOk
 
-`func (o *RearPort) GetCableEndOk() (*string, bool)`
+`func (o *RearPort) GetCableEndOk() (*RearPortCableEndValue, bool)`
 
 GetCableEndOk returns a tuple with the CableEnd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCableEnd
 
-`func (o *RearPort) SetCableEnd(v string)`
+`func (o *RearPort) SetCableEnd(v RearPortCableEndValue)`
 
 SetCableEnd sets CableEnd field to given value.
 
@@ -406,6 +433,16 @@ SetCableEnd sets CableEnd field to given value.
 
 HasCableEnd returns a boolean if a field has been set.
 
+### SetCableEndNil
+
+`func (o *RearPort) SetCableEndNil(b bool)`
+
+ SetCableEndNil sets the value for CableEnd to be an explicit nil
+
+### UnsetCableEnd
+`func (o *RearPort) UnsetCableEnd()`
+
+UnsetCableEnd ensures that no value is present for CableEnd, not even an explicit nil
 ### GetLinkPeers
 
 `func (o *RearPort) GetLinkPeers() []interface{}`
@@ -456,6 +493,41 @@ SetLinkPeersType sets LinkPeersType field to given value.
 `func (o *RearPort) UnsetLinkPeersType()`
 
 UnsetLinkPeersType ensures that no value is present for LinkPeersType, not even an explicit nil
+### GetOwner
+
+`func (o *RearPort) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *RearPort) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *RearPort) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *RearPort) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *RearPort) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *RearPort) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *RearPort) GetTags() []NestedTag`

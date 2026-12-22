@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DeviceType** | Pointer to [**NullableBriefDeviceType**](BriefDeviceType.md) |  | [optional] 
@@ -12,7 +12,9 @@ Name | Type | Description | Notes
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
 **Position** | Pointer to **string** | Identifier to reference when renaming installed components | [optional] 
+**Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**ModuleBayTypes** | Pointer to [**[]BriefModuleBayType**](BriefModuleBayType.md) |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -20,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewModuleBayTemplate
 
-`func NewModuleBayTemplate(id int32, url string, display string, name string, ) *ModuleBayTemplate`
+`func NewModuleBayTemplate(id int64, url string, display string, name string, ) *ModuleBayTemplate`
 
 NewModuleBayTemplate instantiates a new ModuleBayTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -37,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *ModuleBayTemplate) GetId() int32`
+`func (o *ModuleBayTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *ModuleBayTemplate) GetIdOk() (*int32, bool)`
+`func (o *ModuleBayTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *ModuleBayTemplate) SetId(v int32)`
+`func (o *ModuleBayTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -235,6 +237,31 @@ SetPosition sets Position field to given value.
 
 HasPosition returns a boolean if a field has been set.
 
+### GetEnabled
+
+`func (o *ModuleBayTemplate) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *ModuleBayTemplate) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *ModuleBayTemplate) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *ModuleBayTemplate) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *ModuleBayTemplate) GetDescription() string`
@@ -259,6 +286,31 @@ SetDescription sets Description field to given value.
 `func (o *ModuleBayTemplate) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetModuleBayTypes
+
+`func (o *ModuleBayTemplate) GetModuleBayTypes() []BriefModuleBayType`
+
+GetModuleBayTypes returns the ModuleBayTypes field if non-nil, zero value otherwise.
+
+### GetModuleBayTypesOk
+
+`func (o *ModuleBayTemplate) GetModuleBayTypesOk() (*[]BriefModuleBayType, bool)`
+
+GetModuleBayTypesOk returns a tuple with the ModuleBayTypes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModuleBayTypes
+
+`func (o *ModuleBayTemplate) SetModuleBayTypes(v []BriefModuleBayType)`
+
+SetModuleBayTypes sets ModuleBayTypes field to given value.
+
+### HasModuleBayTypes
+
+`func (o *ModuleBayTemplate) HasModuleBayTypes() bool`
+
+HasModuleBayTypes returns a boolean if a field has been set.
 
 ### GetCreated
 
