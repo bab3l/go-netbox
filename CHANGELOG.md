@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.7.0]
+## [0.7.0] - 2026-12-23
 
 **Supports NetBox 4.2 to 4.7**, generated from the NetBox 4.7.7 schema. This is a new series with Go API changes; NetBox 4.1 stays on `v0.1.x` (branch `release/0.1`). The minor version now names the NetBox series the SDK is generated from, so there is no v0.2–v0.6.
 
