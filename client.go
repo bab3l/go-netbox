@@ -276,13 +276,33 @@ func parameterToJson(obj interface{}) (string, error) {
 	return string(jsonBuf), err
 }
 
+// go-netbox: headers whose values debug dumps replace with [REDACTED], so that
+// Configuration.Debug never writes an API token, password or session to the log.
+var redactedHeaders = []string{"Authorization", "Proxy-Authorization", "Cookie", "Set-Cookie", "X-Api-Key"}
+
+// redactCredentials returns a copy of h with the credential headers redacted.
+func redactCredentials(h http.Header) http.Header {
+	out := h.Clone()
+	for _, name := range redactedHeaders {
+		if len(out.Values(name)) > 0 {
+			out.Set(name, "[REDACTED]")
+		}
+	}
+	return out
+}
+
 // callAPI do the request.
 func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
 	if c.cfg.Debug {
-		dump, err := httputil.DumpRequestOut(request, true)
+		// go-netbox: dump a copy with credentials redacted. Dumping consumes
+		// the body and gives the copy a replacement, which the request takes.
+		logged := request.Clone(request.Context())
+		logged.Header = redactCredentials(request.Header)
+		dump, err := httputil.DumpRequestOut(logged, true)
 		if err != nil {
 			return nil, err
 		}
+		request.Body = logged.Body
 		log.Printf("\n%s\n", string(dump))
 	}
 
@@ -292,7 +312,11 @@ func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
 	}
 
 	if c.cfg.Debug {
+		// go-netbox: as above, for the response (a Set-Cookie session).
+		header := resp.Header
+		resp.Header = redactCredentials(header)
 		dump, err := httputil.DumpResponse(resp, true)
+		resp.Header = header
 		if err != nil {
 			return resp, err
 		}

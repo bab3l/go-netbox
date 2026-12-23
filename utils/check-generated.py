@@ -13,6 +13,7 @@ the client is regenerated from a newer schema:
    legacy file from patches/) or allowlisted in HAND_WRITTEN below.
 3. Every legacy file in patches/ is excluded from compilation and replaces a
    generated file.
+4. Debug logging redacts credentials (the client.mustache override).
 
 Usage: check-generated.py [repo-root]   (default: the parent of this directory)
 """
@@ -25,6 +26,7 @@ import sys
 HAND_WRITTEN = {
     "netbox_version.go",
     "netbox_version_test.go",
+    "netbox_debug_test.go",
 }
 
 STRICT_REQUIRED = "no value given for required property"
@@ -81,6 +83,15 @@ def check(root: str) -> list:
                 problems.append(f"patches/{name}: first line must be //go:build ignore")
             if name not in generated:
                 problems.append(f"patches/{name}: does not replace a generated file")
+
+    # Rule 4: debug dumps go through redactCredentials.
+    client = os.path.join(root, "client.go")
+    if os.path.exists(client):
+        with open(client, encoding="utf-8") as f:
+            src = f.read()
+        if "httputil.DumpRequestOut(request," in src or "redactCredentials(request.Header)" not in src:
+            problems.append("client.go: debug logging dumps requests with credentials "
+                            "(client.mustache override in utils/templates/ not applied?)")
 
     return problems
 

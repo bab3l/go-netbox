@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-23
+
+Targets NetBox 4.1.11 (unchanged). No Go API changes.
+
+### Security
+- **`Configuration.Debug` no longer logs credentials.** The debug dump of each request included the `Authorization` header, so the API token was written to the log (CodeQL `go/clear-text-logging`). Credential headers (`Authorization`, `Proxy-Authorization`, `Cookie`, `Set-Cookie`, `X-Api-Key`) are now shown as `[REDACTED]`; requests and responses are unchanged. The fix is a generator template override (`utils/templates/client.mustache`), tested by `netbox_debug_test.go` and checked by `utils/check-generated.py`.
+
 ## [0.1.7] - 2026-12-20
 
 Targets NetBox 4.1.11 (unchanged). No Go API changes.
