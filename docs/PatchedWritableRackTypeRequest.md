@@ -4,22 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Manufacturer** | Pointer to [**BriefManufacturerRequest**](BriefManufacturerRequest.md) |  | [optional] 
+**Manufacturer** | Pointer to **int64** |  | [optional] 
 **Model** | Pointer to **string** |  | [optional] 
 **Slug** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**FormFactor** | Pointer to [**PatchedWritableRackTypeRequestFormFactor**](PatchedWritableRackTypeRequestFormFactor.md) |  | [optional] 
-**Width** | Pointer to [**PatchedWritableRackRequestWidth**](PatchedWritableRackRequestWidth.md) |  | [optional] 
+**FormFactor** | Pointer to [**RackTypeFormFactorValue**](RackTypeFormFactorValue.md) |  | [optional] 
+**Width** | Pointer to [**RackTypeWidthValue**](RackTypeWidthValue.md) |  | [optional] 
 **UHeight** | Pointer to **int32** | Height in rack units | [optional] 
 **StartingUnit** | Pointer to **int32** | Starting unit for rack | [optional] 
 **DescUnits** | Pointer to **bool** | Units are numbered top-to-bottom | [optional] 
 **OuterWidth** | Pointer to **NullableInt32** | Outer dimension of rack (width) | [optional] 
+**OuterHeight** | Pointer to **NullableInt32** | Outer dimension of rack (height) | [optional] 
 **OuterDepth** | Pointer to **NullableInt32** | Outer dimension of rack (depth) | [optional] 
-**OuterUnit** | Pointer to [**PatchedWritableRackRequestOuterUnit**](PatchedWritableRackRequestOuterUnit.md) |  | [optional] 
+**OuterUnit** | Pointer to [**NullableRackTypeOuterUnitValue**](RackTypeOuterUnitValue.md) | * &#x60;mm&#x60; - Millimeters * &#x60;in&#x60; - Inches | [optional] 
 **Weight** | Pointer to **NullableFloat64** |  | [optional] 
 **MaxWeight** | Pointer to **NullableInt32** | Maximum load capacity for the rack | [optional] 
-**WeightUnit** | Pointer to [**DeviceTypeWeightUnitValue**](DeviceTypeWeightUnitValue.md) |  | [optional] 
+**WeightUnit** | Pointer to [**NullableRackTypeWeightUnitValue**](RackTypeWeightUnitValue.md) | * &#x60;kg&#x60; - Kilograms * &#x60;g&#x60; - Grams * &#x60;lb&#x60; - Pounds * &#x60;oz&#x60; - Ounces | [optional] 
 **MountingDepth** | Pointer to **NullableInt32** | Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails. | [optional] 
+**CoolingCapability** | Pointer to [**NullableRackTypeCoolingCapabilityValue**](RackTypeCoolingCapabilityValue.md) | * &#x60;air-only&#x60; - Air only * &#x60;hybrid&#x60; - Hybrid * &#x60;liquid-only&#x60; - Liquid only | [optional] 
+**CoolingCapacity** | Pointer to **NullableFloat64** | Cooling capacity (kW) | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -45,20 +49,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetManufacturer
 
-`func (o *PatchedWritableRackTypeRequest) GetManufacturer() BriefManufacturerRequest`
+`func (o *PatchedWritableRackTypeRequest) GetManufacturer() int64`
 
 GetManufacturer returns the Manufacturer field if non-nil, zero value otherwise.
 
 ### GetManufacturerOk
 
-`func (o *PatchedWritableRackTypeRequest) GetManufacturerOk() (*BriefManufacturerRequest, bool)`
+`func (o *PatchedWritableRackTypeRequest) GetManufacturerOk() (*int64, bool)`
 
 GetManufacturerOk returns a tuple with the Manufacturer field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetManufacturer
 
-`func (o *PatchedWritableRackTypeRequest) SetManufacturer(v BriefManufacturerRequest)`
+`func (o *PatchedWritableRackTypeRequest) SetManufacturer(v int64)`
 
 SetManufacturer sets Manufacturer field to given value.
 
@@ -145,20 +149,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetFormFactor
 
-`func (o *PatchedWritableRackTypeRequest) GetFormFactor() PatchedWritableRackTypeRequestFormFactor`
+`func (o *PatchedWritableRackTypeRequest) GetFormFactor() RackTypeFormFactorValue`
 
 GetFormFactor returns the FormFactor field if non-nil, zero value otherwise.
 
 ### GetFormFactorOk
 
-`func (o *PatchedWritableRackTypeRequest) GetFormFactorOk() (*PatchedWritableRackTypeRequestFormFactor, bool)`
+`func (o *PatchedWritableRackTypeRequest) GetFormFactorOk() (*RackTypeFormFactorValue, bool)`
 
 GetFormFactorOk returns a tuple with the FormFactor field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFormFactor
 
-`func (o *PatchedWritableRackTypeRequest) SetFormFactor(v PatchedWritableRackTypeRequestFormFactor)`
+`func (o *PatchedWritableRackTypeRequest) SetFormFactor(v RackTypeFormFactorValue)`
 
 SetFormFactor sets FormFactor field to given value.
 
@@ -170,20 +174,20 @@ HasFormFactor returns a boolean if a field has been set.
 
 ### GetWidth
 
-`func (o *PatchedWritableRackTypeRequest) GetWidth() PatchedWritableRackRequestWidth`
+`func (o *PatchedWritableRackTypeRequest) GetWidth() RackTypeWidthValue`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *PatchedWritableRackTypeRequest) GetWidthOk() (*PatchedWritableRackRequestWidth, bool)`
+`func (o *PatchedWritableRackTypeRequest) GetWidthOk() (*RackTypeWidthValue, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *PatchedWritableRackTypeRequest) SetWidth(v PatchedWritableRackRequestWidth)`
+`func (o *PatchedWritableRackTypeRequest) SetWidth(v RackTypeWidthValue)`
 
 SetWidth sets Width field to given value.
 
@@ -303,6 +307,41 @@ HasOuterWidth returns a boolean if a field has been set.
 `func (o *PatchedWritableRackTypeRequest) UnsetOuterWidth()`
 
 UnsetOuterWidth ensures that no value is present for OuterWidth, not even an explicit nil
+### GetOuterHeight
+
+`func (o *PatchedWritableRackTypeRequest) GetOuterHeight() int32`
+
+GetOuterHeight returns the OuterHeight field if non-nil, zero value otherwise.
+
+### GetOuterHeightOk
+
+`func (o *PatchedWritableRackTypeRequest) GetOuterHeightOk() (*int32, bool)`
+
+GetOuterHeightOk returns a tuple with the OuterHeight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOuterHeight
+
+`func (o *PatchedWritableRackTypeRequest) SetOuterHeight(v int32)`
+
+SetOuterHeight sets OuterHeight field to given value.
+
+### HasOuterHeight
+
+`func (o *PatchedWritableRackTypeRequest) HasOuterHeight() bool`
+
+HasOuterHeight returns a boolean if a field has been set.
+
+### SetOuterHeightNil
+
+`func (o *PatchedWritableRackTypeRequest) SetOuterHeightNil(b bool)`
+
+ SetOuterHeightNil sets the value for OuterHeight to be an explicit nil
+
+### UnsetOuterHeight
+`func (o *PatchedWritableRackTypeRequest) UnsetOuterHeight()`
+
+UnsetOuterHeight ensures that no value is present for OuterHeight, not even an explicit nil
 ### GetOuterDepth
 
 `func (o *PatchedWritableRackTypeRequest) GetOuterDepth() int32`
@@ -340,20 +379,20 @@ HasOuterDepth returns a boolean if a field has been set.
 UnsetOuterDepth ensures that no value is present for OuterDepth, not even an explicit nil
 ### GetOuterUnit
 
-`func (o *PatchedWritableRackTypeRequest) GetOuterUnit() PatchedWritableRackRequestOuterUnit`
+`func (o *PatchedWritableRackTypeRequest) GetOuterUnit() RackTypeOuterUnitValue`
 
 GetOuterUnit returns the OuterUnit field if non-nil, zero value otherwise.
 
 ### GetOuterUnitOk
 
-`func (o *PatchedWritableRackTypeRequest) GetOuterUnitOk() (*PatchedWritableRackRequestOuterUnit, bool)`
+`func (o *PatchedWritableRackTypeRequest) GetOuterUnitOk() (*RackTypeOuterUnitValue, bool)`
 
 GetOuterUnitOk returns a tuple with the OuterUnit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOuterUnit
 
-`func (o *PatchedWritableRackTypeRequest) SetOuterUnit(v PatchedWritableRackRequestOuterUnit)`
+`func (o *PatchedWritableRackTypeRequest) SetOuterUnit(v RackTypeOuterUnitValue)`
 
 SetOuterUnit sets OuterUnit field to given value.
 
@@ -363,6 +402,16 @@ SetOuterUnit sets OuterUnit field to given value.
 
 HasOuterUnit returns a boolean if a field has been set.
 
+### SetOuterUnitNil
+
+`func (o *PatchedWritableRackTypeRequest) SetOuterUnitNil(b bool)`
+
+ SetOuterUnitNil sets the value for OuterUnit to be an explicit nil
+
+### UnsetOuterUnit
+`func (o *PatchedWritableRackTypeRequest) UnsetOuterUnit()`
+
+UnsetOuterUnit ensures that no value is present for OuterUnit, not even an explicit nil
 ### GetWeight
 
 `func (o *PatchedWritableRackTypeRequest) GetWeight() float64`
@@ -435,20 +484,20 @@ HasMaxWeight returns a boolean if a field has been set.
 UnsetMaxWeight ensures that no value is present for MaxWeight, not even an explicit nil
 ### GetWeightUnit
 
-`func (o *PatchedWritableRackTypeRequest) GetWeightUnit() DeviceTypeWeightUnitValue`
+`func (o *PatchedWritableRackTypeRequest) GetWeightUnit() RackTypeWeightUnitValue`
 
 GetWeightUnit returns the WeightUnit field if non-nil, zero value otherwise.
 
 ### GetWeightUnitOk
 
-`func (o *PatchedWritableRackTypeRequest) GetWeightUnitOk() (*DeviceTypeWeightUnitValue, bool)`
+`func (o *PatchedWritableRackTypeRequest) GetWeightUnitOk() (*RackTypeWeightUnitValue, bool)`
 
 GetWeightUnitOk returns a tuple with the WeightUnit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWeightUnit
 
-`func (o *PatchedWritableRackTypeRequest) SetWeightUnit(v DeviceTypeWeightUnitValue)`
+`func (o *PatchedWritableRackTypeRequest) SetWeightUnit(v RackTypeWeightUnitValue)`
 
 SetWeightUnit sets WeightUnit field to given value.
 
@@ -458,6 +507,16 @@ SetWeightUnit sets WeightUnit field to given value.
 
 HasWeightUnit returns a boolean if a field has been set.
 
+### SetWeightUnitNil
+
+`func (o *PatchedWritableRackTypeRequest) SetWeightUnitNil(b bool)`
+
+ SetWeightUnitNil sets the value for WeightUnit to be an explicit nil
+
+### UnsetWeightUnit
+`func (o *PatchedWritableRackTypeRequest) UnsetWeightUnit()`
+
+UnsetWeightUnit ensures that no value is present for WeightUnit, not even an explicit nil
 ### GetMountingDepth
 
 `func (o *PatchedWritableRackTypeRequest) GetMountingDepth() int32`
@@ -493,6 +552,111 @@ HasMountingDepth returns a boolean if a field has been set.
 `func (o *PatchedWritableRackTypeRequest) UnsetMountingDepth()`
 
 UnsetMountingDepth ensures that no value is present for MountingDepth, not even an explicit nil
+### GetCoolingCapability
+
+`func (o *PatchedWritableRackTypeRequest) GetCoolingCapability() RackTypeCoolingCapabilityValue`
+
+GetCoolingCapability returns the CoolingCapability field if non-nil, zero value otherwise.
+
+### GetCoolingCapabilityOk
+
+`func (o *PatchedWritableRackTypeRequest) GetCoolingCapabilityOk() (*RackTypeCoolingCapabilityValue, bool)`
+
+GetCoolingCapabilityOk returns a tuple with the CoolingCapability field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingCapability
+
+`func (o *PatchedWritableRackTypeRequest) SetCoolingCapability(v RackTypeCoolingCapabilityValue)`
+
+SetCoolingCapability sets CoolingCapability field to given value.
+
+### HasCoolingCapability
+
+`func (o *PatchedWritableRackTypeRequest) HasCoolingCapability() bool`
+
+HasCoolingCapability returns a boolean if a field has been set.
+
+### SetCoolingCapabilityNil
+
+`func (o *PatchedWritableRackTypeRequest) SetCoolingCapabilityNil(b bool)`
+
+ SetCoolingCapabilityNil sets the value for CoolingCapability to be an explicit nil
+
+### UnsetCoolingCapability
+`func (o *PatchedWritableRackTypeRequest) UnsetCoolingCapability()`
+
+UnsetCoolingCapability ensures that no value is present for CoolingCapability, not even an explicit nil
+### GetCoolingCapacity
+
+`func (o *PatchedWritableRackTypeRequest) GetCoolingCapacity() float64`
+
+GetCoolingCapacity returns the CoolingCapacity field if non-nil, zero value otherwise.
+
+### GetCoolingCapacityOk
+
+`func (o *PatchedWritableRackTypeRequest) GetCoolingCapacityOk() (*float64, bool)`
+
+GetCoolingCapacityOk returns a tuple with the CoolingCapacity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingCapacity
+
+`func (o *PatchedWritableRackTypeRequest) SetCoolingCapacity(v float64)`
+
+SetCoolingCapacity sets CoolingCapacity field to given value.
+
+### HasCoolingCapacity
+
+`func (o *PatchedWritableRackTypeRequest) HasCoolingCapacity() bool`
+
+HasCoolingCapacity returns a boolean if a field has been set.
+
+### SetCoolingCapacityNil
+
+`func (o *PatchedWritableRackTypeRequest) SetCoolingCapacityNil(b bool)`
+
+ SetCoolingCapacityNil sets the value for CoolingCapacity to be an explicit nil
+
+### UnsetCoolingCapacity
+`func (o *PatchedWritableRackTypeRequest) UnsetCoolingCapacity()`
+
+UnsetCoolingCapacity ensures that no value is present for CoolingCapacity, not even an explicit nil
+### GetOwner
+
+`func (o *PatchedWritableRackTypeRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableRackTypeRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableRackTypeRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableRackTypeRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableRackTypeRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableRackTypeRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableRackTypeRequest) GetComments() string`

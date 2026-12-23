@@ -4,18 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**PowerfeedCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefPowerPanel
 
-`func NewBriefPowerPanel(id int32, url string, display string, name string, ) *BriefPowerPanel`
+`func NewBriefPowerPanel(id int64, url string, display string, name string, ) *BriefPowerPanel`
 
 NewBriefPowerPanel instantiates a new BriefPowerPanel object
 This constructor will assign default values to properties that have it defined,
@@ -32,20 +31,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefPowerPanel) GetId() int32`
+`func (o *BriefPowerPanel) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefPowerPanel) GetIdOk() (*int32, bool)`
+`func (o *BriefPowerPanel) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefPowerPanel) SetId(v int32)`
+`func (o *BriefPowerPanel) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -134,31 +133,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefPowerPanel) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetPowerfeedCount
-
-`func (o *BriefPowerPanel) GetPowerfeedCount() int64`
-
-GetPowerfeedCount returns the PowerfeedCount field if non-nil, zero value otherwise.
-
-### GetPowerfeedCountOk
-
-`func (o *BriefPowerPanel) GetPowerfeedCountOk() (*int64, bool)`
-
-GetPowerfeedCountOk returns a tuple with the PowerfeedCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPowerfeedCount
-
-`func (o *BriefPowerPanel) SetPowerfeedCount(v int64)`
-
-SetPowerfeedCount sets PowerfeedCount field to given value.
-
-### HasPowerfeedCount
-
-`func (o *BriefPowerPanel) HasPowerfeedCount() bool`
-
-HasPowerfeedCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**Groups** | Pointer to [**[]Group**](Group.md) |  | [optional] 
-**Users** | Pointer to [**[]User**](User.md) |  | [optional] 
+**Groups** | Pointer to [**[]BriefGroup**](BriefGroup.md) |  | [optional] 
+**Users** | Pointer to [**[]BriefUser**](BriefUser.md) |  | [optional] 
 
 ## Methods
 
 ### NewNotificationGroup
 
-`func NewNotificationGroup(id int32, url string, display string, name string, ) *NotificationGroup`
+`func NewNotificationGroup(id int64, url string, display string, name string, ) *NotificationGroup`
 
 NewNotificationGroup instantiates a new NotificationGroup object
 This constructor will assign default values to properties that have it defined,
@@ -34,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *NotificationGroup) GetId() int32`
+`func (o *NotificationGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *NotificationGroup) GetIdOk() (*int32, bool)`
+`func (o *NotificationGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *NotificationGroup) SetId(v int32)`
+`func (o *NotificationGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -164,20 +164,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetGroups
 
-`func (o *NotificationGroup) GetGroups() []Group`
+`func (o *NotificationGroup) GetGroups() []BriefGroup`
 
 GetGroups returns the Groups field if non-nil, zero value otherwise.
 
 ### GetGroupsOk
 
-`func (o *NotificationGroup) GetGroupsOk() (*[]Group, bool)`
+`func (o *NotificationGroup) GetGroupsOk() (*[]BriefGroup, bool)`
 
 GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroups
 
-`func (o *NotificationGroup) SetGroups(v []Group)`
+`func (o *NotificationGroup) SetGroups(v []BriefGroup)`
 
 SetGroups sets Groups field to given value.
 
@@ -189,20 +189,20 @@ HasGroups returns a boolean if a field has been set.
 
 ### GetUsers
 
-`func (o *NotificationGroup) GetUsers() []User`
+`func (o *NotificationGroup) GetUsers() []BriefUser`
 
 GetUsers returns the Users field if non-nil, zero value otherwise.
 
 ### GetUsersOk
 
-`func (o *NotificationGroup) GetUsersOk() (*[]User, bool)`
+`func (o *NotificationGroup) GetUsersOk() (*[]BriefUser, bool)`
 
 GetUsersOk returns a tuple with the Users field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUsers
 
-`func (o *NotificationGroup) SetUsers(v []User)`
+`func (o *NotificationGroup) SetUsers(v []BriefUser)`
 
 SetUsers sets Users field to given value.
 

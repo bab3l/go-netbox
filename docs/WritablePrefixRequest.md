@@ -5,15 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Prefix** | **string** |  | 
-**Site** | Pointer to [**NullableBriefSiteRequest**](BriefSiteRequest.md) |  | [optional] 
-**Vrf** | Pointer to [**NullableBriefVRFRequest**](BriefVRFRequest.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**Vlan** | Pointer to [**NullableBriefVLANRequest**](BriefVLANRequest.md) |  | [optional] 
-**Status** | Pointer to [**PatchedWritablePrefixRequestStatus**](PatchedWritablePrefixRequestStatus.md) |  | [optional] 
-**Role** | Pointer to [**NullableBriefRoleRequest**](BriefRoleRequest.md) |  | [optional] 
+**Vrf** | Pointer to **NullableInt64** |  | [optional] 
+**ScopeType** | Pointer to **NullableString** |  | [optional] 
+**ScopeId** | Pointer to **NullableInt64** |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**Vlan** | Pointer to **NullableInt64** |  | [optional] 
+**Status** | Pointer to [**PrefixStatusValue**](PrefixStatusValue.md) |  | [optional] 
+**Role** | Pointer to **NullableInt64** |  | [optional] 
 **IsPool** | Pointer to **bool** | All IP addresses within this prefix are considered usable | [optional] 
 **MarkUtilized** | Pointer to **bool** | Treat as fully utilized | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -57,57 +59,22 @@ and a boolean to check if the value has been set.
 SetPrefix sets Prefix field to given value.
 
 
-### GetSite
-
-`func (o *WritablePrefixRequest) GetSite() BriefSiteRequest`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *WritablePrefixRequest) GetSiteOk() (*BriefSiteRequest, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *WritablePrefixRequest) SetSite(v BriefSiteRequest)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *WritablePrefixRequest) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
-
-### SetSiteNil
-
-`func (o *WritablePrefixRequest) SetSiteNil(b bool)`
-
- SetSiteNil sets the value for Site to be an explicit nil
-
-### UnsetSite
-`func (o *WritablePrefixRequest) UnsetSite()`
-
-UnsetSite ensures that no value is present for Site, not even an explicit nil
 ### GetVrf
 
-`func (o *WritablePrefixRequest) GetVrf() BriefVRFRequest`
+`func (o *WritablePrefixRequest) GetVrf() int64`
 
 GetVrf returns the Vrf field if non-nil, zero value otherwise.
 
 ### GetVrfOk
 
-`func (o *WritablePrefixRequest) GetVrfOk() (*BriefVRFRequest, bool)`
+`func (o *WritablePrefixRequest) GetVrfOk() (*int64, bool)`
 
 GetVrfOk returns a tuple with the Vrf field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVrf
 
-`func (o *WritablePrefixRequest) SetVrf(v BriefVRFRequest)`
+`func (o *WritablePrefixRequest) SetVrf(v int64)`
 
 SetVrf sets Vrf field to given value.
 
@@ -127,22 +94,92 @@ HasVrf returns a boolean if a field has been set.
 `func (o *WritablePrefixRequest) UnsetVrf()`
 
 UnsetVrf ensures that no value is present for Vrf, not even an explicit nil
+### GetScopeType
+
+`func (o *WritablePrefixRequest) GetScopeType() string`
+
+GetScopeType returns the ScopeType field if non-nil, zero value otherwise.
+
+### GetScopeTypeOk
+
+`func (o *WritablePrefixRequest) GetScopeTypeOk() (*string, bool)`
+
+GetScopeTypeOk returns a tuple with the ScopeType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopeType
+
+`func (o *WritablePrefixRequest) SetScopeType(v string)`
+
+SetScopeType sets ScopeType field to given value.
+
+### HasScopeType
+
+`func (o *WritablePrefixRequest) HasScopeType() bool`
+
+HasScopeType returns a boolean if a field has been set.
+
+### SetScopeTypeNil
+
+`func (o *WritablePrefixRequest) SetScopeTypeNil(b bool)`
+
+ SetScopeTypeNil sets the value for ScopeType to be an explicit nil
+
+### UnsetScopeType
+`func (o *WritablePrefixRequest) UnsetScopeType()`
+
+UnsetScopeType ensures that no value is present for ScopeType, not even an explicit nil
+### GetScopeId
+
+`func (o *WritablePrefixRequest) GetScopeId() int64`
+
+GetScopeId returns the ScopeId field if non-nil, zero value otherwise.
+
+### GetScopeIdOk
+
+`func (o *WritablePrefixRequest) GetScopeIdOk() (*int64, bool)`
+
+GetScopeIdOk returns a tuple with the ScopeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopeId
+
+`func (o *WritablePrefixRequest) SetScopeId(v int64)`
+
+SetScopeId sets ScopeId field to given value.
+
+### HasScopeId
+
+`func (o *WritablePrefixRequest) HasScopeId() bool`
+
+HasScopeId returns a boolean if a field has been set.
+
+### SetScopeIdNil
+
+`func (o *WritablePrefixRequest) SetScopeIdNil(b bool)`
+
+ SetScopeIdNil sets the value for ScopeId to be an explicit nil
+
+### UnsetScopeId
+`func (o *WritablePrefixRequest) UnsetScopeId()`
+
+UnsetScopeId ensures that no value is present for ScopeId, not even an explicit nil
 ### GetTenant
 
-`func (o *WritablePrefixRequest) GetTenant() BriefTenantRequest`
+`func (o *WritablePrefixRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritablePrefixRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritablePrefixRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritablePrefixRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritablePrefixRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -164,20 +201,20 @@ HasTenant returns a boolean if a field has been set.
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetVlan
 
-`func (o *WritablePrefixRequest) GetVlan() BriefVLANRequest`
+`func (o *WritablePrefixRequest) GetVlan() int64`
 
 GetVlan returns the Vlan field if non-nil, zero value otherwise.
 
 ### GetVlanOk
 
-`func (o *WritablePrefixRequest) GetVlanOk() (*BriefVLANRequest, bool)`
+`func (o *WritablePrefixRequest) GetVlanOk() (*int64, bool)`
 
 GetVlanOk returns a tuple with the Vlan field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVlan
 
-`func (o *WritablePrefixRequest) SetVlan(v BriefVLANRequest)`
+`func (o *WritablePrefixRequest) SetVlan(v int64)`
 
 SetVlan sets Vlan field to given value.
 
@@ -199,20 +236,20 @@ HasVlan returns a boolean if a field has been set.
 UnsetVlan ensures that no value is present for Vlan, not even an explicit nil
 ### GetStatus
 
-`func (o *WritablePrefixRequest) GetStatus() PatchedWritablePrefixRequestStatus`
+`func (o *WritablePrefixRequest) GetStatus() PrefixStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritablePrefixRequest) GetStatusOk() (*PatchedWritablePrefixRequestStatus, bool)`
+`func (o *WritablePrefixRequest) GetStatusOk() (*PrefixStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritablePrefixRequest) SetStatus(v PatchedWritablePrefixRequestStatus)`
+`func (o *WritablePrefixRequest) SetStatus(v PrefixStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -224,20 +261,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetRole
 
-`func (o *WritablePrefixRequest) GetRole() BriefRoleRequest`
+`func (o *WritablePrefixRequest) GetRole() int64`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *WritablePrefixRequest) GetRoleOk() (*BriefRoleRequest, bool)`
+`func (o *WritablePrefixRequest) GetRoleOk() (*int64, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *WritablePrefixRequest) SetRole(v BriefRoleRequest)`
+`func (o *WritablePrefixRequest) SetRole(v int64)`
 
 SetRole sets Role field to given value.
 
@@ -332,6 +369,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritablePrefixRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritablePrefixRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritablePrefixRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritablePrefixRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritablePrefixRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritablePrefixRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritablePrefixRequest) GetComments() string`

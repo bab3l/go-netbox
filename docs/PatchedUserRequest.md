@@ -9,12 +9,11 @@ Name | Type | Description | Notes
 **FirstName** | Pointer to **string** |  | [optional] 
 **LastName** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
-**IsStaff** | Pointer to **bool** | Designates whether the user can log into this admin site. | [optional] 
 **IsActive** | Pointer to **bool** | Designates whether this user should be treated as active. Unselect this instead of deleting accounts. | [optional] 
 **DateJoined** | Pointer to **time.Time** |  | [optional] 
 **LastLogin** | Pointer to **NullableTime** |  | [optional] 
-**Groups** | Pointer to **[]int32** |  | [optional] 
-**Permissions** | Pointer to **[]int32** |  | [optional] 
+**Groups** | Pointer to **[]int64** |  | [optional] 
+**Permissions** | Pointer to **[]int64** |  | [optional] 
 
 ## Methods
 
@@ -160,31 +159,6 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
-### GetIsStaff
-
-`func (o *PatchedUserRequest) GetIsStaff() bool`
-
-GetIsStaff returns the IsStaff field if non-nil, zero value otherwise.
-
-### GetIsStaffOk
-
-`func (o *PatchedUserRequest) GetIsStaffOk() (*bool, bool)`
-
-GetIsStaffOk returns a tuple with the IsStaff field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsStaff
-
-`func (o *PatchedUserRequest) SetIsStaff(v bool)`
-
-SetIsStaff sets IsStaff field to given value.
-
-### HasIsStaff
-
-`func (o *PatchedUserRequest) HasIsStaff() bool`
-
-HasIsStaff returns a boolean if a field has been set.
-
 ### GetIsActive
 
 `func (o *PatchedUserRequest) GetIsActive() bool`
@@ -272,20 +246,20 @@ HasLastLogin returns a boolean if a field has been set.
 UnsetLastLogin ensures that no value is present for LastLogin, not even an explicit nil
 ### GetGroups
 
-`func (o *PatchedUserRequest) GetGroups() []int32`
+`func (o *PatchedUserRequest) GetGroups() []int64`
 
 GetGroups returns the Groups field if non-nil, zero value otherwise.
 
 ### GetGroupsOk
 
-`func (o *PatchedUserRequest) GetGroupsOk() (*[]int32, bool)`
+`func (o *PatchedUserRequest) GetGroupsOk() (*[]int64, bool)`
 
 GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroups
 
-`func (o *PatchedUserRequest) SetGroups(v []int32)`
+`func (o *PatchedUserRequest) SetGroups(v []int64)`
 
 SetGroups sets Groups field to given value.
 
@@ -297,20 +271,20 @@ HasGroups returns a boolean if a field has been set.
 
 ### GetPermissions
 
-`func (o *PatchedUserRequest) GetPermissions() []int32`
+`func (o *PatchedUserRequest) GetPermissions() []int64`
 
 GetPermissions returns the Permissions field if non-nil, zero value otherwise.
 
 ### GetPermissionsOk
 
-`func (o *PatchedUserRequest) GetPermissionsOk() (*[]int32, bool)`
+`func (o *PatchedUserRequest) GetPermissionsOk() (*[]int64, bool)`
 
 GetPermissionsOk returns a tuple with the Permissions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPermissions
 
-`func (o *PatchedUserRequest) SetPermissions(v []int32)`
+`func (o *PatchedUserRequest) SetPermissions(v []int64)`
 
 SetPermissions sets Permissions field to given value.
 

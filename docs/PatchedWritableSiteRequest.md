@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | Full name of the site | [optional] 
 **Slug** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to [**LocationStatusValue**](LocationStatusValue.md) |  | [optional] 
-**Region** | Pointer to [**NullableBriefRegionRequest**](BriefRegionRequest.md) |  | [optional] 
-**Group** | Pointer to [**NullableBriefSiteGroupRequest**](BriefSiteGroupRequest.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Status** | Pointer to [**SiteStatusValue**](SiteStatusValue.md) |  | [optional] 
+**Region** | Pointer to **NullableInt64** |  | [optional] 
+**Group** | Pointer to **NullableInt64** |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
 **Facility** | Pointer to **string** | Local facility ID or description | [optional] 
 **TimeZone** | Pointer to **NullableString** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
@@ -17,8 +17,9 @@ Name | Type | Description | Notes
 **ShippingAddress** | Pointer to **string** | If different from the physical address | [optional] 
 **Latitude** | Pointer to **NullableFloat64** | GPS coordinate in decimal format (xx.yyyyyy) | [optional] 
 **Longitude** | Pointer to **NullableFloat64** | GPS coordinate in decimal format (xx.yyyyyy) | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
-**Asns** | Pointer to **[]int32** |  | [optional] 
+**Asns** | Pointer to **[]int64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -93,20 +94,20 @@ HasSlug returns a boolean if a field has been set.
 
 ### GetStatus
 
-`func (o *PatchedWritableSiteRequest) GetStatus() LocationStatusValue`
+`func (o *PatchedWritableSiteRequest) GetStatus() SiteStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *PatchedWritableSiteRequest) GetStatusOk() (*LocationStatusValue, bool)`
+`func (o *PatchedWritableSiteRequest) GetStatusOk() (*SiteStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *PatchedWritableSiteRequest) SetStatus(v LocationStatusValue)`
+`func (o *PatchedWritableSiteRequest) SetStatus(v SiteStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -118,20 +119,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetRegion
 
-`func (o *PatchedWritableSiteRequest) GetRegion() BriefRegionRequest`
+`func (o *PatchedWritableSiteRequest) GetRegion() int64`
 
 GetRegion returns the Region field if non-nil, zero value otherwise.
 
 ### GetRegionOk
 
-`func (o *PatchedWritableSiteRequest) GetRegionOk() (*BriefRegionRequest, bool)`
+`func (o *PatchedWritableSiteRequest) GetRegionOk() (*int64, bool)`
 
 GetRegionOk returns a tuple with the Region field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRegion
 
-`func (o *PatchedWritableSiteRequest) SetRegion(v BriefRegionRequest)`
+`func (o *PatchedWritableSiteRequest) SetRegion(v int64)`
 
 SetRegion sets Region field to given value.
 
@@ -153,20 +154,20 @@ HasRegion returns a boolean if a field has been set.
 UnsetRegion ensures that no value is present for Region, not even an explicit nil
 ### GetGroup
 
-`func (o *PatchedWritableSiteRequest) GetGroup() BriefSiteGroupRequest`
+`func (o *PatchedWritableSiteRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *PatchedWritableSiteRequest) GetGroupOk() (*BriefSiteGroupRequest, bool)`
+`func (o *PatchedWritableSiteRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *PatchedWritableSiteRequest) SetGroup(v BriefSiteGroupRequest)`
+`func (o *PatchedWritableSiteRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
@@ -188,20 +189,20 @@ HasGroup returns a boolean if a field has been set.
 UnsetGroup ensures that no value is present for Group, not even an explicit nil
 ### GetTenant
 
-`func (o *PatchedWritableSiteRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedWritableSiteRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedWritableSiteRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedWritableSiteRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedWritableSiteRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedWritableSiteRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -426,6 +427,41 @@ HasLongitude returns a boolean if a field has been set.
 `func (o *PatchedWritableSiteRequest) UnsetLongitude()`
 
 UnsetLongitude ensures that no value is present for Longitude, not even an explicit nil
+### GetOwner
+
+`func (o *PatchedWritableSiteRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableSiteRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableSiteRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableSiteRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableSiteRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableSiteRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableSiteRequest) GetComments() string`
@@ -453,20 +489,20 @@ HasComments returns a boolean if a field has been set.
 
 ### GetAsns
 
-`func (o *PatchedWritableSiteRequest) GetAsns() []int32`
+`func (o *PatchedWritableSiteRequest) GetAsns() []int64`
 
 GetAsns returns the Asns field if non-nil, zero value otherwise.
 
 ### GetAsnsOk
 
-`func (o *PatchedWritableSiteRequest) GetAsnsOk() (*[]int32, bool)`
+`func (o *PatchedWritableSiteRequest) GetAsnsOk() (*[]int64, bool)`
 
 GetAsnsOk returns a tuple with the Asns field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAsns
 
-`func (o *PatchedWritableSiteRequest) SetAsns(v []int32)`
+`func (o *PatchedWritableSiteRequest) SetAsns(v []int64)`
 
 SetAsns sets Asns field to given value.
 

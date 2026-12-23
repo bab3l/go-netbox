@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**TunnelCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefTunnelGroup
 
-`func NewBriefTunnelGroup(id int32, url string, display string, name string, slug string, ) *BriefTunnelGroup`
+`func NewBriefTunnelGroup(id int64, url string, display string, name string, slug string, ) *BriefTunnelGroup`
 
 NewBriefTunnelGroup instantiates a new BriefTunnelGroup object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefTunnelGroup) GetId() int32`
+`func (o *BriefTunnelGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefTunnelGroup) GetIdOk() (*int32, bool)`
+`func (o *BriefTunnelGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefTunnelGroup) SetId(v int32)`
+`func (o *BriefTunnelGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefTunnelGroup) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetTunnelCount
-
-`func (o *BriefTunnelGroup) GetTunnelCount() int64`
-
-GetTunnelCount returns the TunnelCount field if non-nil, zero value otherwise.
-
-### GetTunnelCountOk
-
-`func (o *BriefTunnelGroup) GetTunnelCountOk() (*int64, bool)`
-
-GetTunnelCountOk returns a tuple with the TunnelCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTunnelCount
-
-`func (o *BriefTunnelGroup) SetTunnelCount(v int64)`
-
-SetTunnelCount sets TunnelCount field to given value.
-
-### HasTunnelCount
-
-`func (o *BriefTunnelGroup) HasTunnelCount() bool`
-
-HasTunnelCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

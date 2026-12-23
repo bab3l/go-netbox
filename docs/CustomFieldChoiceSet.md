@@ -4,16 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**BaseChoices** | Pointer to [**CustomFieldChoiceSetBaseChoices**](CustomFieldChoiceSetBaseChoices.md) |  | [optional] 
+**BaseChoices** | Pointer to [**NullableCustomFieldChoiceSetBaseChoices**](CustomFieldChoiceSetBaseChoices.md) |  | [optional] 
 **ExtraChoices** | **[][]interface{}** |  | 
+**ChoiceColors** | Pointer to [**map[string]CustomFieldChoiceSetChoiceColorsValue**](CustomFieldChoiceSetChoiceColorsValue.md) |  | [optional] 
 **OrderAlphabetically** | Pointer to **bool** | Choices are automatically ordered alphabetically | [optional] 
 **ChoicesCount** | **int32** |  | [readonly] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 
@@ -21,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewCustomFieldChoiceSet
 
-`func NewCustomFieldChoiceSet(id int32, url string, display string, name string, extraChoices [][]interface{}, choicesCount int32, ) *CustomFieldChoiceSet`
+`func NewCustomFieldChoiceSet(id int64, url string, display string, name string, extraChoices [][]interface{}, choicesCount int32, ) *CustomFieldChoiceSet`
 
 NewCustomFieldChoiceSet instantiates a new CustomFieldChoiceSet object
 This constructor will assign default values to properties that have it defined,
@@ -38,20 +40,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *CustomFieldChoiceSet) GetId() int32`
+`func (o *CustomFieldChoiceSet) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *CustomFieldChoiceSet) GetIdOk() (*int32, bool)`
+`func (o *CustomFieldChoiceSet) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *CustomFieldChoiceSet) SetId(v int32)`
+`func (o *CustomFieldChoiceSet) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -191,6 +193,16 @@ SetBaseChoices sets BaseChoices field to given value.
 
 HasBaseChoices returns a boolean if a field has been set.
 
+### SetBaseChoicesNil
+
+`func (o *CustomFieldChoiceSet) SetBaseChoicesNil(b bool)`
+
+ SetBaseChoicesNil sets the value for BaseChoices to be an explicit nil
+
+### UnsetBaseChoices
+`func (o *CustomFieldChoiceSet) UnsetBaseChoices()`
+
+UnsetBaseChoices ensures that no value is present for BaseChoices, not even an explicit nil
 ### GetExtraChoices
 
 `func (o *CustomFieldChoiceSet) GetExtraChoices() [][]interface{}`
@@ -210,6 +222,31 @@ and a boolean to check if the value has been set.
 
 SetExtraChoices sets ExtraChoices field to given value.
 
+
+### GetChoiceColors
+
+`func (o *CustomFieldChoiceSet) GetChoiceColors() map[string]CustomFieldChoiceSetChoiceColorsValue`
+
+GetChoiceColors returns the ChoiceColors field if non-nil, zero value otherwise.
+
+### GetChoiceColorsOk
+
+`func (o *CustomFieldChoiceSet) GetChoiceColorsOk() (*map[string]CustomFieldChoiceSetChoiceColorsValue, bool)`
+
+GetChoiceColorsOk returns a tuple with the ChoiceColors field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChoiceColors
+
+`func (o *CustomFieldChoiceSet) SetChoiceColors(v map[string]CustomFieldChoiceSetChoiceColorsValue)`
+
+SetChoiceColors sets ChoiceColors field to given value.
+
+### HasChoiceColors
+
+`func (o *CustomFieldChoiceSet) HasChoiceColors() bool`
+
+HasChoiceColors returns a boolean if a field has been set.
 
 ### GetOrderAlphabetically
 
@@ -256,6 +293,41 @@ and a boolean to check if the value has been set.
 SetChoicesCount sets ChoicesCount field to given value.
 
 
+### GetOwner
+
+`func (o *CustomFieldChoiceSet) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *CustomFieldChoiceSet) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *CustomFieldChoiceSet) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *CustomFieldChoiceSet) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *CustomFieldChoiceSet) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *CustomFieldChoiceSet) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetCreated
 
 `func (o *CustomFieldChoiceSet) GetCreated() time.Time`

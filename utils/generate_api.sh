@@ -6,9 +6,8 @@
 # committed code exactly (CI checks this):
 #   openapi/openapi-<version>.yaml   raw schema of the NetBox release (series in netbox_major_version)
 #   utils/fix-spec.py                schema fixes and NetBox errata, applied before generation
-#   utils/templates/                 generator template overrides (tolerant decoding)
+#   utils/templates/                 generator template overrides (tolerant decoding, always-sent fields)
 #   utils/.openapi-generator/        generator config; OPENAPI_GENERATOR_IMAGE pins the generator
-#   patches/                         legacy hand-written files copied over generated ones
 #
 # Never edit generated Go files by hand: change one of the inputs and regenerate.
 #
@@ -17,7 +16,6 @@
 #
 # Options:
 #   --skip-docker          Skip Docker-based code generation
-#   --skip-patches         Skip applying manual patches
 #   --no-tests             Don't generate API test scaffolds (default: generate tests)
 #   --run-tests            Run unit tests after generation
 #   --run-integration      Run integration tests (requires NETBOX_URL, NETBOX_API_TOKEN)
@@ -40,7 +38,6 @@ GOIMPORTS="golang.org/x/tools/cmd/goimports@v0.40.0"
 
 # Default options
 SKIP_DOCKER=false
-SKIP_PATCHES=false
 GENERATE_TESTS=true
 RUN_TESTS=false
 RUN_INTEGRATION=false
@@ -50,10 +47,6 @@ while [[ $# -gt 0 ]]; do
     case $1 in
         --skip-docker)
             SKIP_DOCKER=true
-            shift
-            ;;
-        --skip-patches)
-            SKIP_PATCHES=true
             shift
             ;;
         --no-tests)
@@ -83,14 +76,14 @@ SERIES="${NETBOX_MAJOR_VERSION#v}"                                    # e.g. 4.1
 echo "NETBOX_MAJOR_VERSION=${NETBOX_MAJOR_VERSION}"
 
 # Pick the schema: an explicit NETBOX_VERSION, else the newest stored schema of
-# the series. (Sorting by version, not by file name, so stray files such as
-# openapi-v4.0.11.yaml can never be picked for the 4.1 series.)
+# the series. (Sorted by version, not by file name, so openapi-4.10.x sorts
+# after openapi-4.9.x.)
 if [ -z "${NETBOX_VERSION:-}" ]; then
     NETBOX_VERSION="$(find "${PROJECT_ROOT}/openapi" -maxdepth 1 -name "openapi-${SERIES}.*.yaml" -printf '%f\n' \
         | sed -E 's/^openapi-(.*)\.yaml$/\1/' | sort -V | tail -n 1)"
 fi
 
-mkdir -p "${PROJECT_ROOT}/openapi" "${PROJECT_ROOT}/patches"
+mkdir -p "${PROJECT_ROOT}/openapi"
 SPEC_SOURCE="${PROJECT_ROOT}/openapi/openapi-${NETBOX_VERSION}.yaml"
 
 if [ -z "${NETBOX_VERSION}" ] || [ ! -f "${SPEC_SOURCE}" ]; then
@@ -132,6 +125,12 @@ if [ "$SKIP_DOCKER" = false ] && [ -f "${PROJECT_ROOT}/.openapi-generator/FILES"
             *) rm -f "${PROJECT_ROOT}/${file}" ;;
         esac
     done < "${PROJECT_ROOT}/.openapi-generator/FILES"
+    # The generator never overwrites an existing test file, so the API test
+    # scaffolds (all skipped stubs; they only check that calls compile) would
+    # keep the signatures of the schema they were first made from.
+    if [ "$GENERATE_TESTS" = true ]; then
+        find "${PROJECT_ROOT}/test" -maxdepth 1 -name 'api_*_test.go' -delete 2>/dev/null || true
+    fi
 fi
 
 mkdir -p "${PROJECT_ROOT}/api"
@@ -140,6 +139,9 @@ cp "${SPEC_SOURCE}" "${PROJECT_ROOT}/api/openapi.yaml"
 echo "Patch openapi definition ..."
 (cd "${SCRIPT_DIR}" && python3 ./fix-spec.py)
 
+# SKIP_SCHEMA_REUSE: the generator would otherwise give identical inline schemas
+# one shared type named after whichever schema came first, so names would move
+# as NetBox adds models. Shared choice enums are hoisted by fix-spec.py instead.
 if [ "$SKIP_DOCKER" = false ]; then
     docker run --rm --env JAVA_OPTS=-DmaxYamlCodePoints=99999999 \
         --user "$(id -u):$(id -g)" \
@@ -149,24 +151,10 @@ if [ "$SKIP_DOCKER" = false ]; then
         --input-spec /local/api/openapi.yaml \
         --output /local \
         --template-dir /local/utils/templates \
-        --inline-schema-options RESOLVE_INLINE_ENUMS=true \
+        --inline-schema-options RESOLVE_INLINE_ENUMS=true,SKIP_SCHEMA_REUSE=true \
         --http-user-agent "go-netbox/${NETBOX_MAJOR_VERSION}"
 else
     echo "Skipping Docker-based code generation (--skip-docker)"
-fi
-
-if [ "$SKIP_PATCHES" = false ]; then
-    echo "Apply patches manually ..."
-    # Patch files have "//go:build ignore" on line 1 to exclude them from
-    # compilation; that line is stripped when copying to the project root.
-    for patch in "${PROJECT_ROOT}"/patches/*.go; do
-        if [ -f "$patch" ]; then
-            tail -n +2 "$patch" > "${PROJECT_ROOT}/$(basename "$patch")"
-            echo "Applied patch: $(basename "$patch")"
-        fi
-    done
-else
-    echo "Skipping patches (--skip-patches)"
 fi
 
 cd "${PROJECT_ROOT}"

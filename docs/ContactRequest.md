@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Group** | Pointer to [**NullableBriefContactGroupRequest**](BriefContactGroupRequest.md) |  | [optional] 
+**Groups** | Pointer to **[]int64** |  | [optional] 
 **Name** | **string** |  | 
-**Title** | Pointer to **string** |  | [optional] 
 **Phone** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
 **Address** | Pointer to **string** |  | [optional] 
 **Link** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -35,41 +35,31 @@ NewContactRequestWithDefaults instantiates a new ContactRequest object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetGroup
+### GetGroups
 
-`func (o *ContactRequest) GetGroup() BriefContactGroupRequest`
+`func (o *ContactRequest) GetGroups() []int64`
 
-GetGroup returns the Group field if non-nil, zero value otherwise.
+GetGroups returns the Groups field if non-nil, zero value otherwise.
 
-### GetGroupOk
+### GetGroupsOk
 
-`func (o *ContactRequest) GetGroupOk() (*BriefContactGroupRequest, bool)`
+`func (o *ContactRequest) GetGroupsOk() (*[]int64, bool)`
 
-GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
+GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetGroup
+### SetGroups
 
-`func (o *ContactRequest) SetGroup(v BriefContactGroupRequest)`
+`func (o *ContactRequest) SetGroups(v []int64)`
 
-SetGroup sets Group field to given value.
+SetGroups sets Groups field to given value.
 
-### HasGroup
+### HasGroups
 
-`func (o *ContactRequest) HasGroup() bool`
+`func (o *ContactRequest) HasGroups() bool`
 
-HasGroup returns a boolean if a field has been set.
+HasGroups returns a boolean if a field has been set.
 
-### SetGroupNil
-
-`func (o *ContactRequest) SetGroupNil(b bool)`
-
- SetGroupNil sets the value for Group to be an explicit nil
-
-### UnsetGroup
-`func (o *ContactRequest) UnsetGroup()`
-
-UnsetGroup ensures that no value is present for Group, not even an explicit nil
 ### GetName
 
 `func (o *ContactRequest) GetName() string`
@@ -89,31 +79,6 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
-
-### GetTitle
-
-`func (o *ContactRequest) GetTitle() string`
-
-GetTitle returns the Title field if non-nil, zero value otherwise.
-
-### GetTitleOk
-
-`func (o *ContactRequest) GetTitleOk() (*string, bool)`
-
-GetTitleOk returns a tuple with the Title field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTitle
-
-`func (o *ContactRequest) SetTitle(v string)`
-
-SetTitle sets Title field to given value.
-
-### HasTitle
-
-`func (o *ContactRequest) HasTitle() bool`
-
-HasTitle returns a boolean if a field has been set.
 
 ### GetPhone
 
@@ -240,6 +205,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *ContactRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ContactRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ContactRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ContactRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ContactRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ContactRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *ContactRequest) GetComments() string`

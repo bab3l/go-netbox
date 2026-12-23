@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -18,33 +18,38 @@ Name | Type | Description | Notes
 **IsFullDepth** | Pointer to **bool** | Device consumes both front and rear rack faces. | [optional] 
 **SubdeviceRole** | Pointer to [**NullableDeviceTypeSubdeviceRole**](DeviceTypeSubdeviceRole.md) |  | [optional] 
 **Airflow** | Pointer to [**NullableDeviceTypeAirflow**](DeviceTypeAirflow.md) |  | [optional] 
+**CoolingMethod** | Pointer to [**NullableDeviceTypeCoolingMethod**](DeviceTypeCoolingMethod.md) |  | [optional] 
 **Weight** | Pointer to **NullableFloat64** |  | [optional] 
 **WeightUnit** | Pointer to [**NullableDeviceTypeWeightUnit**](DeviceTypeWeightUnit.md) |  | [optional] 
+**EndOfLife** | Pointer to **NullableString** | The date after which this device type is no longer supported by the manufacturer | [optional] 
 **FrontImage** | Pointer to **NullableString** |  | [optional] 
 **RearImage** | Pointer to **NullableString** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **DeviceCount** | Pointer to **int64** |  | [optional] [readonly] 
-**ConsolePortTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**ConsoleServerPortTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**PowerPortTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**PowerOutletTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**InterfaceTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**FrontPortTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**RearPortTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**DeviceBayTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**ModuleBayTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
-**InventoryItemTemplateCount** | Pointer to **int32** |  | [optional] [readonly] 
+**ConsolePortTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**ConsoleServerPortTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**PowerPortTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**PowerOutletTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**CoolingIntakeTemplateCount** | **int64** |  | [readonly] 
+**CoolingOutflowTemplateCount** | **int64** |  | [readonly] 
+**InterfaceTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**FrontPortTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**RearPortTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**DeviceBayTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**ModuleBayTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
+**InventoryItemTemplateCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewDeviceType
 
-`func NewDeviceType(id int32, url string, display string, manufacturer BriefManufacturer, model string, slug string, ) *DeviceType`
+`func NewDeviceType(id int64, url string, display string, manufacturer BriefManufacturer, model string, slug string, coolingIntakeTemplateCount int64, coolingOutflowTemplateCount int64, ) *DeviceType`
 
 NewDeviceType instantiates a new DeviceType object
 This constructor will assign default values to properties that have it defined,
@@ -61,20 +66,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *DeviceType) GetId() int32`
+`func (o *DeviceType) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *DeviceType) GetIdOk() (*int32, bool)`
+`func (o *DeviceType) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *DeviceType) SetId(v int32)`
+`func (o *DeviceType) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -409,6 +414,41 @@ HasAirflow returns a boolean if a field has been set.
 `func (o *DeviceType) UnsetAirflow()`
 
 UnsetAirflow ensures that no value is present for Airflow, not even an explicit nil
+### GetCoolingMethod
+
+`func (o *DeviceType) GetCoolingMethod() DeviceTypeCoolingMethod`
+
+GetCoolingMethod returns the CoolingMethod field if non-nil, zero value otherwise.
+
+### GetCoolingMethodOk
+
+`func (o *DeviceType) GetCoolingMethodOk() (*DeviceTypeCoolingMethod, bool)`
+
+GetCoolingMethodOk returns a tuple with the CoolingMethod field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingMethod
+
+`func (o *DeviceType) SetCoolingMethod(v DeviceTypeCoolingMethod)`
+
+SetCoolingMethod sets CoolingMethod field to given value.
+
+### HasCoolingMethod
+
+`func (o *DeviceType) HasCoolingMethod() bool`
+
+HasCoolingMethod returns a boolean if a field has been set.
+
+### SetCoolingMethodNil
+
+`func (o *DeviceType) SetCoolingMethodNil(b bool)`
+
+ SetCoolingMethodNil sets the value for CoolingMethod to be an explicit nil
+
+### UnsetCoolingMethod
+`func (o *DeviceType) UnsetCoolingMethod()`
+
+UnsetCoolingMethod ensures that no value is present for CoolingMethod, not even an explicit nil
 ### GetWeight
 
 `func (o *DeviceType) GetWeight() float64`
@@ -479,6 +519,41 @@ HasWeightUnit returns a boolean if a field has been set.
 `func (o *DeviceType) UnsetWeightUnit()`
 
 UnsetWeightUnit ensures that no value is present for WeightUnit, not even an explicit nil
+### GetEndOfLife
+
+`func (o *DeviceType) GetEndOfLife() string`
+
+GetEndOfLife returns the EndOfLife field if non-nil, zero value otherwise.
+
+### GetEndOfLifeOk
+
+`func (o *DeviceType) GetEndOfLifeOk() (*string, bool)`
+
+GetEndOfLifeOk returns a tuple with the EndOfLife field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndOfLife
+
+`func (o *DeviceType) SetEndOfLife(v string)`
+
+SetEndOfLife sets EndOfLife field to given value.
+
+### HasEndOfLife
+
+`func (o *DeviceType) HasEndOfLife() bool`
+
+HasEndOfLife returns a boolean if a field has been set.
+
+### SetEndOfLifeNil
+
+`func (o *DeviceType) SetEndOfLifeNil(b bool)`
+
+ SetEndOfLifeNil sets the value for EndOfLife to be an explicit nil
+
+### UnsetEndOfLife
+`func (o *DeviceType) UnsetEndOfLife()`
+
+UnsetEndOfLife ensures that no value is present for EndOfLife, not even an explicit nil
 ### GetFrontImage
 
 `func (o *DeviceType) GetFrontImage() string`
@@ -574,6 +649,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *DeviceType) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *DeviceType) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *DeviceType) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *DeviceType) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *DeviceType) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *DeviceType) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *DeviceType) GetComments() string`
@@ -746,20 +856,20 @@ HasDeviceCount returns a boolean if a field has been set.
 
 ### GetConsolePortTemplateCount
 
-`func (o *DeviceType) GetConsolePortTemplateCount() int32`
+`func (o *DeviceType) GetConsolePortTemplateCount() int64`
 
 GetConsolePortTemplateCount returns the ConsolePortTemplateCount field if non-nil, zero value otherwise.
 
 ### GetConsolePortTemplateCountOk
 
-`func (o *DeviceType) GetConsolePortTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetConsolePortTemplateCountOk() (*int64, bool)`
 
 GetConsolePortTemplateCountOk returns a tuple with the ConsolePortTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConsolePortTemplateCount
 
-`func (o *DeviceType) SetConsolePortTemplateCount(v int32)`
+`func (o *DeviceType) SetConsolePortTemplateCount(v int64)`
 
 SetConsolePortTemplateCount sets ConsolePortTemplateCount field to given value.
 
@@ -771,20 +881,20 @@ HasConsolePortTemplateCount returns a boolean if a field has been set.
 
 ### GetConsoleServerPortTemplateCount
 
-`func (o *DeviceType) GetConsoleServerPortTemplateCount() int32`
+`func (o *DeviceType) GetConsoleServerPortTemplateCount() int64`
 
 GetConsoleServerPortTemplateCount returns the ConsoleServerPortTemplateCount field if non-nil, zero value otherwise.
 
 ### GetConsoleServerPortTemplateCountOk
 
-`func (o *DeviceType) GetConsoleServerPortTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetConsoleServerPortTemplateCountOk() (*int64, bool)`
 
 GetConsoleServerPortTemplateCountOk returns a tuple with the ConsoleServerPortTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConsoleServerPortTemplateCount
 
-`func (o *DeviceType) SetConsoleServerPortTemplateCount(v int32)`
+`func (o *DeviceType) SetConsoleServerPortTemplateCount(v int64)`
 
 SetConsoleServerPortTemplateCount sets ConsoleServerPortTemplateCount field to given value.
 
@@ -796,20 +906,20 @@ HasConsoleServerPortTemplateCount returns a boolean if a field has been set.
 
 ### GetPowerPortTemplateCount
 
-`func (o *DeviceType) GetPowerPortTemplateCount() int32`
+`func (o *DeviceType) GetPowerPortTemplateCount() int64`
 
 GetPowerPortTemplateCount returns the PowerPortTemplateCount field if non-nil, zero value otherwise.
 
 ### GetPowerPortTemplateCountOk
 
-`func (o *DeviceType) GetPowerPortTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetPowerPortTemplateCountOk() (*int64, bool)`
 
 GetPowerPortTemplateCountOk returns a tuple with the PowerPortTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerPortTemplateCount
 
-`func (o *DeviceType) SetPowerPortTemplateCount(v int32)`
+`func (o *DeviceType) SetPowerPortTemplateCount(v int64)`
 
 SetPowerPortTemplateCount sets PowerPortTemplateCount field to given value.
 
@@ -821,20 +931,20 @@ HasPowerPortTemplateCount returns a boolean if a field has been set.
 
 ### GetPowerOutletTemplateCount
 
-`func (o *DeviceType) GetPowerOutletTemplateCount() int32`
+`func (o *DeviceType) GetPowerOutletTemplateCount() int64`
 
 GetPowerOutletTemplateCount returns the PowerOutletTemplateCount field if non-nil, zero value otherwise.
 
 ### GetPowerOutletTemplateCountOk
 
-`func (o *DeviceType) GetPowerOutletTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetPowerOutletTemplateCountOk() (*int64, bool)`
 
 GetPowerOutletTemplateCountOk returns a tuple with the PowerOutletTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPowerOutletTemplateCount
 
-`func (o *DeviceType) SetPowerOutletTemplateCount(v int32)`
+`func (o *DeviceType) SetPowerOutletTemplateCount(v int64)`
 
 SetPowerOutletTemplateCount sets PowerOutletTemplateCount field to given value.
 
@@ -844,22 +954,62 @@ SetPowerOutletTemplateCount sets PowerOutletTemplateCount field to given value.
 
 HasPowerOutletTemplateCount returns a boolean if a field has been set.
 
+### GetCoolingIntakeTemplateCount
+
+`func (o *DeviceType) GetCoolingIntakeTemplateCount() int64`
+
+GetCoolingIntakeTemplateCount returns the CoolingIntakeTemplateCount field if non-nil, zero value otherwise.
+
+### GetCoolingIntakeTemplateCountOk
+
+`func (o *DeviceType) GetCoolingIntakeTemplateCountOk() (*int64, bool)`
+
+GetCoolingIntakeTemplateCountOk returns a tuple with the CoolingIntakeTemplateCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingIntakeTemplateCount
+
+`func (o *DeviceType) SetCoolingIntakeTemplateCount(v int64)`
+
+SetCoolingIntakeTemplateCount sets CoolingIntakeTemplateCount field to given value.
+
+
+### GetCoolingOutflowTemplateCount
+
+`func (o *DeviceType) GetCoolingOutflowTemplateCount() int64`
+
+GetCoolingOutflowTemplateCount returns the CoolingOutflowTemplateCount field if non-nil, zero value otherwise.
+
+### GetCoolingOutflowTemplateCountOk
+
+`func (o *DeviceType) GetCoolingOutflowTemplateCountOk() (*int64, bool)`
+
+GetCoolingOutflowTemplateCountOk returns a tuple with the CoolingOutflowTemplateCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingOutflowTemplateCount
+
+`func (o *DeviceType) SetCoolingOutflowTemplateCount(v int64)`
+
+SetCoolingOutflowTemplateCount sets CoolingOutflowTemplateCount field to given value.
+
+
 ### GetInterfaceTemplateCount
 
-`func (o *DeviceType) GetInterfaceTemplateCount() int32`
+`func (o *DeviceType) GetInterfaceTemplateCount() int64`
 
 GetInterfaceTemplateCount returns the InterfaceTemplateCount field if non-nil, zero value otherwise.
 
 ### GetInterfaceTemplateCountOk
 
-`func (o *DeviceType) GetInterfaceTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetInterfaceTemplateCountOk() (*int64, bool)`
 
 GetInterfaceTemplateCountOk returns a tuple with the InterfaceTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInterfaceTemplateCount
 
-`func (o *DeviceType) SetInterfaceTemplateCount(v int32)`
+`func (o *DeviceType) SetInterfaceTemplateCount(v int64)`
 
 SetInterfaceTemplateCount sets InterfaceTemplateCount field to given value.
 
@@ -871,20 +1021,20 @@ HasInterfaceTemplateCount returns a boolean if a field has been set.
 
 ### GetFrontPortTemplateCount
 
-`func (o *DeviceType) GetFrontPortTemplateCount() int32`
+`func (o *DeviceType) GetFrontPortTemplateCount() int64`
 
 GetFrontPortTemplateCount returns the FrontPortTemplateCount field if non-nil, zero value otherwise.
 
 ### GetFrontPortTemplateCountOk
 
-`func (o *DeviceType) GetFrontPortTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetFrontPortTemplateCountOk() (*int64, bool)`
 
 GetFrontPortTemplateCountOk returns a tuple with the FrontPortTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFrontPortTemplateCount
 
-`func (o *DeviceType) SetFrontPortTemplateCount(v int32)`
+`func (o *DeviceType) SetFrontPortTemplateCount(v int64)`
 
 SetFrontPortTemplateCount sets FrontPortTemplateCount field to given value.
 
@@ -896,20 +1046,20 @@ HasFrontPortTemplateCount returns a boolean if a field has been set.
 
 ### GetRearPortTemplateCount
 
-`func (o *DeviceType) GetRearPortTemplateCount() int32`
+`func (o *DeviceType) GetRearPortTemplateCount() int64`
 
 GetRearPortTemplateCount returns the RearPortTemplateCount field if non-nil, zero value otherwise.
 
 ### GetRearPortTemplateCountOk
 
-`func (o *DeviceType) GetRearPortTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetRearPortTemplateCountOk() (*int64, bool)`
 
 GetRearPortTemplateCountOk returns a tuple with the RearPortTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRearPortTemplateCount
 
-`func (o *DeviceType) SetRearPortTemplateCount(v int32)`
+`func (o *DeviceType) SetRearPortTemplateCount(v int64)`
 
 SetRearPortTemplateCount sets RearPortTemplateCount field to given value.
 
@@ -921,20 +1071,20 @@ HasRearPortTemplateCount returns a boolean if a field has been set.
 
 ### GetDeviceBayTemplateCount
 
-`func (o *DeviceType) GetDeviceBayTemplateCount() int32`
+`func (o *DeviceType) GetDeviceBayTemplateCount() int64`
 
 GetDeviceBayTemplateCount returns the DeviceBayTemplateCount field if non-nil, zero value otherwise.
 
 ### GetDeviceBayTemplateCountOk
 
-`func (o *DeviceType) GetDeviceBayTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetDeviceBayTemplateCountOk() (*int64, bool)`
 
 GetDeviceBayTemplateCountOk returns a tuple with the DeviceBayTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceBayTemplateCount
 
-`func (o *DeviceType) SetDeviceBayTemplateCount(v int32)`
+`func (o *DeviceType) SetDeviceBayTemplateCount(v int64)`
 
 SetDeviceBayTemplateCount sets DeviceBayTemplateCount field to given value.
 
@@ -946,20 +1096,20 @@ HasDeviceBayTemplateCount returns a boolean if a field has been set.
 
 ### GetModuleBayTemplateCount
 
-`func (o *DeviceType) GetModuleBayTemplateCount() int32`
+`func (o *DeviceType) GetModuleBayTemplateCount() int64`
 
 GetModuleBayTemplateCount returns the ModuleBayTemplateCount field if non-nil, zero value otherwise.
 
 ### GetModuleBayTemplateCountOk
 
-`func (o *DeviceType) GetModuleBayTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetModuleBayTemplateCountOk() (*int64, bool)`
 
 GetModuleBayTemplateCountOk returns a tuple with the ModuleBayTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleBayTemplateCount
 
-`func (o *DeviceType) SetModuleBayTemplateCount(v int32)`
+`func (o *DeviceType) SetModuleBayTemplateCount(v int64)`
 
 SetModuleBayTemplateCount sets ModuleBayTemplateCount field to given value.
 
@@ -971,20 +1121,20 @@ HasModuleBayTemplateCount returns a boolean if a field has been set.
 
 ### GetInventoryItemTemplateCount
 
-`func (o *DeviceType) GetInventoryItemTemplateCount() int32`
+`func (o *DeviceType) GetInventoryItemTemplateCount() int64`
 
 GetInventoryItemTemplateCount returns the InventoryItemTemplateCount field if non-nil, zero value otherwise.
 
 ### GetInventoryItemTemplateCountOk
 
-`func (o *DeviceType) GetInventoryItemTemplateCountOk() (*int32, bool)`
+`func (o *DeviceType) GetInventoryItemTemplateCountOk() (*int64, bool)`
 
 GetInventoryItemTemplateCountOk returns a tuple with the InventoryItemTemplateCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetInventoryItemTemplateCount
 
-`func (o *DeviceType) SetInventoryItemTemplateCount(v int32)`
+`func (o *DeviceType) SetInventoryItemTemplateCount(v int64)`
 
 SetInventoryItemTemplateCount sets InventoryItemTemplateCount field to given value.
 

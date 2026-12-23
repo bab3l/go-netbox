@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,17 +12,18 @@ Name | Type | Description | Notes
 **Module** | Pointer to [**NullableBriefModule**](BriefModule.md) |  | [optional] 
 **Name** | **string** |  | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**ConsolePortType**](ConsolePortType.md) |  | [optional] 
-**Speed** | Pointer to [**NullableConsolePortSpeed**](ConsolePortSpeed.md) |  | [optional] 
+**Type** | Pointer to [**ConsoleServerPortType**](ConsoleServerPortType.md) |  | [optional] 
+**Speed** | Pointer to [**NullableConsoleServerPortSpeed**](ConsoleServerPortSpeed.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
 **Cable** | [**NullableBriefCable**](BriefCable.md) |  | [readonly] 
-**CableEnd** | Pointer to **string** |  | [optional] [readonly] 
+**CableEnd** | Pointer to [**NullableConsoleServerPortCableEndValue**](ConsoleServerPortCableEndValue.md) | * &#x60;A&#x60; - A * &#x60;B&#x60; - B | [optional] [readonly] 
 **LinkPeers** | **[]interface{}** |  | [readonly] 
 **LinkPeersType** | **NullableString** | Return the type of the peer link terminations, or None. | [readonly] 
 **ConnectedEndpoints** | **[]interface{}** |  | [readonly] 
 **ConnectedEndpointsType** | **NullableString** |  | [readonly] 
 **ConnectedEndpointsReachable** | **bool** |  | [readonly] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -33,7 +34,7 @@ Name | Type | Description | Notes
 
 ### NewConsoleServerPort
 
-`func NewConsoleServerPort(id int32, url string, display string, device BriefDevice, name string, cable NullableBriefCable, linkPeers []interface{}, linkPeersType NullableString, connectedEndpoints []interface{}, connectedEndpointsType NullableString, connectedEndpointsReachable bool, occupied bool, ) *ConsoleServerPort`
+`func NewConsoleServerPort(id int64, url string, display string, device BriefDevice, name string, cable NullableBriefCable, linkPeers []interface{}, linkPeersType NullableString, connectedEndpoints []interface{}, connectedEndpointsType NullableString, connectedEndpointsReachable bool, occupied bool, ) *ConsoleServerPort`
 
 NewConsoleServerPort instantiates a new ConsoleServerPort object
 This constructor will assign default values to properties that have it defined,
@@ -50,20 +51,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *ConsoleServerPort) GetId() int32`
+`func (o *ConsoleServerPort) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *ConsoleServerPort) GetIdOk() (*int32, bool)`
+`func (o *ConsoleServerPort) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *ConsoleServerPort) SetId(v int32)`
+`func (o *ConsoleServerPort) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -235,20 +236,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *ConsoleServerPort) GetType() ConsolePortType`
+`func (o *ConsoleServerPort) GetType() ConsoleServerPortType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *ConsoleServerPort) GetTypeOk() (*ConsolePortType, bool)`
+`func (o *ConsoleServerPort) GetTypeOk() (*ConsoleServerPortType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *ConsoleServerPort) SetType(v ConsolePortType)`
+`func (o *ConsoleServerPort) SetType(v ConsoleServerPortType)`
 
 SetType sets Type field to given value.
 
@@ -260,20 +261,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetSpeed
 
-`func (o *ConsoleServerPort) GetSpeed() ConsolePortSpeed`
+`func (o *ConsoleServerPort) GetSpeed() ConsoleServerPortSpeed`
 
 GetSpeed returns the Speed field if non-nil, zero value otherwise.
 
 ### GetSpeedOk
 
-`func (o *ConsoleServerPort) GetSpeedOk() (*ConsolePortSpeed, bool)`
+`func (o *ConsoleServerPort) GetSpeedOk() (*ConsoleServerPortSpeed, bool)`
 
 GetSpeedOk returns a tuple with the Speed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpeed
 
-`func (o *ConsoleServerPort) SetSpeed(v ConsolePortSpeed)`
+`func (o *ConsoleServerPort) SetSpeed(v ConsoleServerPortSpeed)`
 
 SetSpeed sets Speed field to given value.
 
@@ -375,20 +376,20 @@ SetCable sets Cable field to given value.
 UnsetCable ensures that no value is present for Cable, not even an explicit nil
 ### GetCableEnd
 
-`func (o *ConsoleServerPort) GetCableEnd() string`
+`func (o *ConsoleServerPort) GetCableEnd() ConsoleServerPortCableEndValue`
 
 GetCableEnd returns the CableEnd field if non-nil, zero value otherwise.
 
 ### GetCableEndOk
 
-`func (o *ConsoleServerPort) GetCableEndOk() (*string, bool)`
+`func (o *ConsoleServerPort) GetCableEndOk() (*ConsoleServerPortCableEndValue, bool)`
 
 GetCableEndOk returns a tuple with the CableEnd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCableEnd
 
-`func (o *ConsoleServerPort) SetCableEnd(v string)`
+`func (o *ConsoleServerPort) SetCableEnd(v ConsoleServerPortCableEndValue)`
 
 SetCableEnd sets CableEnd field to given value.
 
@@ -398,6 +399,16 @@ SetCableEnd sets CableEnd field to given value.
 
 HasCableEnd returns a boolean if a field has been set.
 
+### SetCableEndNil
+
+`func (o *ConsoleServerPort) SetCableEndNil(b bool)`
+
+ SetCableEndNil sets the value for CableEnd to be an explicit nil
+
+### UnsetCableEnd
+`func (o *ConsoleServerPort) UnsetCableEnd()`
+
+UnsetCableEnd ensures that no value is present for CableEnd, not even an explicit nil
 ### GetLinkPeers
 
 `func (o *ConsoleServerPort) GetLinkPeers() []interface{}`
@@ -528,6 +539,41 @@ and a boolean to check if the value has been set.
 SetConnectedEndpointsReachable sets ConnectedEndpointsReachable field to given value.
 
 
+### GetOwner
+
+`func (o *ConsoleServerPort) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ConsoleServerPort) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ConsoleServerPort) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ConsoleServerPort) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ConsoleServerPort) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ConsoleServerPort) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *ConsoleServerPort) GetTags() []NestedTag`

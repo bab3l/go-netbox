@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Domain** | Pointer to **string** |  | [optional] 
-**Master** | Pointer to **NullableInt32** |  | [optional] 
+**Master** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -78,20 +79,20 @@ HasDomain returns a boolean if a field has been set.
 
 ### GetMaster
 
-`func (o *WritableVirtualChassisRequest) GetMaster() int32`
+`func (o *WritableVirtualChassisRequest) GetMaster() int64`
 
 GetMaster returns the Master field if non-nil, zero value otherwise.
 
 ### GetMasterOk
 
-`func (o *WritableVirtualChassisRequest) GetMasterOk() (*int32, bool)`
+`func (o *WritableVirtualChassisRequest) GetMasterOk() (*int64, bool)`
 
 GetMasterOk returns a tuple with the Master field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaster
 
-`func (o *WritableVirtualChassisRequest) SetMaster(v int32)`
+`func (o *WritableVirtualChassisRequest) SetMaster(v int64)`
 
 SetMaster sets Master field to given value.
 
@@ -136,6 +137,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableVirtualChassisRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableVirtualChassisRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableVirtualChassisRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableVirtualChassisRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableVirtualChassisRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableVirtualChassisRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableVirtualChassisRequest) GetComments() string`

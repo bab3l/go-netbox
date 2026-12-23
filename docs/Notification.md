@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **ObjectType** | **string** |  | 
@@ -13,13 +13,13 @@ Name | Type | Description | Notes
 **User** | [**BriefUser**](BriefUser.md) |  | 
 **Created** | Pointer to **time.Time** |  | [optional] [readonly] 
 **Read** | Pointer to **NullableTime** |  | [optional] 
-**EventType** | [**Event**](Event.md) |  | 
+**EventType** | [**NotificationEventTypeValue**](NotificationEventTypeValue.md) |  | 
 
 ## Methods
 
 ### NewNotification
 
-`func NewNotification(id int32, url string, display string, objectType string, objectId int64, object interface{}, user BriefUser, eventType Event, ) *Notification`
+`func NewNotification(id int64, url string, display string, objectType string, objectId int64, object interface{}, user BriefUser, eventType NotificationEventTypeValue, ) *Notification`
 
 NewNotification instantiates a new Notification object
 This constructor will assign default values to properties that have it defined,
@@ -36,20 +36,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Notification) GetId() int32`
+`func (o *Notification) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Notification) GetIdOk() (*int32, bool)`
+`func (o *Notification) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Notification) SetId(v int32)`
+`func (o *Notification) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -246,20 +246,20 @@ HasRead returns a boolean if a field has been set.
 UnsetRead ensures that no value is present for Read, not even an explicit nil
 ### GetEventType
 
-`func (o *Notification) GetEventType() Event`
+`func (o *Notification) GetEventType() NotificationEventTypeValue`
 
 GetEventType returns the EventType field if non-nil, zero value otherwise.
 
 ### GetEventTypeOk
 
-`func (o *Notification) GetEventTypeOk() (*Event, bool)`
+`func (o *Notification) GetEventTypeOk() (*NotificationEventTypeValue, bool)`
 
 GetEventTypeOk returns a tuple with the EventType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEventType
 
-`func (o *Notification) SetEventType(v Event)`
+`func (o *Notification) SetEventType(v NotificationEventTypeValue)`
 
 SetEventType sets EventType field to given value.
 

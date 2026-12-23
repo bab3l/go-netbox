@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | 
-**Module** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
+**Device** | **int64** |  | 
+**Module** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** |  | 
 **Label** | Pointer to **string** | Physical label | [optional] 
 **Type** | Pointer to [**ConsolePortTypeValue**](ConsolePortTypeValue.md) |  | [optional] 
-**Speed** | Pointer to [**NullableConsolePortRequestSpeed**](ConsolePortRequestSpeed.md) |  | [optional] 
+**Speed** | Pointer to [**NullableConsolePortSpeedValue**](ConsolePortSpeedValue.md) | * &#x60;1200&#x60; - 1200 bps * &#x60;2400&#x60; - 2400 bps * &#x60;4800&#x60; - 4800 bps * &#x60;9600&#x60; - 9600 bps * &#x60;19200&#x60; - 19.2 kbps * &#x60;38400&#x60; - 38.4 kbps * &#x60;57600&#x60; - 57.6 kbps * &#x60;115200&#x60; - 115.2 kbps | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -19,7 +20,7 @@ Name | Type | Description | Notes
 
 ### NewConsolePortRequest
 
-`func NewConsolePortRequest(device BriefDeviceRequest, name string, ) *ConsolePortRequest`
+`func NewConsolePortRequest(device int64, name string, ) *ConsolePortRequest`
 
 NewConsolePortRequest instantiates a new ConsolePortRequest object
 This constructor will assign default values to properties that have it defined,
@@ -36,40 +37,40 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *ConsolePortRequest) GetDevice() BriefDeviceRequest`
+`func (o *ConsolePortRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *ConsolePortRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *ConsolePortRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *ConsolePortRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *ConsolePortRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
 
 ### GetModule
 
-`func (o *ConsolePortRequest) GetModule() BriefModuleRequest`
+`func (o *ConsolePortRequest) GetModule() int64`
 
 GetModule returns the Module field if non-nil, zero value otherwise.
 
 ### GetModuleOk
 
-`func (o *ConsolePortRequest) GetModuleOk() (*BriefModuleRequest, bool)`
+`func (o *ConsolePortRequest) GetModuleOk() (*int64, bool)`
 
 GetModuleOk returns a tuple with the Module field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModule
 
-`func (o *ConsolePortRequest) SetModule(v BriefModuleRequest)`
+`func (o *ConsolePortRequest) SetModule(v int64)`
 
 SetModule sets Module field to given value.
 
@@ -161,20 +162,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetSpeed
 
-`func (o *ConsolePortRequest) GetSpeed() ConsolePortRequestSpeed`
+`func (o *ConsolePortRequest) GetSpeed() ConsolePortSpeedValue`
 
 GetSpeed returns the Speed field if non-nil, zero value otherwise.
 
 ### GetSpeedOk
 
-`func (o *ConsolePortRequest) GetSpeedOk() (*ConsolePortRequestSpeed, bool)`
+`func (o *ConsolePortRequest) GetSpeedOk() (*ConsolePortSpeedValue, bool)`
 
 GetSpeedOk returns a tuple with the Speed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSpeed
 
-`func (o *ConsolePortRequest) SetSpeed(v ConsolePortRequestSpeed)`
+`func (o *ConsolePortRequest) SetSpeed(v ConsolePortSpeedValue)`
 
 SetSpeed sets Speed field to given value.
 
@@ -244,6 +245,41 @@ SetMarkConnected sets MarkConnected field to given value.
 
 HasMarkConnected returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *ConsolePortRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ConsolePortRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ConsolePortRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ConsolePortRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ConsolePortRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ConsolePortRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *ConsolePortRequest) GetTags() []NestedTagRequest`

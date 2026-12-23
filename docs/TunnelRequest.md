@@ -5,13 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
-**Status** | [**PatchedWritableTunnelRequestStatus**](PatchedWritableTunnelRequestStatus.md) |  | 
-**Group** | Pointer to [**NullableBriefTunnelGroupRequest**](BriefTunnelGroupRequest.md) |  | [optional] 
-**Encapsulation** | [**PatchedWritableTunnelRequestEncapsulation**](PatchedWritableTunnelRequestEncapsulation.md) |  | 
-**IpsecProfile** | Pointer to [**NullableBriefIPSecProfileRequest**](BriefIPSecProfileRequest.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Status** | [**TunnelStatusValue**](TunnelStatusValue.md) |  | 
+**Group** | Pointer to **NullableInt64** |  | [optional] 
+**Encapsulation** | [**TunnelEncapsulationValue**](TunnelEncapsulationValue.md) |  | 
+**IpsecProfile** | Pointer to **NullableInt64** |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
 **TunnelId** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -20,7 +21,7 @@ Name | Type | Description | Notes
 
 ### NewTunnelRequest
 
-`func NewTunnelRequest(name string, status PatchedWritableTunnelRequestStatus, encapsulation PatchedWritableTunnelRequestEncapsulation, ) *TunnelRequest`
+`func NewTunnelRequest(name string, status TunnelStatusValue, encapsulation TunnelEncapsulationValue, ) *TunnelRequest`
 
 NewTunnelRequest instantiates a new TunnelRequest object
 This constructor will assign default values to properties that have it defined,
@@ -57,40 +58,40 @@ SetName sets Name field to given value.
 
 ### GetStatus
 
-`func (o *TunnelRequest) GetStatus() PatchedWritableTunnelRequestStatus`
+`func (o *TunnelRequest) GetStatus() TunnelStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *TunnelRequest) GetStatusOk() (*PatchedWritableTunnelRequestStatus, bool)`
+`func (o *TunnelRequest) GetStatusOk() (*TunnelStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *TunnelRequest) SetStatus(v PatchedWritableTunnelRequestStatus)`
+`func (o *TunnelRequest) SetStatus(v TunnelStatusValue)`
 
 SetStatus sets Status field to given value.
 
 
 ### GetGroup
 
-`func (o *TunnelRequest) GetGroup() BriefTunnelGroupRequest`
+`func (o *TunnelRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *TunnelRequest) GetGroupOk() (*BriefTunnelGroupRequest, bool)`
+`func (o *TunnelRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *TunnelRequest) SetGroup(v BriefTunnelGroupRequest)`
+`func (o *TunnelRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
@@ -112,40 +113,40 @@ HasGroup returns a boolean if a field has been set.
 UnsetGroup ensures that no value is present for Group, not even an explicit nil
 ### GetEncapsulation
 
-`func (o *TunnelRequest) GetEncapsulation() PatchedWritableTunnelRequestEncapsulation`
+`func (o *TunnelRequest) GetEncapsulation() TunnelEncapsulationValue`
 
 GetEncapsulation returns the Encapsulation field if non-nil, zero value otherwise.
 
 ### GetEncapsulationOk
 
-`func (o *TunnelRequest) GetEncapsulationOk() (*PatchedWritableTunnelRequestEncapsulation, bool)`
+`func (o *TunnelRequest) GetEncapsulationOk() (*TunnelEncapsulationValue, bool)`
 
 GetEncapsulationOk returns a tuple with the Encapsulation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEncapsulation
 
-`func (o *TunnelRequest) SetEncapsulation(v PatchedWritableTunnelRequestEncapsulation)`
+`func (o *TunnelRequest) SetEncapsulation(v TunnelEncapsulationValue)`
 
 SetEncapsulation sets Encapsulation field to given value.
 
 
 ### GetIpsecProfile
 
-`func (o *TunnelRequest) GetIpsecProfile() BriefIPSecProfileRequest`
+`func (o *TunnelRequest) GetIpsecProfile() int64`
 
 GetIpsecProfile returns the IpsecProfile field if non-nil, zero value otherwise.
 
 ### GetIpsecProfileOk
 
-`func (o *TunnelRequest) GetIpsecProfileOk() (*BriefIPSecProfileRequest, bool)`
+`func (o *TunnelRequest) GetIpsecProfileOk() (*int64, bool)`
 
 GetIpsecProfileOk returns a tuple with the IpsecProfile field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIpsecProfile
 
-`func (o *TunnelRequest) SetIpsecProfile(v BriefIPSecProfileRequest)`
+`func (o *TunnelRequest) SetIpsecProfile(v int64)`
 
 SetIpsecProfile sets IpsecProfile field to given value.
 
@@ -167,20 +168,20 @@ HasIpsecProfile returns a boolean if a field has been set.
 UnsetIpsecProfile ensures that no value is present for IpsecProfile, not even an explicit nil
 ### GetTenant
 
-`func (o *TunnelRequest) GetTenant() BriefTenantRequest`
+`func (o *TunnelRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *TunnelRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *TunnelRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *TunnelRequest) SetTenant(v BriefTenantRequest)`
+`func (o *TunnelRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -260,6 +261,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *TunnelRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *TunnelRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *TunnelRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *TunnelRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *TunnelRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *TunnelRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *TunnelRequest) GetComments() string`

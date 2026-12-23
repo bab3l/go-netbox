@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**BriefJobStatusValue**](BriefJobStatusValue.md) |  | [optional] 
+**Value** | Pointer to [**JobStatusValue**](JobStatusValue.md) |  | [optional] 
 **Label** | Pointer to [**BriefJobStatusLabel**](BriefJobStatusLabel.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *BriefJobStatus) GetValue() BriefJobStatusValue`
+`func (o *BriefJobStatus) GetValue() JobStatusValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *BriefJobStatus) GetValueOk() (*BriefJobStatusValue, bool)`
+`func (o *BriefJobStatus) GetValueOk() (*JobStatusValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *BriefJobStatus) SetValue(v BriefJobStatusValue)`
+`func (o *BriefJobStatus) SetValue(v JobStatusValue)`
 
 SetValue sets Value field to given value.
 

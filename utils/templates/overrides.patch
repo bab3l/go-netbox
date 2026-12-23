@@ -1,0 +1,103 @@
+--- upstream/client.mustache
++++ utils/templates/client.mustache
+@@ -254,13 +254,33 @@
+ 	return string(jsonBuf), err
+ }
+ 
++// go-netbox: headers whose values debug dumps replace with [REDACTED], so that
++// Configuration.Debug never writes an API token, password or session to the log.
++var redactedHeaders = []string{"Authorization", "Proxy-Authorization", "Cookie", "Set-Cookie", "X-Api-Key"}
++
++// redactCredentials returns a copy of h with the credential headers redacted.
++func redactCredentials(h http.Header) http.Header {
++	out := h.Clone()
++	for _, name := range redactedHeaders {
++		if len(out.Values(name)) > 0 {
++			out.Set(name, "[REDACTED]")
++		}
++	}
++	return out
++}
++
+ // callAPI do the request.
+ func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
+ 	if c.cfg.Debug {
+-		dump, err := httputil.DumpRequestOut(request, true)
++		// go-netbox: dump a copy with credentials redacted. Dumping consumes
++		// the body and gives the copy a replacement, which the request takes.
++		logged := request.Clone(request.Context())
++		logged.Header = redactCredentials(request.Header)
++		dump, err := httputil.DumpRequestOut(logged, true)
+ 		if err != nil {
+ 			return nil, err
+ 		}
++		request.Body = logged.Body
+ 		log.Printf("\n%s\n", string(dump))
+ 	}
+ 
+@@ -270,7 +290,11 @@
+ 	}
+ 
+ 	if c.cfg.Debug {
++		// go-netbox: as above, for the response (a Set-Cookie session).
++		header := resp.Header
++		resp.Header = redactCredentials(header)
+ 		dump, err := httputil.DumpResponse(resp, true)
++		resp.Header = header
+ 		if err != nil {
+ 			return resp, err
+ 		}
+--- upstream/model_simple.mustache
++++ utils/templates/model_simple.mustache
+@@ -311,9 +311,15 @@
+ 	{{#isNullable}}
+ 	{{#vendorExtensions.x-golang-is-container}}
+ 	{{! support for container fields is not ideal at this point because of lack of Nullable* types}}
++	{{! go-netbox: x-go-always-serialize (set by utils/fix-spec.py) sends the field even when nil, as null, which is how NetBox clears it.}}
++	{{#vendorExtensions.x-go-always-serialize}}
++	toSerialize["{{{baseName}}}"] = o.{{name}}
++	{{/vendorExtensions.x-go-always-serialize}}
++	{{^vendorExtensions.x-go-always-serialize}}
+ 	if o.{{name}} != nil {
+ 		toSerialize["{{{baseName}}}"] = o.{{name}}
+ 	}
++	{{/vendorExtensions.x-go-always-serialize}}
+ 	{{/vendorExtensions.x-golang-is-container}}
+ 	{{^vendorExtensions.x-golang-is-container}}
+ 	{{#required}}
+@@ -406,13 +412,13 @@
+ 				defaultValueApplied = true
+ 			}
+ 		}
+-		if value, exists := allProperties[requiredProperty]; !exists || value == ""{
+-		{{/useDefaultValuesForRequiredVars}}
+-		{{^useDefaultValuesForRequiredVars}}
+-		if _, exists := allProperties[requiredProperty]; !exists {
+ 		{{/useDefaultValuesForRequiredVars}}
+-			return fmt.Errorf("no value given for required property %v", requiredProperty)
+-		}
++		// go-netbox: a required property that is still missing is tolerated, not
++		// rejected. NetBox releases differ in which fields they return (and nested
++		// objects omit some), so rejecting the whole response would break clients
++		// against any NetBox version other than the one this code was generated
++		// from. The field keeps its zero value. See utils/templates/README.md.
++		_ = requiredProperty
+ 	}
+ 
+ 	{{#useDefaultValuesForRequiredVars}}
+--- upstream/model_enum.mustache
++++ utils/templates/model_enum.mustache
+@@ -35,7 +35,12 @@
+ 		}
+ 	}
+ 
+-	return fmt.Errorf("%+v is not a valid {{classname}}", value)
++	// go-netbox: accept values this client does not know. Newer NetBox releases
++	// add choices (and rename labels); rejecting them would fail the whole
++	// response. IsValid() still reports whether the value is a known one.
++	// See utils/templates/README.md.
++	*v = enumTypeValue
++	return nil
+ }
+ 
+ // New{{{classname}}}FromValue returns a pointer to a valid {{{classname}}}

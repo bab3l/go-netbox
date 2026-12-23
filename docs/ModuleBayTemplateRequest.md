@@ -4,12 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceType** | Pointer to [**NullableBriefDeviceTypeRequest**](BriefDeviceTypeRequest.md) |  | [optional] 
-**ModuleType** | Pointer to [**NullableBriefModuleTypeRequest**](BriefModuleTypeRequest.md) |  | [optional] 
+**DeviceType** | Pointer to **NullableInt64** |  | [optional] 
+**ModuleType** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
 **Position** | Pointer to **string** | Identifier to reference when renaming installed components | [optional] 
+**Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**ModuleBayTypes** | Pointer to **[]int64** |  | [optional] 
 
 ## Methods
 
@@ -32,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeviceType
 
-`func (o *ModuleBayTemplateRequest) GetDeviceType() BriefDeviceTypeRequest`
+`func (o *ModuleBayTemplateRequest) GetDeviceType() int64`
 
 GetDeviceType returns the DeviceType field if non-nil, zero value otherwise.
 
 ### GetDeviceTypeOk
 
-`func (o *ModuleBayTemplateRequest) GetDeviceTypeOk() (*BriefDeviceTypeRequest, bool)`
+`func (o *ModuleBayTemplateRequest) GetDeviceTypeOk() (*int64, bool)`
 
 GetDeviceTypeOk returns a tuple with the DeviceType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceType
 
-`func (o *ModuleBayTemplateRequest) SetDeviceType(v BriefDeviceTypeRequest)`
+`func (o *ModuleBayTemplateRequest) SetDeviceType(v int64)`
 
 SetDeviceType sets DeviceType field to given value.
 
@@ -67,20 +69,20 @@ HasDeviceType returns a boolean if a field has been set.
 UnsetDeviceType ensures that no value is present for DeviceType, not even an explicit nil
 ### GetModuleType
 
-`func (o *ModuleBayTemplateRequest) GetModuleType() BriefModuleTypeRequest`
+`func (o *ModuleBayTemplateRequest) GetModuleType() int64`
 
 GetModuleType returns the ModuleType field if non-nil, zero value otherwise.
 
 ### GetModuleTypeOk
 
-`func (o *ModuleBayTemplateRequest) GetModuleTypeOk() (*BriefModuleTypeRequest, bool)`
+`func (o *ModuleBayTemplateRequest) GetModuleTypeOk() (*int64, bool)`
 
 GetModuleTypeOk returns a tuple with the ModuleType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleType
 
-`func (o *ModuleBayTemplateRequest) SetModuleType(v BriefModuleTypeRequest)`
+`func (o *ModuleBayTemplateRequest) SetModuleType(v int64)`
 
 SetModuleType sets ModuleType field to given value.
 
@@ -170,6 +172,31 @@ SetPosition sets Position field to given value.
 
 HasPosition returns a boolean if a field has been set.
 
+### GetEnabled
+
+`func (o *ModuleBayTemplateRequest) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *ModuleBayTemplateRequest) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *ModuleBayTemplateRequest) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *ModuleBayTemplateRequest) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *ModuleBayTemplateRequest) GetDescription() string`
@@ -194,6 +221,31 @@ SetDescription sets Description field to given value.
 `func (o *ModuleBayTemplateRequest) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetModuleBayTypes
+
+`func (o *ModuleBayTemplateRequest) GetModuleBayTypes() []int64`
+
+GetModuleBayTypes returns the ModuleBayTypes field if non-nil, zero value otherwise.
+
+### GetModuleBayTypesOk
+
+`func (o *ModuleBayTemplateRequest) GetModuleBayTypesOk() (*[]int64, bool)`
+
+GetModuleBayTypesOk returns a tuple with the ModuleBayTypes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModuleBayTypes
+
+`func (o *ModuleBayTemplateRequest) SetModuleBayTypes(v []int64)`
+
+SetModuleBayTypes sets ModuleBayTypes field to given value.
+
+### HasModuleBayTypes
+
+`func (o *ModuleBayTemplateRequest) HasModuleBayTypes() bool`
+
+HasModuleBayTypes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

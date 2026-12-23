@@ -6,10 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**Version** | Pointer to [**PatchedWritableIKEPolicyRequestVersion**](PatchedWritableIKEPolicyRequestVersion.md) |  | [optional] 
-**Mode** | Pointer to [**PatchedWritableIKEPolicyRequestMode**](PatchedWritableIKEPolicyRequestMode.md) |  | [optional] 
-**Proposals** | Pointer to **[]int32** |  | [optional] 
+**Version** | Pointer to [**IKEPolicyVersionValue**](IKEPolicyVersionValue.md) |  | [optional] 
+**Mode** | Pointer to [**NullableIKEPolicyModeValue**](IKEPolicyModeValue.md) | * &#x60;aggressive&#x60; - Aggressive * &#x60;main&#x60; - Main | [optional] 
+**Proposals** | Pointer to **[]int64** |  | [optional] 
 **PresharedKey** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -85,20 +86,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetVersion
 
-`func (o *PatchedWritableIKEPolicyRequest) GetVersion() PatchedWritableIKEPolicyRequestVersion`
+`func (o *PatchedWritableIKEPolicyRequest) GetVersion() IKEPolicyVersionValue`
 
 GetVersion returns the Version field if non-nil, zero value otherwise.
 
 ### GetVersionOk
 
-`func (o *PatchedWritableIKEPolicyRequest) GetVersionOk() (*PatchedWritableIKEPolicyRequestVersion, bool)`
+`func (o *PatchedWritableIKEPolicyRequest) GetVersionOk() (*IKEPolicyVersionValue, bool)`
 
 GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVersion
 
-`func (o *PatchedWritableIKEPolicyRequest) SetVersion(v PatchedWritableIKEPolicyRequestVersion)`
+`func (o *PatchedWritableIKEPolicyRequest) SetVersion(v IKEPolicyVersionValue)`
 
 SetVersion sets Version field to given value.
 
@@ -110,20 +111,20 @@ HasVersion returns a boolean if a field has been set.
 
 ### GetMode
 
-`func (o *PatchedWritableIKEPolicyRequest) GetMode() PatchedWritableIKEPolicyRequestMode`
+`func (o *PatchedWritableIKEPolicyRequest) GetMode() IKEPolicyModeValue`
 
 GetMode returns the Mode field if non-nil, zero value otherwise.
 
 ### GetModeOk
 
-`func (o *PatchedWritableIKEPolicyRequest) GetModeOk() (*PatchedWritableIKEPolicyRequestMode, bool)`
+`func (o *PatchedWritableIKEPolicyRequest) GetModeOk() (*IKEPolicyModeValue, bool)`
 
 GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMode
 
-`func (o *PatchedWritableIKEPolicyRequest) SetMode(v PatchedWritableIKEPolicyRequestMode)`
+`func (o *PatchedWritableIKEPolicyRequest) SetMode(v IKEPolicyModeValue)`
 
 SetMode sets Mode field to given value.
 
@@ -133,22 +134,32 @@ SetMode sets Mode field to given value.
 
 HasMode returns a boolean if a field has been set.
 
+### SetModeNil
+
+`func (o *PatchedWritableIKEPolicyRequest) SetModeNil(b bool)`
+
+ SetModeNil sets the value for Mode to be an explicit nil
+
+### UnsetMode
+`func (o *PatchedWritableIKEPolicyRequest) UnsetMode()`
+
+UnsetMode ensures that no value is present for Mode, not even an explicit nil
 ### GetProposals
 
-`func (o *PatchedWritableIKEPolicyRequest) GetProposals() []int32`
+`func (o *PatchedWritableIKEPolicyRequest) GetProposals() []int64`
 
 GetProposals returns the Proposals field if non-nil, zero value otherwise.
 
 ### GetProposalsOk
 
-`func (o *PatchedWritableIKEPolicyRequest) GetProposalsOk() (*[]int32, bool)`
+`func (o *PatchedWritableIKEPolicyRequest) GetProposalsOk() (*[]int64, bool)`
 
 GetProposalsOk returns a tuple with the Proposals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProposals
 
-`func (o *PatchedWritableIKEPolicyRequest) SetProposals(v []int32)`
+`func (o *PatchedWritableIKEPolicyRequest) SetProposals(v []int64)`
 
 SetProposals sets Proposals field to given value.
 
@@ -183,6 +194,41 @@ SetPresharedKey sets PresharedKey field to given value.
 
 HasPresharedKey returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableIKEPolicyRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableIKEPolicyRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableIKEPolicyRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableIKEPolicyRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableIKEPolicyRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableIKEPolicyRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableIKEPolicyRequest) GetComments() string`

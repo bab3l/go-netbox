@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,18 +12,17 @@ Name | Type | Description | Notes
 **FirstName** | Pointer to **string** |  | [optional] 
 **LastName** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
-**IsStaff** | Pointer to **bool** | Designates whether the user can log into this admin site. | [optional] 
 **IsActive** | Pointer to **bool** | Designates whether this user should be treated as active. Unselect this instead of deleting accounts. | [optional] 
 **DateJoined** | Pointer to **time.Time** |  | [optional] 
 **LastLogin** | Pointer to **NullableTime** |  | [optional] 
-**Groups** | Pointer to [**[]Group**](Group.md) |  | [optional] 
-**Permissions** | Pointer to [**[]ObjectPermission**](ObjectPermission.md) |  | [optional] 
+**Groups** | Pointer to [**[]BriefGroup**](BriefGroup.md) |  | [optional] 
+**Permissions** | Pointer to [**[]BriefObjectPermission**](BriefObjectPermission.md) |  | [optional] 
 
 ## Methods
 
 ### NewUser
 
-`func NewUser(id int32, url string, display string, username string, ) *User`
+`func NewUser(id int64, url string, display string, username string, ) *User`
 
 NewUser instantiates a new User object
 This constructor will assign default values to properties that have it defined,
@@ -40,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *User) GetId() int32`
+`func (o *User) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *User) GetIdOk() (*int32, bool)`
+`func (o *User) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *User) SetId(v int32)`
+`func (o *User) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -218,31 +217,6 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
-### GetIsStaff
-
-`func (o *User) GetIsStaff() bool`
-
-GetIsStaff returns the IsStaff field if non-nil, zero value otherwise.
-
-### GetIsStaffOk
-
-`func (o *User) GetIsStaffOk() (*bool, bool)`
-
-GetIsStaffOk returns a tuple with the IsStaff field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetIsStaff
-
-`func (o *User) SetIsStaff(v bool)`
-
-SetIsStaff sets IsStaff field to given value.
-
-### HasIsStaff
-
-`func (o *User) HasIsStaff() bool`
-
-HasIsStaff returns a boolean if a field has been set.
-
 ### GetIsActive
 
 `func (o *User) GetIsActive() bool`
@@ -330,20 +304,20 @@ HasLastLogin returns a boolean if a field has been set.
 UnsetLastLogin ensures that no value is present for LastLogin, not even an explicit nil
 ### GetGroups
 
-`func (o *User) GetGroups() []Group`
+`func (o *User) GetGroups() []BriefGroup`
 
 GetGroups returns the Groups field if non-nil, zero value otherwise.
 
 ### GetGroupsOk
 
-`func (o *User) GetGroupsOk() (*[]Group, bool)`
+`func (o *User) GetGroupsOk() (*[]BriefGroup, bool)`
 
 GetGroupsOk returns a tuple with the Groups field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroups
 
-`func (o *User) SetGroups(v []Group)`
+`func (o *User) SetGroups(v []BriefGroup)`
 
 SetGroups sets Groups field to given value.
 
@@ -355,20 +329,20 @@ HasGroups returns a boolean if a field has been set.
 
 ### GetPermissions
 
-`func (o *User) GetPermissions() []ObjectPermission`
+`func (o *User) GetPermissions() []BriefObjectPermission`
 
 GetPermissions returns the Permissions field if non-nil, zero value otherwise.
 
 ### GetPermissionsOk
 
-`func (o *User) GetPermissionsOk() (*[]ObjectPermission, bool)`
+`func (o *User) GetPermissionsOk() (*[]BriefObjectPermission, bool)`
 
 GetPermissionsOk returns a tuple with the Permissions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPermissions
 
-`func (o *User) SetPermissions(v []ObjectPermission)`
+`func (o *User) SetPermissions(v []BriefObjectPermission)`
 
 SetPermissions sets Permissions field to given value.
 

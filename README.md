@@ -8,7 +8,7 @@
 
 A Go client library (SDK) for the NetBox API, auto-generated from the NetBox OpenAPI specification.
 
-> **Supported NetBox version: 4.1.11.** This release series (`v0.1.x`) is generated from the NetBox 4.1.11 OpenAPI schema and tested only against NetBox 4.1.11. The version is exported as `netbox.NetBoxVersion` (`"4.1.11"`) and `netbox.NetBoxSeries` (`"4.1"`), so clients can compare it with the `netbox-version` that a server reports at `/api/status/`. Support for other NetBox versions is planned for future release series.
+> **Supported NetBox versions: 4.2 to 4.7.** This release series (`v0.7.x`) is generated from the NetBox 4.7.7 OpenAPI schema and supports NetBox 4.2 through 4.7. It is exported as `netbox.NetBoxVersion` (`"4.7.7"`), `netbox.NetBoxSeries` (`"4.7"`) and `netbox.MinNetBoxSeries` (`"4.2"`), so clients can compare them with the `netbox-version` a server reports at `/api/status/`. For NetBox 4.1, use `v0.1.x`.
 
 License: This project is licensed under the Mozilla Public License 2.0 (MPL-2.0). See `LICENSE`.
 
@@ -24,20 +24,21 @@ License: This project is licensed under the Mozilla Public License 2.0 (MPL-2.0)
 
 This SDK tracks NetBox API releases. Use versions aligned to your NetBox deployment.
 
-| SDK Version | NetBox Version | Notes |
-|-------------|----------------|-------|
-| v0.1.x      | 4.1.11         | Current series generated against NetBox 4.1.11 OpenAPI. Exposed as `netbox.NetBoxVersion`. |
+| SDK Version | NetBox | Generated from | Branch | Notes |
+|-------------|--------|----------------|--------|-------|
+| v0.7.x      | 4.2 – 4.7 | 4.7.7 | `main` | Current series. |
+| v0.1.x      | 4.1    | 4.1.11 | `release/0.1` | Maintenance only (security and serious bug fixes). |
 
 Guidance:
-- Pin a specific tag (e.g., `v0.1.3`) in `go.mod`.
-- The minor version names the NetBox series the SDK is generated from (`v0.1.x` from 4.1; the next series, `v0.7.x`, from 4.7). Tolerant decoding lets one series serve a range of NetBox releases; the table above lists what each series is tested against.
+- Pin a specific tag (e.g., `v0.7.0`) in `go.mod`.
+- The minor version names the NetBox series the SDK is generated from (`v0.1.x` from 4.1, `v0.7.x` from 4.7). Tolerant decoding lets one series serve a range of NetBox releases; the table lists the range each series supports.
 - Breaking API changes will be reflected in a new minor (`v0.y.x`). Patch releases (`x`) are backwards compatible.
 
 ## Regeneration Process
 
 This SDK is generated from the NetBox OpenAPI specification for a target NetBox release.
 
-- Source: NetBox OpenAPI for the target version (e.g., 4.1.11)
+- Source: NetBox OpenAPI for the target version, stored as `openapi/openapi-<version>.yaml` (currently 4.7.7)
 - Generation: use scripts in `utils/` (`generate_api.ps1` / `generate_api.sh`) to generate `api_*.go`, `model_*.go`, and client scaffolding
 - Inputs: version tracked in `utils/netbox_major_version`
 - Schema fixes: `utils/fix-spec.py` corrects the NetBox schema before generation (NetBox errata are listed in [ERRATA.md](ERRATA.md))
@@ -50,6 +51,23 @@ Generated files are never edited by hand: every change goes into one of the inpu
 ### Tolerant decoding
 
 Responses are decoded tolerantly: a response that omits a field the schema marks as required, or that contains a choice value this SDK does not know, decodes instead of failing. Missing fields keep their Go zero value, and unknown choice values are kept as returned (`IsValid()` reports whether a value is a known one). This lets the SDK read responses from NetBox releases other than the one it was generated from.
+
+### Using one SDK with several NetBox releases
+
+The SDK is generated from the newest release it supports (4.7), so it describes some fields and endpoints that older releases lack:
+
+- **Fields an older release does not return** keep their Go zero value (see tolerant decoding above).
+- **Fields an older release does not accept**: leave them unset. Optional fields are only sent when set.
+- **Fields NetBox removed by 4.7** (for example a front port's `rear_port`, replaced by `rear_ports` in 4.5) are still readable from a model's `AdditionalProperties` map when an older release returns them, and can be sent through `AdditionalProperties` to a release that expects them.
+- **Endpoints added after 4.2** return 404 on releases that predate them.
+
+### Request shapes
+
+From NetBox 4.2, the schema describes several request fields as unions that would generate awkward types. `utils/fix-spec.py` normalises them (details in [ERRATA.md](ERRATA.md)):
+
+- **Related objects are given by ID.** A field such as a prefix's `tenant` is a nullable `int64` (`NullableInt64`), not a brief object.
+- **Each choice field has one enum type,** shared by the response and every request variant: a prefix's status is `PrefixStatusValue` in `Prefix`, `WritablePrefixRequest`, `PatchedWritablePrefixRequest` and the bulk requests.
+- **Create operations take one object.** Bulk updates and deletes keep their own list operations.
 
 See [RELEASE.md](RELEASE.md) for the full release process and versioning strategy.
 
@@ -93,13 +111,24 @@ func main() {
 
     client := netbox.NewAPIClient(cfg)
 
-    list, _, err := client.DcimAPI.DcimSitesList(context.Background()).Execute()
+    ctx := context.Background()
+
+    list, _, err := client.DcimAPI.DcimSitesList(ctx).Execute()
     if err != nil {
         panic(err)
     }
-
     for _, s := range list.Results {
         fmt.Println(s.Name)
     }
+
+    // Create a prefix: related objects are given by ID.
+    req := netbox.NewWritablePrefixRequest("10.0.0.0/24")
+    req.SetTenant(42)
+    req.SetStatus(netbox.PREFIXSTATUSVALUE_ACTIVE)
+    prefix, _, err := client.IpamAPI.IpamPrefixesCreate(ctx).WritablePrefixRequest(*req).Execute()
+    if err != nil {
+        panic(err)
+    }
+    fmt.Println(prefix.GetId())
 }
 ```

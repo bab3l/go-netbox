@@ -7,12 +7,14 @@ Name | Type | Description | Notes
 **Identifier** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Slug** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to [**BriefL2VPNTypeValue**](BriefL2VPNTypeValue.md) |  | [optional] 
-**ImportTargets** | Pointer to **[]int32** |  | [optional] 
-**ExportTargets** | Pointer to **[]int32** |  | [optional] 
+**Type** | Pointer to [**L2VPNTypeValue**](L2VPNTypeValue.md) |  | [optional] 
+**Status** | Pointer to [**L2VPNStatusValue**](L2VPNStatusValue.md) |  | [optional] 
+**ImportTargets** | Pointer to **[]int64** |  | [optional] 
+**ExportTargets** | Pointer to **[]int64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -122,20 +124,20 @@ HasSlug returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *PatchedWritableL2VPNRequest) GetType() BriefL2VPNTypeValue`
+`func (o *PatchedWritableL2VPNRequest) GetType() L2VPNTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PatchedWritableL2VPNRequest) GetTypeOk() (*BriefL2VPNTypeValue, bool)`
+`func (o *PatchedWritableL2VPNRequest) GetTypeOk() (*L2VPNTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PatchedWritableL2VPNRequest) SetType(v BriefL2VPNTypeValue)`
+`func (o *PatchedWritableL2VPNRequest) SetType(v L2VPNTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -145,22 +147,47 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### GetStatus
+
+`func (o *PatchedWritableL2VPNRequest) GetStatus() L2VPNStatusValue`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *PatchedWritableL2VPNRequest) GetStatusOk() (*L2VPNStatusValue, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *PatchedWritableL2VPNRequest) SetStatus(v L2VPNStatusValue)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *PatchedWritableL2VPNRequest) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
+
 ### GetImportTargets
 
-`func (o *PatchedWritableL2VPNRequest) GetImportTargets() []int32`
+`func (o *PatchedWritableL2VPNRequest) GetImportTargets() []int64`
 
 GetImportTargets returns the ImportTargets field if non-nil, zero value otherwise.
 
 ### GetImportTargetsOk
 
-`func (o *PatchedWritableL2VPNRequest) GetImportTargetsOk() (*[]int32, bool)`
+`func (o *PatchedWritableL2VPNRequest) GetImportTargetsOk() (*[]int64, bool)`
 
 GetImportTargetsOk returns a tuple with the ImportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImportTargets
 
-`func (o *PatchedWritableL2VPNRequest) SetImportTargets(v []int32)`
+`func (o *PatchedWritableL2VPNRequest) SetImportTargets(v []int64)`
 
 SetImportTargets sets ImportTargets field to given value.
 
@@ -172,20 +199,20 @@ HasImportTargets returns a boolean if a field has been set.
 
 ### GetExportTargets
 
-`func (o *PatchedWritableL2VPNRequest) GetExportTargets() []int32`
+`func (o *PatchedWritableL2VPNRequest) GetExportTargets() []int64`
 
 GetExportTargets returns the ExportTargets field if non-nil, zero value otherwise.
 
 ### GetExportTargetsOk
 
-`func (o *PatchedWritableL2VPNRequest) GetExportTargetsOk() (*[]int32, bool)`
+`func (o *PatchedWritableL2VPNRequest) GetExportTargetsOk() (*[]int64, bool)`
 
 GetExportTargetsOk returns a tuple with the ExportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExportTargets
 
-`func (o *PatchedWritableL2VPNRequest) SetExportTargets(v []int32)`
+`func (o *PatchedWritableL2VPNRequest) SetExportTargets(v []int64)`
 
 SetExportTargets sets ExportTargets field to given value.
 
@@ -220,6 +247,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableL2VPNRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableL2VPNRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableL2VPNRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableL2VPNRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableL2VPNRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableL2VPNRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableL2VPNRequest) GetComments() string`
@@ -247,20 +309,20 @@ HasComments returns a boolean if a field has been set.
 
 ### GetTenant
 
-`func (o *PatchedWritableL2VPNRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedWritableL2VPNRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedWritableL2VPNRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedWritableL2VPNRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedWritableL2VPNRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedWritableL2VPNRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 

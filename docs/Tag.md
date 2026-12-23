@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Slug** | **string** |  | 
 **Color** | Pointer to **string** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Weight** | Pointer to **int32** |  | [optional] 
 **ObjectTypes** | Pointer to **[]string** |  | [optional] 
 **TaggedItems** | **int64** |  | [readonly] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewTag
 
-`func NewTag(id int32, url string, display string, name string, slug string, taggedItems int64, ) *Tag`
+`func NewTag(id int64, url string, display string, name string, slug string, taggedItems int64, ) *Tag`
 
 NewTag instantiates a new Tag object
 This constructor will assign default values to properties that have it defined,
@@ -38,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Tag) GetId() int32`
+`func (o *Tag) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Tag) GetIdOk() (*int32, bool)`
+`func (o *Tag) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Tag) SetId(v int32)`
+`func (o *Tag) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -210,6 +211,31 @@ SetDescription sets Description field to given value.
 `func (o *Tag) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetWeight
+
+`func (o *Tag) GetWeight() int32`
+
+GetWeight returns the Weight field if non-nil, zero value otherwise.
+
+### GetWeightOk
+
+`func (o *Tag) GetWeightOk() (*int32, bool)`
+
+GetWeightOk returns a tuple with the Weight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWeight
+
+`func (o *Tag) SetWeight(v int32)`
+
+SetWeight sets Weight field to given value.
+
+### HasWeight
+
+`func (o *Tag) HasWeight() bool`
+
+HasWeight returns a boolean if a field has been set.
 
 ### GetObjectTypes
 

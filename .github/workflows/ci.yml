@@ -41,7 +41,7 @@ jobs:
         uses: golangci/golangci-lint-action@v10.0.0  # no floating v10 tag yet
         with:
           version: latest
-          args: --timeout=5m
+          args: --timeout=15m
 
   generation-tooling:
     # Unit tests for the generation inputs (fix-spec.py, check-generated.py) and

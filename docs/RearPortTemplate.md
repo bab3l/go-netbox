@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DeviceType** | Pointer to [**NullableBriefDeviceType**](BriefDeviceType.md) |  | [optional] 
 **ModuleType** | Pointer to [**NullableBriefModuleType**](BriefModuleType.md) |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | [**FrontPortType**](FrontPortType.md) |  | 
+**Type** | [**RearPortTemplateType**](RearPortTemplateType.md) |  | 
 **Color** | Pointer to **string** |  | [optional] 
 **Positions** | Pointer to **int32** |  | [optional] 
+**FrontPorts** | Pointer to [**[]RearPortTemplateMapping**](RearPortTemplateMapping.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -22,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewRearPortTemplate
 
-`func NewRearPortTemplate(id int32, url string, display string, name string, type_ FrontPortType, ) *RearPortTemplate`
+`func NewRearPortTemplate(id int64, url string, display string, name string, type_ RearPortTemplateType, ) *RearPortTemplate`
 
 NewRearPortTemplate instantiates a new RearPortTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +40,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *RearPortTemplate) GetId() int32`
+`func (o *RearPortTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *RearPortTemplate) GetIdOk() (*int32, bool)`
+`func (o *RearPortTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *RearPortTemplate) SetId(v int32)`
+`func (o *RearPortTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -214,20 +215,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *RearPortTemplate) GetType() FrontPortType`
+`func (o *RearPortTemplate) GetType() RearPortTemplateType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *RearPortTemplate) GetTypeOk() (*FrontPortType, bool)`
+`func (o *RearPortTemplate) GetTypeOk() (*RearPortTemplateType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *RearPortTemplate) SetType(v FrontPortType)`
+`func (o *RearPortTemplate) SetType(v RearPortTemplateType)`
 
 SetType sets Type field to given value.
 
@@ -281,6 +282,31 @@ SetPositions sets Positions field to given value.
 `func (o *RearPortTemplate) HasPositions() bool`
 
 HasPositions returns a boolean if a field has been set.
+
+### GetFrontPorts
+
+`func (o *RearPortTemplate) GetFrontPorts() []RearPortTemplateMapping`
+
+GetFrontPorts returns the FrontPorts field if non-nil, zero value otherwise.
+
+### GetFrontPortsOk
+
+`func (o *RearPortTemplate) GetFrontPortsOk() (*[]RearPortTemplateMapping, bool)`
+
+GetFrontPortsOk returns a tuple with the FrontPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFrontPorts
+
+`func (o *RearPortTemplate) SetFrontPorts(v []RearPortTemplateMapping)`
+
+SetFrontPorts sets FrontPorts field to given value.
+
+### HasFrontPorts
+
+`func (o *RearPortTemplate) HasFrontPorts() bool`
+
+HasFrontPorts returns a boolean if a field has been set.
 
 ### GetDescription
 

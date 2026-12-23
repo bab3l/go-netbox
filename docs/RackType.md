@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -12,29 +12,34 @@ Name | Type | Description | Notes
 **Model** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**FormFactor** | Pointer to [**NullableRackFormFactor**](RackFormFactor.md) |  | [optional] 
-**Width** | Pointer to [**RackWidth**](RackWidth.md) |  | [optional] 
+**FormFactor** | [**RackTypeFormFactor**](RackTypeFormFactor.md) |  | 
+**Width** | Pointer to [**RackTypeWidth**](RackTypeWidth.md) |  | [optional] 
 **UHeight** | Pointer to **int32** | Height in rack units | [optional] 
 **StartingUnit** | Pointer to **int32** | Starting unit for rack | [optional] 
 **DescUnits** | Pointer to **bool** | Units are numbered top-to-bottom | [optional] 
 **OuterWidth** | Pointer to **NullableInt32** | Outer dimension of rack (width) | [optional] 
+**OuterHeight** | Pointer to **NullableInt32** | Outer dimension of rack (height) | [optional] 
 **OuterDepth** | Pointer to **NullableInt32** | Outer dimension of rack (depth) | [optional] 
-**OuterUnit** | Pointer to [**NullableRackOuterUnit**](RackOuterUnit.md) |  | [optional] 
+**OuterUnit** | Pointer to [**NullableRackTypeOuterUnit**](RackTypeOuterUnit.md) |  | [optional] 
 **Weight** | Pointer to **NullableFloat64** |  | [optional] 
 **MaxWeight** | Pointer to **NullableInt32** | Maximum load capacity for the rack | [optional] 
-**WeightUnit** | Pointer to [**NullableDeviceTypeWeightUnit**](DeviceTypeWeightUnit.md) |  | [optional] 
+**WeightUnit** | Pointer to [**NullableRackTypeWeightUnit**](RackTypeWeightUnit.md) |  | [optional] 
 **MountingDepth** | Pointer to **NullableInt32** | Maximum depth of a mounted device, in millimeters. For four-post racks, this is the distance between the front and rear rails. | [optional] 
+**CoolingCapability** | Pointer to [**NullableRackTypeCoolingCapability**](RackTypeCoolingCapability.md) |  | [optional] 
+**CoolingCapacity** | Pointer to **NullableFloat64** | Cooling capacity (kW) | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
+**RackCount** | **int64** |  | [readonly] 
 
 ## Methods
 
 ### NewRackType
 
-`func NewRackType(id int32, url string, display string, manufacturer BriefManufacturer, model string, slug string, ) *RackType`
+`func NewRackType(id int64, url string, display string, manufacturer BriefManufacturer, model string, slug string, formFactor RackTypeFormFactor, rackCount int64, ) *RackType`
 
 NewRackType instantiates a new RackType object
 This constructor will assign default values to properties that have it defined,
@@ -51,20 +56,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *RackType) GetId() int32`
+`func (o *RackType) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *RackType) GetIdOk() (*int32, bool)`
+`func (o *RackType) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *RackType) SetId(v int32)`
+`func (o *RackType) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -221,55 +226,40 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetFormFactor
 
-`func (o *RackType) GetFormFactor() RackFormFactor`
+`func (o *RackType) GetFormFactor() RackTypeFormFactor`
 
 GetFormFactor returns the FormFactor field if non-nil, zero value otherwise.
 
 ### GetFormFactorOk
 
-`func (o *RackType) GetFormFactorOk() (*RackFormFactor, bool)`
+`func (o *RackType) GetFormFactorOk() (*RackTypeFormFactor, bool)`
 
 GetFormFactorOk returns a tuple with the FormFactor field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFormFactor
 
-`func (o *RackType) SetFormFactor(v RackFormFactor)`
+`func (o *RackType) SetFormFactor(v RackTypeFormFactor)`
 
 SetFormFactor sets FormFactor field to given value.
 
-### HasFormFactor
 
-`func (o *RackType) HasFormFactor() bool`
-
-HasFormFactor returns a boolean if a field has been set.
-
-### SetFormFactorNil
-
-`func (o *RackType) SetFormFactorNil(b bool)`
-
- SetFormFactorNil sets the value for FormFactor to be an explicit nil
-
-### UnsetFormFactor
-`func (o *RackType) UnsetFormFactor()`
-
-UnsetFormFactor ensures that no value is present for FormFactor, not even an explicit nil
 ### GetWidth
 
-`func (o *RackType) GetWidth() RackWidth`
+`func (o *RackType) GetWidth() RackTypeWidth`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *RackType) GetWidthOk() (*RackWidth, bool)`
+`func (o *RackType) GetWidthOk() (*RackTypeWidth, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *RackType) SetWidth(v RackWidth)`
+`func (o *RackType) SetWidth(v RackTypeWidth)`
 
 SetWidth sets Width field to given value.
 
@@ -389,6 +379,41 @@ HasOuterWidth returns a boolean if a field has been set.
 `func (o *RackType) UnsetOuterWidth()`
 
 UnsetOuterWidth ensures that no value is present for OuterWidth, not even an explicit nil
+### GetOuterHeight
+
+`func (o *RackType) GetOuterHeight() int32`
+
+GetOuterHeight returns the OuterHeight field if non-nil, zero value otherwise.
+
+### GetOuterHeightOk
+
+`func (o *RackType) GetOuterHeightOk() (*int32, bool)`
+
+GetOuterHeightOk returns a tuple with the OuterHeight field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOuterHeight
+
+`func (o *RackType) SetOuterHeight(v int32)`
+
+SetOuterHeight sets OuterHeight field to given value.
+
+### HasOuterHeight
+
+`func (o *RackType) HasOuterHeight() bool`
+
+HasOuterHeight returns a boolean if a field has been set.
+
+### SetOuterHeightNil
+
+`func (o *RackType) SetOuterHeightNil(b bool)`
+
+ SetOuterHeightNil sets the value for OuterHeight to be an explicit nil
+
+### UnsetOuterHeight
+`func (o *RackType) UnsetOuterHeight()`
+
+UnsetOuterHeight ensures that no value is present for OuterHeight, not even an explicit nil
 ### GetOuterDepth
 
 `func (o *RackType) GetOuterDepth() int32`
@@ -426,20 +451,20 @@ HasOuterDepth returns a boolean if a field has been set.
 UnsetOuterDepth ensures that no value is present for OuterDepth, not even an explicit nil
 ### GetOuterUnit
 
-`func (o *RackType) GetOuterUnit() RackOuterUnit`
+`func (o *RackType) GetOuterUnit() RackTypeOuterUnit`
 
 GetOuterUnit returns the OuterUnit field if non-nil, zero value otherwise.
 
 ### GetOuterUnitOk
 
-`func (o *RackType) GetOuterUnitOk() (*RackOuterUnit, bool)`
+`func (o *RackType) GetOuterUnitOk() (*RackTypeOuterUnit, bool)`
 
 GetOuterUnitOk returns a tuple with the OuterUnit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOuterUnit
 
-`func (o *RackType) SetOuterUnit(v RackOuterUnit)`
+`func (o *RackType) SetOuterUnit(v RackTypeOuterUnit)`
 
 SetOuterUnit sets OuterUnit field to given value.
 
@@ -531,20 +556,20 @@ HasMaxWeight returns a boolean if a field has been set.
 UnsetMaxWeight ensures that no value is present for MaxWeight, not even an explicit nil
 ### GetWeightUnit
 
-`func (o *RackType) GetWeightUnit() DeviceTypeWeightUnit`
+`func (o *RackType) GetWeightUnit() RackTypeWeightUnit`
 
 GetWeightUnit returns the WeightUnit field if non-nil, zero value otherwise.
 
 ### GetWeightUnitOk
 
-`func (o *RackType) GetWeightUnitOk() (*DeviceTypeWeightUnit, bool)`
+`func (o *RackType) GetWeightUnitOk() (*RackTypeWeightUnit, bool)`
 
 GetWeightUnitOk returns a tuple with the WeightUnit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWeightUnit
 
-`func (o *RackType) SetWeightUnit(v DeviceTypeWeightUnit)`
+`func (o *RackType) SetWeightUnit(v RackTypeWeightUnit)`
 
 SetWeightUnit sets WeightUnit field to given value.
 
@@ -599,6 +624,111 @@ HasMountingDepth returns a boolean if a field has been set.
 `func (o *RackType) UnsetMountingDepth()`
 
 UnsetMountingDepth ensures that no value is present for MountingDepth, not even an explicit nil
+### GetCoolingCapability
+
+`func (o *RackType) GetCoolingCapability() RackTypeCoolingCapability`
+
+GetCoolingCapability returns the CoolingCapability field if non-nil, zero value otherwise.
+
+### GetCoolingCapabilityOk
+
+`func (o *RackType) GetCoolingCapabilityOk() (*RackTypeCoolingCapability, bool)`
+
+GetCoolingCapabilityOk returns a tuple with the CoolingCapability field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingCapability
+
+`func (o *RackType) SetCoolingCapability(v RackTypeCoolingCapability)`
+
+SetCoolingCapability sets CoolingCapability field to given value.
+
+### HasCoolingCapability
+
+`func (o *RackType) HasCoolingCapability() bool`
+
+HasCoolingCapability returns a boolean if a field has been set.
+
+### SetCoolingCapabilityNil
+
+`func (o *RackType) SetCoolingCapabilityNil(b bool)`
+
+ SetCoolingCapabilityNil sets the value for CoolingCapability to be an explicit nil
+
+### UnsetCoolingCapability
+`func (o *RackType) UnsetCoolingCapability()`
+
+UnsetCoolingCapability ensures that no value is present for CoolingCapability, not even an explicit nil
+### GetCoolingCapacity
+
+`func (o *RackType) GetCoolingCapacity() float64`
+
+GetCoolingCapacity returns the CoolingCapacity field if non-nil, zero value otherwise.
+
+### GetCoolingCapacityOk
+
+`func (o *RackType) GetCoolingCapacityOk() (*float64, bool)`
+
+GetCoolingCapacityOk returns a tuple with the CoolingCapacity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCoolingCapacity
+
+`func (o *RackType) SetCoolingCapacity(v float64)`
+
+SetCoolingCapacity sets CoolingCapacity field to given value.
+
+### HasCoolingCapacity
+
+`func (o *RackType) HasCoolingCapacity() bool`
+
+HasCoolingCapacity returns a boolean if a field has been set.
+
+### SetCoolingCapacityNil
+
+`func (o *RackType) SetCoolingCapacityNil(b bool)`
+
+ SetCoolingCapacityNil sets the value for CoolingCapacity to be an explicit nil
+
+### UnsetCoolingCapacity
+`func (o *RackType) UnsetCoolingCapacity()`
+
+UnsetCoolingCapacity ensures that no value is present for CoolingCapacity, not even an explicit nil
+### GetOwner
+
+`func (o *RackType) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *RackType) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *RackType) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *RackType) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *RackType) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *RackType) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *RackType) GetComments() string`
@@ -744,6 +874,26 @@ HasLastUpdated returns a boolean if a field has been set.
 `func (o *RackType) UnsetLastUpdated()`
 
 UnsetLastUpdated ensures that no value is present for LastUpdated, not even an explicit nil
+### GetRackCount
+
+`func (o *RackType) GetRackCount() int64`
+
+GetRackCount returns the RackCount field if non-nil, zero value otherwise.
+
+### GetRackCountOk
+
+`func (o *RackType) GetRackCountOk() (*int64, bool)`
+
+GetRackCountOk returns a tuple with the RackCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRackCount
+
+`func (o *RackType) SetRackCount(v int64)`
+
+SetRackCount sets RackCount field to given value.
+
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

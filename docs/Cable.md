@@ -4,20 +4,23 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
-**Type** | Pointer to [**CableType**](CableType.md) |  | [optional] 
+**Type** | Pointer to [**NullableCableTypeValue**](CableTypeValue.md) | * &#x60;cat3&#x60; - CAT3 * &#x60;cat5&#x60; - CAT5 * &#x60;cat5e&#x60; - CAT5e * &#x60;cat6&#x60; - CAT6 * &#x60;cat6a&#x60; - CAT6a * &#x60;cat7&#x60; - CAT7 * &#x60;cat7a&#x60; - CAT7a * &#x60;cat8&#x60; - CAT8 * &#x60;mrj21-trunk&#x60; - MRJ21 Trunk * &#x60;dac-active&#x60; - Direct Attach Copper (Active) * &#x60;dac-passive&#x60; - Direct Attach Copper (Passive) * &#x60;coaxial&#x60; - Coaxial * &#x60;rg-6&#x60; - RG-6 * &#x60;rg-8&#x60; - RG-8 * &#x60;rg-11&#x60; - RG-11 * &#x60;rg-59&#x60; - RG-59 * &#x60;rg-62&#x60; - RG-62 * &#x60;rg-213&#x60; - RG-213 * &#x60;lmr-100&#x60; - LMR-100 * &#x60;lmr-200&#x60; - LMR-200 * &#x60;lmr-400&#x60; - LMR-400 * &#x60;mmf&#x60; - Multimode Fiber * &#x60;mmf-om1&#x60; - Multimode Fiber (OM1) * &#x60;mmf-om2&#x60; - Multimode Fiber (OM2) * &#x60;mmf-om3&#x60; - Multimode Fiber (OM3) * &#x60;mmf-om4&#x60; - Multimode Fiber (OM4) * &#x60;mmf-om5&#x60; - Multimode Fiber (OM5) * &#x60;smf&#x60; - Single-mode Fiber * &#x60;smf-os1&#x60; - Single-mode Fiber (OS1) * &#x60;smf-os2&#x60; - Single-mode Fiber (OS2) * &#x60;aoc&#x60; - Active Optical Cabling (AOC) * &#x60;power&#x60; - Power * &#x60;usb&#x60; - USB | [optional] 
 **ATerminations** | Pointer to [**[]GenericObject**](GenericObject.md) |  | [optional] 
 **BTerminations** | Pointer to [**[]GenericObject**](GenericObject.md) |  | [optional] 
 **Status** | Pointer to [**CableStatus**](CableStatus.md) |  | [optional] 
+**Profile** | Pointer to [**CableProfile**](CableProfile.md) |  | [optional] 
 **Tenant** | Pointer to [**NullableBriefTenant**](BriefTenant.md) |  | [optional] 
+**Bundle** | Pointer to [**NullableBriefCableBundle**](BriefCableBundle.md) |  | [optional] 
 **Label** | Pointer to **string** |  | [optional] 
 **Color** | Pointer to **string** |  | [optional] 
 **Length** | Pointer to **NullableFloat64** |  | [optional] 
 **LengthUnit** | Pointer to [**NullableCableLengthUnit**](CableLengthUnit.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -28,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewCable
 
-`func NewCable(id int32, url string, display string, ) *Cable`
+`func NewCable(id int64, url string, display string, ) *Cable`
 
 NewCable instantiates a new Cable object
 This constructor will assign default values to properties that have it defined,
@@ -45,20 +48,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Cable) GetId() int32`
+`func (o *Cable) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Cable) GetIdOk() (*int32, bool)`
+`func (o *Cable) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Cable) SetId(v int32)`
+`func (o *Cable) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -130,20 +133,20 @@ SetDisplay sets Display field to given value.
 
 ### GetType
 
-`func (o *Cable) GetType() CableType`
+`func (o *Cable) GetType() CableTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *Cable) GetTypeOk() (*CableType, bool)`
+`func (o *Cable) GetTypeOk() (*CableTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *Cable) SetType(v CableType)`
+`func (o *Cable) SetType(v CableTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -153,6 +156,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *Cable) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *Cable) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetATerminations
 
 `func (o *Cable) GetATerminations() []GenericObject`
@@ -228,6 +241,31 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetProfile
+
+`func (o *Cable) GetProfile() CableProfile`
+
+GetProfile returns the Profile field if non-nil, zero value otherwise.
+
+### GetProfileOk
+
+`func (o *Cable) GetProfileOk() (*CableProfile, bool)`
+
+GetProfileOk returns a tuple with the Profile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProfile
+
+`func (o *Cable) SetProfile(v CableProfile)`
+
+SetProfile sets Profile field to given value.
+
+### HasProfile
+
+`func (o *Cable) HasProfile() bool`
+
+HasProfile returns a boolean if a field has been set.
+
 ### GetTenant
 
 `func (o *Cable) GetTenant() BriefTenant`
@@ -263,6 +301,41 @@ HasTenant returns a boolean if a field has been set.
 `func (o *Cable) UnsetTenant()`
 
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
+### GetBundle
+
+`func (o *Cable) GetBundle() BriefCableBundle`
+
+GetBundle returns the Bundle field if non-nil, zero value otherwise.
+
+### GetBundleOk
+
+`func (o *Cable) GetBundleOk() (*BriefCableBundle, bool)`
+
+GetBundleOk returns a tuple with the Bundle field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBundle
+
+`func (o *Cable) SetBundle(v BriefCableBundle)`
+
+SetBundle sets Bundle field to given value.
+
+### HasBundle
+
+`func (o *Cable) HasBundle() bool`
+
+HasBundle returns a boolean if a field has been set.
+
+### SetBundleNil
+
+`func (o *Cable) SetBundleNil(b bool)`
+
+ SetBundleNil sets the value for Bundle to be an explicit nil
+
+### UnsetBundle
+`func (o *Cable) UnsetBundle()`
+
+UnsetBundle ensures that no value is present for Bundle, not even an explicit nil
 ### GetLabel
 
 `func (o *Cable) GetLabel() string`
@@ -408,6 +481,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *Cable) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *Cable) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *Cable) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *Cable) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *Cable) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Cable) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *Cable) GetComments() string`

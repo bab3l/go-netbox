@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **DeviceType** | Pointer to [**NullableBriefDeviceType**](BriefDeviceType.md) |  | [optional] 
 **ModuleType** | Pointer to [**NullableBriefModuleType**](BriefModuleType.md) |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**NullablePowerPortType**](PowerPortType.md) |  | [optional] 
+**Type** | Pointer to [**NullablePowerPortTemplateType**](PowerPortTemplateType.md) |  | [optional] 
 **MaximumDraw** | Pointer to **NullableInt32** | Maximum power draw (watts) | [optional] 
 **AllocatedDraw** | Pointer to **NullableInt32** | Allocated power draw (watts) | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewPowerPortTemplate
 
-`func NewPowerPortTemplate(id int32, url string, display string, name string, ) *PowerPortTemplate`
+`func NewPowerPortTemplate(id int64, url string, display string, name string, ) *PowerPortTemplate`
 
 NewPowerPortTemplate instantiates a new PowerPortTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *PowerPortTemplate) GetId() int32`
+`func (o *PowerPortTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *PowerPortTemplate) GetIdOk() (*int32, bool)`
+`func (o *PowerPortTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *PowerPortTemplate) SetId(v int32)`
+`func (o *PowerPortTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -214,20 +214,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *PowerPortTemplate) GetType() PowerPortType`
+`func (o *PowerPortTemplate) GetType() PowerPortTemplateType`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PowerPortTemplate) GetTypeOk() (*PowerPortType, bool)`
+`func (o *PowerPortTemplate) GetTypeOk() (*PowerPortTemplateType, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PowerPortTemplate) SetType(v PowerPortType)`
+`func (o *PowerPortTemplate) SetType(v PowerPortTemplateType)`
 
 SetType sets Type field to given value.
 

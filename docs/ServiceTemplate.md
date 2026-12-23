@@ -4,14 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
-**Protocol** | Pointer to [**ServiceProtocol**](ServiceProtocol.md) |  | [optional] 
-**Ports** | **[]int32** |  | 
+**PortMappings** | Pointer to **[]string** |  | [optional] 
+**Protocol** | Pointer to [**NullableServiceTemplateProtocol**](ServiceTemplateProtocol.md) |  | [optional] 
+**Ports** | Pointer to **[]int32** | Deprecated; use port_mappings. Reported only for single-protocol services. | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -22,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewServiceTemplate
 
-`func NewServiceTemplate(id int32, url string, display string, name string, ports []int32, ) *ServiceTemplate`
+`func NewServiceTemplate(id int64, url string, display string, name string, ) *ServiceTemplate`
 
 NewServiceTemplate instantiates a new ServiceTemplate object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +41,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *ServiceTemplate) GetId() int32`
+`func (o *ServiceTemplate) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *ServiceTemplate) GetIdOk() (*int32, bool)`
+`func (o *ServiceTemplate) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *ServiceTemplate) SetId(v int32)`
+`func (o *ServiceTemplate) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -142,22 +144,47 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### GetPortMappings
+
+`func (o *ServiceTemplate) GetPortMappings() []string`
+
+GetPortMappings returns the PortMappings field if non-nil, zero value otherwise.
+
+### GetPortMappingsOk
+
+`func (o *ServiceTemplate) GetPortMappingsOk() (*[]string, bool)`
+
+GetPortMappingsOk returns a tuple with the PortMappings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortMappings
+
+`func (o *ServiceTemplate) SetPortMappings(v []string)`
+
+SetPortMappings sets PortMappings field to given value.
+
+### HasPortMappings
+
+`func (o *ServiceTemplate) HasPortMappings() bool`
+
+HasPortMappings returns a boolean if a field has been set.
+
 ### GetProtocol
 
-`func (o *ServiceTemplate) GetProtocol() ServiceProtocol`
+`func (o *ServiceTemplate) GetProtocol() ServiceTemplateProtocol`
 
 GetProtocol returns the Protocol field if non-nil, zero value otherwise.
 
 ### GetProtocolOk
 
-`func (o *ServiceTemplate) GetProtocolOk() (*ServiceProtocol, bool)`
+`func (o *ServiceTemplate) GetProtocolOk() (*ServiceTemplateProtocol, bool)`
 
 GetProtocolOk returns a tuple with the Protocol field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProtocol
 
-`func (o *ServiceTemplate) SetProtocol(v ServiceProtocol)`
+`func (o *ServiceTemplate) SetProtocol(v ServiceTemplateProtocol)`
 
 SetProtocol sets Protocol field to given value.
 
@@ -167,6 +194,16 @@ SetProtocol sets Protocol field to given value.
 
 HasProtocol returns a boolean if a field has been set.
 
+### SetProtocolNil
+
+`func (o *ServiceTemplate) SetProtocolNil(b bool)`
+
+ SetProtocolNil sets the value for Protocol to be an explicit nil
+
+### UnsetProtocol
+`func (o *ServiceTemplate) UnsetProtocol()`
+
+UnsetProtocol ensures that no value is present for Protocol, not even an explicit nil
 ### GetPorts
 
 `func (o *ServiceTemplate) GetPorts() []int32`
@@ -186,7 +223,22 @@ and a boolean to check if the value has been set.
 
 SetPorts sets Ports field to given value.
 
+### HasPorts
 
+`func (o *ServiceTemplate) HasPorts() bool`
+
+HasPorts returns a boolean if a field has been set.
+
+### SetPortsNil
+
+`func (o *ServiceTemplate) SetPortsNil(b bool)`
+
+ SetPortsNil sets the value for Ports to be an explicit nil
+
+### UnsetPorts
+`func (o *ServiceTemplate) UnsetPorts()`
+
+UnsetPorts ensures that no value is present for Ports, not even an explicit nil
 ### GetDescription
 
 `func (o *ServiceTemplate) GetDescription() string`
@@ -212,6 +264,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *ServiceTemplate) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ServiceTemplate) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ServiceTemplate) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ServiceTemplate) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ServiceTemplate) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ServiceTemplate) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *ServiceTemplate) GetComments() string`

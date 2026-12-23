@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**Proposals** | Pointer to [**[]IPSecProposal**](IPSecProposal.md) |  | [optional] 
-**PfsGroup** | Pointer to [**IKEProposalGroup**](IKEProposalGroup.md) |  | [optional] 
+**Proposals** | Pointer to [**[]BriefIPSecProposal**](BriefIPSecProposal.md) |  | [optional] 
+**PfsGroup** | Pointer to [**IPSecPolicyPfsGroup**](IPSecPolicyPfsGroup.md) |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -22,7 +23,7 @@ Name | Type | Description | Notes
 
 ### NewIPSecPolicy
 
-`func NewIPSecPolicy(id int32, url string, display string, name string, ) *IPSecPolicy`
+`func NewIPSecPolicy(id int64, url string, display string, name string, ) *IPSecPolicy`
 
 NewIPSecPolicy instantiates a new IPSecPolicy object
 This constructor will assign default values to properties that have it defined,
@@ -39,20 +40,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *IPSecPolicy) GetId() int32`
+`func (o *IPSecPolicy) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *IPSecPolicy) GetIdOk() (*int32, bool)`
+`func (o *IPSecPolicy) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *IPSecPolicy) SetId(v int32)`
+`func (o *IPSecPolicy) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -169,20 +170,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetProposals
 
-`func (o *IPSecPolicy) GetProposals() []IPSecProposal`
+`func (o *IPSecPolicy) GetProposals() []BriefIPSecProposal`
 
 GetProposals returns the Proposals field if non-nil, zero value otherwise.
 
 ### GetProposalsOk
 
-`func (o *IPSecPolicy) GetProposalsOk() (*[]IPSecProposal, bool)`
+`func (o *IPSecPolicy) GetProposalsOk() (*[]BriefIPSecProposal, bool)`
 
 GetProposalsOk returns a tuple with the Proposals field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProposals
 
-`func (o *IPSecPolicy) SetProposals(v []IPSecProposal)`
+`func (o *IPSecPolicy) SetProposals(v []BriefIPSecProposal)`
 
 SetProposals sets Proposals field to given value.
 
@@ -194,20 +195,20 @@ HasProposals returns a boolean if a field has been set.
 
 ### GetPfsGroup
 
-`func (o *IPSecPolicy) GetPfsGroup() IKEProposalGroup`
+`func (o *IPSecPolicy) GetPfsGroup() IPSecPolicyPfsGroup`
 
 GetPfsGroup returns the PfsGroup field if non-nil, zero value otherwise.
 
 ### GetPfsGroupOk
 
-`func (o *IPSecPolicy) GetPfsGroupOk() (*IKEProposalGroup, bool)`
+`func (o *IPSecPolicy) GetPfsGroupOk() (*IPSecPolicyPfsGroup, bool)`
 
 GetPfsGroupOk returns a tuple with the PfsGroup field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPfsGroup
 
-`func (o *IPSecPolicy) SetPfsGroup(v IKEProposalGroup)`
+`func (o *IPSecPolicy) SetPfsGroup(v IPSecPolicyPfsGroup)`
 
 SetPfsGroup sets PfsGroup field to given value.
 
@@ -217,6 +218,41 @@ SetPfsGroup sets PfsGroup field to given value.
 
 HasPfsGroup returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *IPSecPolicy) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IPSecPolicy) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IPSecPolicy) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IPSecPolicy) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IPSecPolicy) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IPSecPolicy) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IPSecPolicy) GetComments() string`

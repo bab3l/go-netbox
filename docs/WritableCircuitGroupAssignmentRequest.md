@@ -4,16 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Group** | [**BriefCircuitGroupRequest**](BriefCircuitGroupRequest.md) |  | 
-**Circuit** | [**BriefCircuitRequest**](BriefCircuitRequest.md) |  | 
-**Priority** | Pointer to [**BriefCircuitGroupAssignmentSerializerPriorityValue**](BriefCircuitGroupAssignmentSerializerPriorityValue.md) |  | [optional] 
+**Group** | **int64** |  | 
+**MemberType** | **string** |  | 
+**MemberId** | **int64** |  | 
+**Priority** | Pointer to [**NullableCircuitGroupAssignmentPriorityValue**](CircuitGroupAssignmentPriorityValue.md) | * &#x60;primary&#x60; - Primary * &#x60;secondary&#x60; - Secondary * &#x60;tertiary&#x60; - Tertiary * &#x60;inactive&#x60; - Inactive | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
+**CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
 
 ### NewWritableCircuitGroupAssignmentRequest
 
-`func NewWritableCircuitGroupAssignmentRequest(group BriefCircuitGroupRequest, circuit BriefCircuitRequest, ) *WritableCircuitGroupAssignmentRequest`
+`func NewWritableCircuitGroupAssignmentRequest(group int64, memberType string, memberId int64, ) *WritableCircuitGroupAssignmentRequest`
 
 NewWritableCircuitGroupAssignmentRequest instantiates a new WritableCircuitGroupAssignmentRequest object
 This constructor will assign default values to properties that have it defined,
@@ -30,60 +32,80 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetGroup
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetGroup() BriefCircuitGroupRequest`
+`func (o *WritableCircuitGroupAssignmentRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetGroupOk() (*BriefCircuitGroupRequest, bool)`
+`func (o *WritableCircuitGroupAssignmentRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *WritableCircuitGroupAssignmentRequest) SetGroup(v BriefCircuitGroupRequest)`
+`func (o *WritableCircuitGroupAssignmentRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
 
-### GetCircuit
+### GetMemberType
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetCircuit() BriefCircuitRequest`
+`func (o *WritableCircuitGroupAssignmentRequest) GetMemberType() string`
 
-GetCircuit returns the Circuit field if non-nil, zero value otherwise.
+GetMemberType returns the MemberType field if non-nil, zero value otherwise.
 
-### GetCircuitOk
+### GetMemberTypeOk
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetCircuitOk() (*BriefCircuitRequest, bool)`
+`func (o *WritableCircuitGroupAssignmentRequest) GetMemberTypeOk() (*string, bool)`
 
-GetCircuitOk returns a tuple with the Circuit field if it's non-nil, zero value otherwise
+GetMemberTypeOk returns a tuple with the MemberType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCircuit
+### SetMemberType
 
-`func (o *WritableCircuitGroupAssignmentRequest) SetCircuit(v BriefCircuitRequest)`
+`func (o *WritableCircuitGroupAssignmentRequest) SetMemberType(v string)`
 
-SetCircuit sets Circuit field to given value.
+SetMemberType sets MemberType field to given value.
+
+
+### GetMemberId
+
+`func (o *WritableCircuitGroupAssignmentRequest) GetMemberId() int64`
+
+GetMemberId returns the MemberId field if non-nil, zero value otherwise.
+
+### GetMemberIdOk
+
+`func (o *WritableCircuitGroupAssignmentRequest) GetMemberIdOk() (*int64, bool)`
+
+GetMemberIdOk returns a tuple with the MemberId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMemberId
+
+`func (o *WritableCircuitGroupAssignmentRequest) SetMemberId(v int64)`
+
+SetMemberId sets MemberId field to given value.
 
 
 ### GetPriority
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetPriority() BriefCircuitGroupAssignmentSerializerPriorityValue`
+`func (o *WritableCircuitGroupAssignmentRequest) GetPriority() CircuitGroupAssignmentPriorityValue`
 
 GetPriority returns the Priority field if non-nil, zero value otherwise.
 
 ### GetPriorityOk
 
-`func (o *WritableCircuitGroupAssignmentRequest) GetPriorityOk() (*BriefCircuitGroupAssignmentSerializerPriorityValue, bool)`
+`func (o *WritableCircuitGroupAssignmentRequest) GetPriorityOk() (*CircuitGroupAssignmentPriorityValue, bool)`
 
 GetPriorityOk returns a tuple with the Priority field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPriority
 
-`func (o *WritableCircuitGroupAssignmentRequest) SetPriority(v BriefCircuitGroupAssignmentSerializerPriorityValue)`
+`func (o *WritableCircuitGroupAssignmentRequest) SetPriority(v CircuitGroupAssignmentPriorityValue)`
 
 SetPriority sets Priority field to given value.
 
@@ -93,6 +115,16 @@ SetPriority sets Priority field to given value.
 
 HasPriority returns a boolean if a field has been set.
 
+### SetPriorityNil
+
+`func (o *WritableCircuitGroupAssignmentRequest) SetPriorityNil(b bool)`
+
+ SetPriorityNil sets the value for Priority to be an explicit nil
+
+### UnsetPriority
+`func (o *WritableCircuitGroupAssignmentRequest) UnsetPriority()`
+
+UnsetPriority ensures that no value is present for Priority, not even an explicit nil
 ### GetTags
 
 `func (o *WritableCircuitGroupAssignmentRequest) GetTags() []NestedTagRequest`
@@ -117,6 +149,31 @@ SetTags sets Tags field to given value.
 `func (o *WritableCircuitGroupAssignmentRequest) HasTags() bool`
 
 HasTags returns a boolean if a field has been set.
+
+### GetCustomFields
+
+`func (o *WritableCircuitGroupAssignmentRequest) GetCustomFields() map[string]interface{}`
+
+GetCustomFields returns the CustomFields field if non-nil, zero value otherwise.
+
+### GetCustomFieldsOk
+
+`func (o *WritableCircuitGroupAssignmentRequest) GetCustomFieldsOk() (*map[string]interface{}, bool)`
+
+GetCustomFieldsOk returns a tuple with the CustomFields field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCustomFields
+
+`func (o *WritableCircuitGroupAssignmentRequest) SetCustomFields(v map[string]interface{})`
+
+SetCustomFields sets CustomFields field to given value.
+
+### HasCustomFields
+
+`func (o *WritableCircuitGroupAssignmentRequest) HasCustomFields() bool`
+
+HasCustomFields returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**InterfaceRfRoleValue**](InterfaceRfRoleValue.md) |  | [optional] 
-**Label** | Pointer to [**InterfaceRfRoleLabel**](InterfaceRfRoleLabel.md) |  | [optional] 
+**Value** | Pointer to [**InterfaceTemplateRfRoleValue**](InterfaceTemplateRfRoleValue.md) |  | [optional] 
+**Label** | Pointer to [**InterfaceTemplateRfRoleLabel**](InterfaceTemplateRfRoleLabel.md) |  | [optional] 
 
 ## Methods
 
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *InterfaceTemplateRfRole) GetValue() InterfaceRfRoleValue`
+`func (o *InterfaceTemplateRfRole) GetValue() InterfaceTemplateRfRoleValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *InterfaceTemplateRfRole) GetValueOk() (*InterfaceRfRoleValue, bool)`
+`func (o *InterfaceTemplateRfRole) GetValueOk() (*InterfaceTemplateRfRoleValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *InterfaceTemplateRfRole) SetValue(v InterfaceRfRoleValue)`
+`func (o *InterfaceTemplateRfRole) SetValue(v InterfaceTemplateRfRoleValue)`
 
 SetValue sets Value field to given value.
 
@@ -53,20 +53,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetLabel
 
-`func (o *InterfaceTemplateRfRole) GetLabel() InterfaceRfRoleLabel`
+`func (o *InterfaceTemplateRfRole) GetLabel() InterfaceTemplateRfRoleLabel`
 
 GetLabel returns the Label field if non-nil, zero value otherwise.
 
 ### GetLabelOk
 
-`func (o *InterfaceTemplateRfRole) GetLabelOk() (*InterfaceRfRoleLabel, bool)`
+`func (o *InterfaceTemplateRfRole) GetLabelOk() (*InterfaceTemplateRfRoleLabel, bool)`
 
 GetLabelOk returns a tuple with the Label field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLabel
 
-`func (o *InterfaceTemplateRfRole) SetLabel(v InterfaceRfRoleLabel)`
+`func (o *InterfaceTemplateRfRole) SetLabel(v InterfaceTemplateRfRoleLabel)`
 
 SetLabel sets Label field to given value.
 

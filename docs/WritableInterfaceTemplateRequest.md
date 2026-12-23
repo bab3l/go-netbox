@@ -4,24 +4,27 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceType** | Pointer to [**NullableBriefDeviceTypeRequest**](BriefDeviceTypeRequest.md) |  | [optional] 
-**ModuleType** | Pointer to [**NullableBriefModuleTypeRequest**](BriefModuleTypeRequest.md) |  | [optional] 
+**DeviceType** | Pointer to **NullableInt64** |  | [optional] 
+**ModuleType** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | [**InterfaceTypeValue**](InterfaceTypeValue.md) |  | 
+**Type** | [**InterfaceTemplateTypeValue**](InterfaceTemplateTypeValue.md) |  | 
+**Channels** | Pointer to **NullableInt32** | The number of channels into which this interface is channelized | [optional] 
+**ChannelId** | Pointer to **NullableInt32** | The channel on the parent interface to which this subinterface is bound | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
 **MgmtOnly** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
-**Bridge** | Pointer to **NullableInt32** |  | [optional] 
-**PoeMode** | Pointer to [**InterfacePoeModeValue**](InterfacePoeModeValue.md) |  | [optional] 
-**PoeType** | Pointer to [**InterfacePoeTypeValue**](InterfacePoeTypeValue.md) |  | [optional] 
-**RfRole** | Pointer to [**WirelessRole**](WirelessRole.md) |  | [optional] 
+**Parent** | Pointer to **NullableInt64** |  | [optional] 
+**Bridge** | Pointer to **NullableInt64** |  | [optional] 
+**PoeMode** | Pointer to [**NullableInterfaceTemplatePoeModeValue**](InterfaceTemplatePoeModeValue.md) | * &#x60;pd&#x60; - PD * &#x60;pse&#x60; - PSE | [optional] 
+**PoeType** | Pointer to [**NullableInterfaceTemplatePoeTypeValue**](InterfaceTemplatePoeTypeValue.md) | * &#x60;type1-ieee802.3af&#x60; - 802.3af (Type 1) * &#x60;type2-ieee802.3at&#x60; - 802.3at (Type 2) * &#x60;type3-ieee802.3bt&#x60; - 802.3bt (Type 3) * &#x60;type4-ieee802.3bt&#x60; - 802.3bt (Type 4) * &#x60;passive-24v-2pair&#x60; - Passive 24V (2-pair) * &#x60;passive-24v-4pair&#x60; - Passive 24V (4-pair) * &#x60;passive-48v-2pair&#x60; - Passive 48V (2-pair) * &#x60;passive-48v-4pair&#x60; - Passive 48V (4-pair) | [optional] 
+**RfRole** | Pointer to [**NullableInterfaceTemplateRfRoleValue**](InterfaceTemplateRfRoleValue.md) | * &#x60;ap&#x60; - Access point * &#x60;station&#x60; - Station | [optional] 
 
 ## Methods
 
 ### NewWritableInterfaceTemplateRequest
 
-`func NewWritableInterfaceTemplateRequest(name string, type_ InterfaceTypeValue, ) *WritableInterfaceTemplateRequest`
+`func NewWritableInterfaceTemplateRequest(name string, type_ InterfaceTemplateTypeValue, ) *WritableInterfaceTemplateRequest`
 
 NewWritableInterfaceTemplateRequest instantiates a new WritableInterfaceTemplateRequest object
 This constructor will assign default values to properties that have it defined,
@@ -38,20 +41,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeviceType
 
-`func (o *WritableInterfaceTemplateRequest) GetDeviceType() BriefDeviceTypeRequest`
+`func (o *WritableInterfaceTemplateRequest) GetDeviceType() int64`
 
 GetDeviceType returns the DeviceType field if non-nil, zero value otherwise.
 
 ### GetDeviceTypeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetDeviceTypeOk() (*BriefDeviceTypeRequest, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetDeviceTypeOk() (*int64, bool)`
 
 GetDeviceTypeOk returns a tuple with the DeviceType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceType
 
-`func (o *WritableInterfaceTemplateRequest) SetDeviceType(v BriefDeviceTypeRequest)`
+`func (o *WritableInterfaceTemplateRequest) SetDeviceType(v int64)`
 
 SetDeviceType sets DeviceType field to given value.
 
@@ -73,20 +76,20 @@ HasDeviceType returns a boolean if a field has been set.
 UnsetDeviceType ensures that no value is present for DeviceType, not even an explicit nil
 ### GetModuleType
 
-`func (o *WritableInterfaceTemplateRequest) GetModuleType() BriefModuleTypeRequest`
+`func (o *WritableInterfaceTemplateRequest) GetModuleType() int64`
 
 GetModuleType returns the ModuleType field if non-nil, zero value otherwise.
 
 ### GetModuleTypeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetModuleTypeOk() (*BriefModuleTypeRequest, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetModuleTypeOk() (*int64, bool)`
 
 GetModuleTypeOk returns a tuple with the ModuleType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleType
 
-`func (o *WritableInterfaceTemplateRequest) SetModuleType(v BriefModuleTypeRequest)`
+`func (o *WritableInterfaceTemplateRequest) SetModuleType(v int64)`
 
 SetModuleType sets ModuleType field to given value.
 
@@ -153,24 +156,94 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *WritableInterfaceTemplateRequest) GetType() InterfaceTypeValue`
+`func (o *WritableInterfaceTemplateRequest) GetType() InterfaceTemplateTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetTypeOk() (*InterfaceTypeValue, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetTypeOk() (*InterfaceTemplateTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *WritableInterfaceTemplateRequest) SetType(v InterfaceTypeValue)`
+`func (o *WritableInterfaceTemplateRequest) SetType(v InterfaceTemplateTypeValue)`
 
 SetType sets Type field to given value.
 
 
+### GetChannels
+
+`func (o *WritableInterfaceTemplateRequest) GetChannels() int32`
+
+GetChannels returns the Channels field if non-nil, zero value otherwise.
+
+### GetChannelsOk
+
+`func (o *WritableInterfaceTemplateRequest) GetChannelsOk() (*int32, bool)`
+
+GetChannelsOk returns a tuple with the Channels field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannels
+
+`func (o *WritableInterfaceTemplateRequest) SetChannels(v int32)`
+
+SetChannels sets Channels field to given value.
+
+### HasChannels
+
+`func (o *WritableInterfaceTemplateRequest) HasChannels() bool`
+
+HasChannels returns a boolean if a field has been set.
+
+### SetChannelsNil
+
+`func (o *WritableInterfaceTemplateRequest) SetChannelsNil(b bool)`
+
+ SetChannelsNil sets the value for Channels to be an explicit nil
+
+### UnsetChannels
+`func (o *WritableInterfaceTemplateRequest) UnsetChannels()`
+
+UnsetChannels ensures that no value is present for Channels, not even an explicit nil
+### GetChannelId
+
+`func (o *WritableInterfaceTemplateRequest) GetChannelId() int32`
+
+GetChannelId returns the ChannelId field if non-nil, zero value otherwise.
+
+### GetChannelIdOk
+
+`func (o *WritableInterfaceTemplateRequest) GetChannelIdOk() (*int32, bool)`
+
+GetChannelIdOk returns a tuple with the ChannelId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelId
+
+`func (o *WritableInterfaceTemplateRequest) SetChannelId(v int32)`
+
+SetChannelId sets ChannelId field to given value.
+
+### HasChannelId
+
+`func (o *WritableInterfaceTemplateRequest) HasChannelId() bool`
+
+HasChannelId returns a boolean if a field has been set.
+
+### SetChannelIdNil
+
+`func (o *WritableInterfaceTemplateRequest) SetChannelIdNil(b bool)`
+
+ SetChannelIdNil sets the value for ChannelId to be an explicit nil
+
+### UnsetChannelId
+`func (o *WritableInterfaceTemplateRequest) UnsetChannelId()`
+
+UnsetChannelId ensures that no value is present for ChannelId, not even an explicit nil
 ### GetEnabled
 
 `func (o *WritableInterfaceTemplateRequest) GetEnabled() bool`
@@ -246,22 +319,57 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetParent
+
+`func (o *WritableInterfaceTemplateRequest) GetParent() int64`
+
+GetParent returns the Parent field if non-nil, zero value otherwise.
+
+### GetParentOk
+
+`func (o *WritableInterfaceTemplateRequest) GetParentOk() (*int64, bool)`
+
+GetParentOk returns a tuple with the Parent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetParent
+
+`func (o *WritableInterfaceTemplateRequest) SetParent(v int64)`
+
+SetParent sets Parent field to given value.
+
+### HasParent
+
+`func (o *WritableInterfaceTemplateRequest) HasParent() bool`
+
+HasParent returns a boolean if a field has been set.
+
+### SetParentNil
+
+`func (o *WritableInterfaceTemplateRequest) SetParentNil(b bool)`
+
+ SetParentNil sets the value for Parent to be an explicit nil
+
+### UnsetParent
+`func (o *WritableInterfaceTemplateRequest) UnsetParent()`
+
+UnsetParent ensures that no value is present for Parent, not even an explicit nil
 ### GetBridge
 
-`func (o *WritableInterfaceTemplateRequest) GetBridge() int32`
+`func (o *WritableInterfaceTemplateRequest) GetBridge() int64`
 
 GetBridge returns the Bridge field if non-nil, zero value otherwise.
 
 ### GetBridgeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetBridgeOk() (*int32, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetBridgeOk() (*int64, bool)`
 
 GetBridgeOk returns a tuple with the Bridge field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBridge
 
-`func (o *WritableInterfaceTemplateRequest) SetBridge(v int32)`
+`func (o *WritableInterfaceTemplateRequest) SetBridge(v int64)`
 
 SetBridge sets Bridge field to given value.
 
@@ -283,20 +391,20 @@ HasBridge returns a boolean if a field has been set.
 UnsetBridge ensures that no value is present for Bridge, not even an explicit nil
 ### GetPoeMode
 
-`func (o *WritableInterfaceTemplateRequest) GetPoeMode() InterfacePoeModeValue`
+`func (o *WritableInterfaceTemplateRequest) GetPoeMode() InterfaceTemplatePoeModeValue`
 
 GetPoeMode returns the PoeMode field if non-nil, zero value otherwise.
 
 ### GetPoeModeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetPoeModeOk() (*InterfacePoeModeValue, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetPoeModeOk() (*InterfaceTemplatePoeModeValue, bool)`
 
 GetPoeModeOk returns a tuple with the PoeMode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPoeMode
 
-`func (o *WritableInterfaceTemplateRequest) SetPoeMode(v InterfacePoeModeValue)`
+`func (o *WritableInterfaceTemplateRequest) SetPoeMode(v InterfaceTemplatePoeModeValue)`
 
 SetPoeMode sets PoeMode field to given value.
 
@@ -306,22 +414,32 @@ SetPoeMode sets PoeMode field to given value.
 
 HasPoeMode returns a boolean if a field has been set.
 
+### SetPoeModeNil
+
+`func (o *WritableInterfaceTemplateRequest) SetPoeModeNil(b bool)`
+
+ SetPoeModeNil sets the value for PoeMode to be an explicit nil
+
+### UnsetPoeMode
+`func (o *WritableInterfaceTemplateRequest) UnsetPoeMode()`
+
+UnsetPoeMode ensures that no value is present for PoeMode, not even an explicit nil
 ### GetPoeType
 
-`func (o *WritableInterfaceTemplateRequest) GetPoeType() InterfacePoeTypeValue`
+`func (o *WritableInterfaceTemplateRequest) GetPoeType() InterfaceTemplatePoeTypeValue`
 
 GetPoeType returns the PoeType field if non-nil, zero value otherwise.
 
 ### GetPoeTypeOk
 
-`func (o *WritableInterfaceTemplateRequest) GetPoeTypeOk() (*InterfacePoeTypeValue, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetPoeTypeOk() (*InterfaceTemplatePoeTypeValue, bool)`
 
 GetPoeTypeOk returns a tuple with the PoeType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPoeType
 
-`func (o *WritableInterfaceTemplateRequest) SetPoeType(v InterfacePoeTypeValue)`
+`func (o *WritableInterfaceTemplateRequest) SetPoeType(v InterfaceTemplatePoeTypeValue)`
 
 SetPoeType sets PoeType field to given value.
 
@@ -331,22 +449,32 @@ SetPoeType sets PoeType field to given value.
 
 HasPoeType returns a boolean if a field has been set.
 
+### SetPoeTypeNil
+
+`func (o *WritableInterfaceTemplateRequest) SetPoeTypeNil(b bool)`
+
+ SetPoeTypeNil sets the value for PoeType to be an explicit nil
+
+### UnsetPoeType
+`func (o *WritableInterfaceTemplateRequest) UnsetPoeType()`
+
+UnsetPoeType ensures that no value is present for PoeType, not even an explicit nil
 ### GetRfRole
 
-`func (o *WritableInterfaceTemplateRequest) GetRfRole() WirelessRole`
+`func (o *WritableInterfaceTemplateRequest) GetRfRole() InterfaceTemplateRfRoleValue`
 
 GetRfRole returns the RfRole field if non-nil, zero value otherwise.
 
 ### GetRfRoleOk
 
-`func (o *WritableInterfaceTemplateRequest) GetRfRoleOk() (*WirelessRole, bool)`
+`func (o *WritableInterfaceTemplateRequest) GetRfRoleOk() (*InterfaceTemplateRfRoleValue, bool)`
 
 GetRfRoleOk returns a tuple with the RfRole field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRfRole
 
-`func (o *WritableInterfaceTemplateRequest) SetRfRole(v WirelessRole)`
+`func (o *WritableInterfaceTemplateRequest) SetRfRole(v InterfaceTemplateRfRoleValue)`
 
 SetRfRole sets RfRole field to given value.
 
@@ -356,6 +484,16 @@ SetRfRole sets RfRole field to given value.
 
 HasRfRole returns a boolean if a field has been set.
 
+### SetRfRoleNil
+
+`func (o *WritableInterfaceTemplateRequest) SetRfRoleNil(b bool)`
+
+ SetRfRoleNil sets the value for RfRole to be an explicit nil
+
+### UnsetRfRole
+`func (o *WritableInterfaceTemplateRequest) UnsetRfRole()`
+
+UnsetRfRole ensures that no value is present for RfRole, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

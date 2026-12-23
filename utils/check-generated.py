@@ -9,15 +9,21 @@ the client is regenerated from a newer schema:
    missing, and no enum rejects a value it does not know. (The behaviour comes
    from utils/templates/; this catches a template that was lost or not applied.)
 2. No hand-written Go code at the top level: every Go file there is either listed
-   in .openapi-generator/FILES (written by the generator, possibly replaced by a
-   legacy file from patches/) or allowlisted in HAND_WRITTEN below.
-3. Every legacy file in patches/ is excluded from compilation and replaces a
-   generated file.
+   in .openapi-generator/FILES (written by the generator) or allowlisted in
+   HAND_WRITTEN below.
+3. No patches/ directory. go-netbox v0.1.x copied hand-written files over
+   generated ones; v0.7.0 replaced them with schema fixes and template
+   overrides, and none may come back.
+4. Always-sent fields: each field fix-spec.py lists in ALWAYS_SERIALIZE is
+   written by ToMap unconditionally (the model_simple.mustache override).
+5. Debug logging redacts credentials (the client.mustache override).
 
 Usage: check-generated.py [repo-root]   (default: the parent of this directory)
 """
 
+import importlib.util
 import os
+import re
 import sys
 
 # Go files at the top level that are maintained by hand. They must not depend on
@@ -25,7 +31,25 @@ import sys
 HAND_WRITTEN = {
     "netbox_version.go",
     "netbox_version_test.go",
+    "netbox_debug_test.go",
 }
+
+def _snake(name: str) -> str:
+    """The generator's file-name form of a schema name: WritableCustomFieldRequest
+    -> writable_custom_field_request."""
+    return re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "_", name).lower()
+
+
+def _always_serialize(root: str) -> dict:
+    """fix-spec.py's ALWAYS_SERIALIZE, read from the repository being checked."""
+    path = os.path.join(root, "utils", "fix-spec.py")
+    if not os.path.exists(path):
+        return {}
+    spec = importlib.util.spec_from_file_location("fix_spec", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.ALWAYS_SERIALIZE
+
 
 STRICT_REQUIRED = "no value given for required property"
 STRICT_ENUM = "is not a valid"
@@ -69,18 +93,36 @@ def check(root: str) -> list:
     for name in sorted(HAND_WRITTEN & generated):
         problems.append(f"{name}: listed as hand-written but the generator also writes it")
 
-    # Rule 3: legacy patches replace generated files and do not compile on their own.
+    # Rule 3: no hand-written replacements of generated files.
     patches_dir = os.path.join(root, "patches")
-    if os.path.isdir(patches_dir):
-        for name in sorted(os.listdir(patches_dir)):
-            if not name.endswith(".go"):
-                continue
-            with open(os.path.join(patches_dir, name), encoding="utf-8") as f:
-                first = f.readline().strip()
-            if first != "//go:build ignore":
-                problems.append(f"patches/{name}: first line must be //go:build ignore")
-            if name not in generated:
-                problems.append(f"patches/{name}: does not replace a generated file")
+    if os.path.isdir(patches_dir) and any(n.endswith(".go") for n in os.listdir(patches_dir)):
+        problems.append("patches/: hand-written replacements of generated files are not allowed; "
+                        "use utils/fix-spec.py or a template override in utils/templates/")
+
+    # Rule 4: always-sent fields are written by ToMap without a nil check.
+    for schema, fields in _always_serialize(root).items():
+        rel = "model_" + _snake(schema) + ".go"
+        path = os.path.join(root, rel)
+        if not os.path.exists(path):
+            problems.append(f"{rel}: missing, but ALWAYS_SERIALIZE lists {schema}")
+            continue
+        with open(path, encoding="utf-8") as f:
+            lines = f.read().splitlines()
+        for field in fields:
+            assign = f'toSerialize["{field}"] = '
+            hits = [i for i, line in enumerate(lines) if line.strip().startswith(assign)]
+            if not hits or any(lines[i - 1].strip().startswith("if ") for i in hits):
+                problems.append(f'{rel}: ToMap must always write "{field}" (x-go-always-serialize '
+                                "not applied?)")
+
+    # Rule 5: debug dumps go through redactCredentials.
+    client = os.path.join(root, "client.go")
+    if os.path.exists(client):
+        with open(client, encoding="utf-8") as f:
+            src = f.read()
+        if "httputil.DumpRequestOut(request," in src or "redactCredentials(request.Header)" not in src:
+            problems.append("client.go: debug logging dumps requests with credentials "
+                            "(client.mustache override in utils/templates/ not applied?)")
 
     return problems
 

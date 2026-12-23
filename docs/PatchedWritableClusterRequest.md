@@ -5,12 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to [**BriefClusterTypeRequest**](BriefClusterTypeRequest.md) |  | [optional] 
-**Group** | Pointer to [**NullableBriefClusterGroupRequest**](BriefClusterGroupRequest.md) |  | [optional] 
+**Type** | Pointer to **int64** |  | [optional] 
+**Group** | Pointer to **NullableInt64** |  | [optional] 
 **Status** | Pointer to [**ClusterStatusValue**](ClusterStatusValue.md) |  | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**Site** | Pointer to [**NullableBriefSiteRequest**](BriefSiteRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**ScopeType** | Pointer to **NullableString** |  | [optional] 
+**ScopeId** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -61,20 +63,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *PatchedWritableClusterRequest) GetType() BriefClusterTypeRequest`
+`func (o *PatchedWritableClusterRequest) GetType() int64`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PatchedWritableClusterRequest) GetTypeOk() (*BriefClusterTypeRequest, bool)`
+`func (o *PatchedWritableClusterRequest) GetTypeOk() (*int64, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PatchedWritableClusterRequest) SetType(v BriefClusterTypeRequest)`
+`func (o *PatchedWritableClusterRequest) SetType(v int64)`
 
 SetType sets Type field to given value.
 
@@ -86,20 +88,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetGroup
 
-`func (o *PatchedWritableClusterRequest) GetGroup() BriefClusterGroupRequest`
+`func (o *PatchedWritableClusterRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *PatchedWritableClusterRequest) GetGroupOk() (*BriefClusterGroupRequest, bool)`
+`func (o *PatchedWritableClusterRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *PatchedWritableClusterRequest) SetGroup(v BriefClusterGroupRequest)`
+`func (o *PatchedWritableClusterRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
@@ -146,20 +148,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetTenant
 
-`func (o *PatchedWritableClusterRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedWritableClusterRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedWritableClusterRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedWritableClusterRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedWritableClusterRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedWritableClusterRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -179,41 +181,76 @@ HasTenant returns a boolean if a field has been set.
 `func (o *PatchedWritableClusterRequest) UnsetTenant()`
 
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
-### GetSite
+### GetScopeType
 
-`func (o *PatchedWritableClusterRequest) GetSite() BriefSiteRequest`
+`func (o *PatchedWritableClusterRequest) GetScopeType() string`
 
-GetSite returns the Site field if non-nil, zero value otherwise.
+GetScopeType returns the ScopeType field if non-nil, zero value otherwise.
 
-### GetSiteOk
+### GetScopeTypeOk
 
-`func (o *PatchedWritableClusterRequest) GetSiteOk() (*BriefSiteRequest, bool)`
+`func (o *PatchedWritableClusterRequest) GetScopeTypeOk() (*string, bool)`
 
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+GetScopeTypeOk returns a tuple with the ScopeType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSite
+### SetScopeType
 
-`func (o *PatchedWritableClusterRequest) SetSite(v BriefSiteRequest)`
+`func (o *PatchedWritableClusterRequest) SetScopeType(v string)`
 
-SetSite sets Site field to given value.
+SetScopeType sets ScopeType field to given value.
 
-### HasSite
+### HasScopeType
 
-`func (o *PatchedWritableClusterRequest) HasSite() bool`
+`func (o *PatchedWritableClusterRequest) HasScopeType() bool`
 
-HasSite returns a boolean if a field has been set.
+HasScopeType returns a boolean if a field has been set.
 
-### SetSiteNil
+### SetScopeTypeNil
 
-`func (o *PatchedWritableClusterRequest) SetSiteNil(b bool)`
+`func (o *PatchedWritableClusterRequest) SetScopeTypeNil(b bool)`
 
- SetSiteNil sets the value for Site to be an explicit nil
+ SetScopeTypeNil sets the value for ScopeType to be an explicit nil
 
-### UnsetSite
-`func (o *PatchedWritableClusterRequest) UnsetSite()`
+### UnsetScopeType
+`func (o *PatchedWritableClusterRequest) UnsetScopeType()`
 
-UnsetSite ensures that no value is present for Site, not even an explicit nil
+UnsetScopeType ensures that no value is present for ScopeType, not even an explicit nil
+### GetScopeId
+
+`func (o *PatchedWritableClusterRequest) GetScopeId() int64`
+
+GetScopeId returns the ScopeId field if non-nil, zero value otherwise.
+
+### GetScopeIdOk
+
+`func (o *PatchedWritableClusterRequest) GetScopeIdOk() (*int64, bool)`
+
+GetScopeIdOk returns a tuple with the ScopeId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetScopeId
+
+`func (o *PatchedWritableClusterRequest) SetScopeId(v int64)`
+
+SetScopeId sets ScopeId field to given value.
+
+### HasScopeId
+
+`func (o *PatchedWritableClusterRequest) HasScopeId() bool`
+
+HasScopeId returns a boolean if a field has been set.
+
+### SetScopeIdNil
+
+`func (o *PatchedWritableClusterRequest) SetScopeIdNil(b bool)`
+
+ SetScopeIdNil sets the value for ScopeId to be an explicit nil
+
+### UnsetScopeId
+`func (o *PatchedWritableClusterRequest) UnsetScopeId()`
+
+UnsetScopeId ensures that no value is present for ScopeId, not even an explicit nil
 ### GetDescription
 
 `func (o *PatchedWritableClusterRequest) GetDescription() string`
@@ -239,6 +276,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableClusterRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableClusterRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableClusterRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableClusterRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableClusterRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableClusterRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableClusterRequest) GetComments() string`

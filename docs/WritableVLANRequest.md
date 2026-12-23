@@ -4,14 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to [**NullableBriefSiteRequest**](BriefSiteRequest.md) |  | [optional] 
-**Group** | Pointer to [**NullableBriefVLANGroupRequest**](BriefVLANGroupRequest.md) |  | [optional] 
+**Site** | Pointer to **NullableInt64** |  | [optional] 
+**Group** | Pointer to **NullableInt64** |  | [optional] 
 **Vid** | **int32** | Numeric VLAN ID (1-4094) | 
 **Name** | **string** |  | 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
-**Status** | Pointer to [**PatchedWritableVLANRequestStatus**](PatchedWritableVLANRequestStatus.md) |  | [optional] 
-**Role** | Pointer to [**NullableBriefRoleRequest**](BriefRoleRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
+**Status** | Pointer to [**VLANStatusValue**](VLANStatusValue.md) |  | [optional] 
+**Role** | Pointer to **NullableInt64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**QinqRole** | Pointer to [**NullableVLANQinqRoleValue**](VLANQinqRoleValue.md) | Customer/service VLAN designation (for Q-in-Q/IEEE 802.1ad)  * &#x60;svlan&#x60; - Service * &#x60;cvlan&#x60; - Customer | [optional] 
+**QinqSvlan** | Pointer to **NullableInt64** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -37,20 +40,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetSite
 
-`func (o *WritableVLANRequest) GetSite() BriefSiteRequest`
+`func (o *WritableVLANRequest) GetSite() int64`
 
 GetSite returns the Site field if non-nil, zero value otherwise.
 
 ### GetSiteOk
 
-`func (o *WritableVLANRequest) GetSiteOk() (*BriefSiteRequest, bool)`
+`func (o *WritableVLANRequest) GetSiteOk() (*int64, bool)`
 
 GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSite
 
-`func (o *WritableVLANRequest) SetSite(v BriefSiteRequest)`
+`func (o *WritableVLANRequest) SetSite(v int64)`
 
 SetSite sets Site field to given value.
 
@@ -72,20 +75,20 @@ HasSite returns a boolean if a field has been set.
 UnsetSite ensures that no value is present for Site, not even an explicit nil
 ### GetGroup
 
-`func (o *WritableVLANRequest) GetGroup() BriefVLANGroupRequest`
+`func (o *WritableVLANRequest) GetGroup() int64`
 
 GetGroup returns the Group field if non-nil, zero value otherwise.
 
 ### GetGroupOk
 
-`func (o *WritableVLANRequest) GetGroupOk() (*BriefVLANGroupRequest, bool)`
+`func (o *WritableVLANRequest) GetGroupOk() (*int64, bool)`
 
 GetGroupOk returns a tuple with the Group field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGroup
 
-`func (o *WritableVLANRequest) SetGroup(v BriefVLANGroupRequest)`
+`func (o *WritableVLANRequest) SetGroup(v int64)`
 
 SetGroup sets Group field to given value.
 
@@ -147,20 +150,20 @@ SetName sets Name field to given value.
 
 ### GetTenant
 
-`func (o *WritableVLANRequest) GetTenant() BriefTenantRequest`
+`func (o *WritableVLANRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *WritableVLANRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *WritableVLANRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *WritableVLANRequest) SetTenant(v BriefTenantRequest)`
+`func (o *WritableVLANRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -182,20 +185,20 @@ HasTenant returns a boolean if a field has been set.
 UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetStatus
 
-`func (o *WritableVLANRequest) GetStatus() PatchedWritableVLANRequestStatus`
+`func (o *WritableVLANRequest) GetStatus() VLANStatusValue`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *WritableVLANRequest) GetStatusOk() (*PatchedWritableVLANRequestStatus, bool)`
+`func (o *WritableVLANRequest) GetStatusOk() (*VLANStatusValue, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *WritableVLANRequest) SetStatus(v PatchedWritableVLANRequestStatus)`
+`func (o *WritableVLANRequest) SetStatus(v VLANStatusValue)`
 
 SetStatus sets Status field to given value.
 
@@ -207,20 +210,20 @@ HasStatus returns a boolean if a field has been set.
 
 ### GetRole
 
-`func (o *WritableVLANRequest) GetRole() BriefRoleRequest`
+`func (o *WritableVLANRequest) GetRole() int64`
 
 GetRole returns the Role field if non-nil, zero value otherwise.
 
 ### GetRoleOk
 
-`func (o *WritableVLANRequest) GetRoleOk() (*BriefRoleRequest, bool)`
+`func (o *WritableVLANRequest) GetRoleOk() (*int64, bool)`
 
 GetRoleOk returns a tuple with the Role field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRole
 
-`func (o *WritableVLANRequest) SetRole(v BriefRoleRequest)`
+`func (o *WritableVLANRequest) SetRole(v int64)`
 
 SetRole sets Role field to given value.
 
@@ -265,6 +268,111 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetQinqRole
+
+`func (o *WritableVLANRequest) GetQinqRole() VLANQinqRoleValue`
+
+GetQinqRole returns the QinqRole field if non-nil, zero value otherwise.
+
+### GetQinqRoleOk
+
+`func (o *WritableVLANRequest) GetQinqRoleOk() (*VLANQinqRoleValue, bool)`
+
+GetQinqRoleOk returns a tuple with the QinqRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQinqRole
+
+`func (o *WritableVLANRequest) SetQinqRole(v VLANQinqRoleValue)`
+
+SetQinqRole sets QinqRole field to given value.
+
+### HasQinqRole
+
+`func (o *WritableVLANRequest) HasQinqRole() bool`
+
+HasQinqRole returns a boolean if a field has been set.
+
+### SetQinqRoleNil
+
+`func (o *WritableVLANRequest) SetQinqRoleNil(b bool)`
+
+ SetQinqRoleNil sets the value for QinqRole to be an explicit nil
+
+### UnsetQinqRole
+`func (o *WritableVLANRequest) UnsetQinqRole()`
+
+UnsetQinqRole ensures that no value is present for QinqRole, not even an explicit nil
+### GetQinqSvlan
+
+`func (o *WritableVLANRequest) GetQinqSvlan() int64`
+
+GetQinqSvlan returns the QinqSvlan field if non-nil, zero value otherwise.
+
+### GetQinqSvlanOk
+
+`func (o *WritableVLANRequest) GetQinqSvlanOk() (*int64, bool)`
+
+GetQinqSvlanOk returns a tuple with the QinqSvlan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQinqSvlan
+
+`func (o *WritableVLANRequest) SetQinqSvlan(v int64)`
+
+SetQinqSvlan sets QinqSvlan field to given value.
+
+### HasQinqSvlan
+
+`func (o *WritableVLANRequest) HasQinqSvlan() bool`
+
+HasQinqSvlan returns a boolean if a field has been set.
+
+### SetQinqSvlanNil
+
+`func (o *WritableVLANRequest) SetQinqSvlanNil(b bool)`
+
+ SetQinqSvlanNil sets the value for QinqSvlan to be an explicit nil
+
+### UnsetQinqSvlan
+`func (o *WritableVLANRequest) UnsetQinqSvlan()`
+
+UnsetQinqSvlan ensures that no value is present for QinqSvlan, not even an explicit nil
+### GetOwner
+
+`func (o *WritableVLANRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableVLANRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableVLANRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableVLANRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableVLANRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableVLANRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableVLANRequest) GetComments() string`

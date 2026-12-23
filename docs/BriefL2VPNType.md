@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**BriefL2VPNTypeValue**](BriefL2VPNTypeValue.md) |  | [optional] 
+**Value** | Pointer to [**L2VPNTypeValue**](L2VPNTypeValue.md) |  | [optional] 
 **Label** | Pointer to [**BriefL2VPNTypeLabel**](BriefL2VPNTypeLabel.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *BriefL2VPNType) GetValue() BriefL2VPNTypeValue`
+`func (o *BriefL2VPNType) GetValue() L2VPNTypeValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *BriefL2VPNType) GetValueOk() (*BriefL2VPNTypeValue, bool)`
+`func (o *BriefL2VPNType) GetValueOk() (*L2VPNTypeValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *BriefL2VPNType) SetValue(v BriefL2VPNTypeValue)`
+`func (o *BriefL2VPNType) SetValue(v L2VPNTypeValue)`
 
 SetValue sets Value field to given value.
 

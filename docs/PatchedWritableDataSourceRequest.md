@@ -9,9 +9,12 @@ Name | Type | Description | Notes
 **SourceUrl** | Pointer to **string** |  | [optional] 
 **Enabled** | Pointer to **bool** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**SyncInterval** | Pointer to [**NullableDataSourceSyncIntervalValue**](DataSourceSyncIntervalValue.md) | * &#x60;1&#x60; - Minutely * &#x60;60&#x60; - Hourly * &#x60;720&#x60; - 12 hours * &#x60;1440&#x60; - Daily * &#x60;10080&#x60; - Weekly * &#x60;43200&#x60; - 30 days | [optional] 
 **Parameters** | Pointer to **interface{}** |  | [optional] 
-**IgnoreRules** | Pointer to **string** | Patterns (one per line) matching files to ignore when syncing | [optional] 
+**IgnoreRules** | Pointer to **string** | Patterns (one per line) matching files or paths to ignore when syncing | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
+**Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
 ## Methods
@@ -158,6 +161,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetSyncInterval
+
+`func (o *PatchedWritableDataSourceRequest) GetSyncInterval() DataSourceSyncIntervalValue`
+
+GetSyncInterval returns the SyncInterval field if non-nil, zero value otherwise.
+
+### GetSyncIntervalOk
+
+`func (o *PatchedWritableDataSourceRequest) GetSyncIntervalOk() (*DataSourceSyncIntervalValue, bool)`
+
+GetSyncIntervalOk returns a tuple with the SyncInterval field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSyncInterval
+
+`func (o *PatchedWritableDataSourceRequest) SetSyncInterval(v DataSourceSyncIntervalValue)`
+
+SetSyncInterval sets SyncInterval field to given value.
+
+### HasSyncInterval
+
+`func (o *PatchedWritableDataSourceRequest) HasSyncInterval() bool`
+
+HasSyncInterval returns a boolean if a field has been set.
+
+### SetSyncIntervalNil
+
+`func (o *PatchedWritableDataSourceRequest) SetSyncIntervalNil(b bool)`
+
+ SetSyncIntervalNil sets the value for SyncInterval to be an explicit nil
+
+### UnsetSyncInterval
+`func (o *PatchedWritableDataSourceRequest) UnsetSyncInterval()`
+
+UnsetSyncInterval ensures that no value is present for SyncInterval, not even an explicit nil
 ### GetParameters
 
 `func (o *PatchedWritableDataSourceRequest) GetParameters() interface{}`
@@ -218,6 +256,41 @@ SetIgnoreRules sets IgnoreRules field to given value.
 
 HasIgnoreRules returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableDataSourceRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableDataSourceRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableDataSourceRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableDataSourceRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableDataSourceRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableDataSourceRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedWritableDataSourceRequest) GetComments() string`
@@ -242,6 +315,31 @@ SetComments sets Comments field to given value.
 `func (o *PatchedWritableDataSourceRequest) HasComments() bool`
 
 HasComments returns a boolean if a field has been set.
+
+### GetTags
+
+`func (o *PatchedWritableDataSourceRequest) GetTags() []NestedTagRequest`
+
+GetTags returns the Tags field if non-nil, zero value otherwise.
+
+### GetTagsOk
+
+`func (o *PatchedWritableDataSourceRequest) GetTagsOk() (*[]NestedTagRequest, bool)`
+
+GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTags
+
+`func (o *PatchedWritableDataSourceRequest) SetTags(v []NestedTagRequest)`
+
+SetTags sets Tags field to given value.
+
+### HasTags
+
+`func (o *PatchedWritableDataSourceRequest) HasTags() bool`
+
+HasTags returns a boolean if a field has been set.
 
 ### GetCustomFields
 

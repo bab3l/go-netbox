@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** | Full name of the site | 
 **Slug** | **string** |  | 
-**Status** | Pointer to [**LocationStatus**](LocationStatus.md) |  | [optional] 
+**Status** | Pointer to [**SiteStatus**](SiteStatus.md) |  | [optional] 
 **Region** | Pointer to [**NullableBriefRegion**](BriefRegion.md) |  | [optional] 
 **Group** | Pointer to [**NullableBriefSiteGroup**](BriefSiteGroup.md) |  | [optional] 
 **Tenant** | Pointer to [**NullableBriefTenant**](BriefTenant.md) |  | [optional] 
@@ -21,8 +21,9 @@ Name | Type | Description | Notes
 **ShippingAddress** | Pointer to **string** | If different from the physical address | [optional] 
 **Latitude** | Pointer to **NullableFloat64** | GPS coordinate in decimal format (xx.yyyyyy) | [optional] 
 **Longitude** | Pointer to **NullableFloat64** | GPS coordinate in decimal format (xx.yyyyyy) | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
-**Asns** | Pointer to [**[]ASN**](ASN.md) |  | [optional] 
+**Asns** | Pointer to [**[]BriefASN**](BriefASN.md) |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -38,7 +39,7 @@ Name | Type | Description | Notes
 
 ### NewSite
 
-`func NewSite(id int32, url string, display string, name string, slug string, ) *Site`
+`func NewSite(id int64, url string, display string, name string, slug string, ) *Site`
 
 NewSite instantiates a new Site object
 This constructor will assign default values to properties that have it defined,
@@ -55,20 +56,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Site) GetId() int32`
+`func (o *Site) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Site) GetIdOk() (*int32, bool)`
+`func (o *Site) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Site) SetId(v int32)`
+`func (o *Site) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -180,20 +181,20 @@ SetSlug sets Slug field to given value.
 
 ### GetStatus
 
-`func (o *Site) GetStatus() LocationStatus`
+`func (o *Site) GetStatus() SiteStatus`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *Site) GetStatusOk() (*LocationStatus, bool)`
+`func (o *Site) GetStatusOk() (*SiteStatus, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *Site) SetStatus(v LocationStatus)`
+`func (o *Site) SetStatus(v SiteStatus)`
 
 SetStatus sets Status field to given value.
 
@@ -513,6 +514,41 @@ HasLongitude returns a boolean if a field has been set.
 `func (o *Site) UnsetLongitude()`
 
 UnsetLongitude ensures that no value is present for Longitude, not even an explicit nil
+### GetOwner
+
+`func (o *Site) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *Site) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *Site) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *Site) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *Site) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Site) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *Site) GetComments() string`
@@ -540,20 +576,20 @@ HasComments returns a boolean if a field has been set.
 
 ### GetAsns
 
-`func (o *Site) GetAsns() []ASN`
+`func (o *Site) GetAsns() []BriefASN`
 
 GetAsns returns the Asns field if non-nil, zero value otherwise.
 
 ### GetAsnsOk
 
-`func (o *Site) GetAsnsOk() (*[]ASN, bool)`
+`func (o *Site) GetAsnsOk() (*[]BriefASN, bool)`
 
 GetAsnsOk returns a tuple with the Asns field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAsns
 
-`func (o *Site) SetAsns(v []ASN)`
+`func (o *Site) SetAsns(v []BriefASN)`
 
 SetAsns sets Asns field to given value.
 

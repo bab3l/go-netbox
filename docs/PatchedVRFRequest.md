@@ -6,12 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Rd** | Pointer to **NullableString** | Unique route distinguisher (as defined in RFC 4364) | [optional] 
-**Tenant** | Pointer to [**NullableBriefTenantRequest**](BriefTenantRequest.md) |  | [optional] 
+**Tenant** | Pointer to **NullableInt64** |  | [optional] 
 **EnforceUnique** | Pointer to **bool** | Prevent duplicate prefixes/IP addresses within this VRF | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
-**ImportTargets** | Pointer to **[]int32** |  | [optional] 
-**ExportTargets** | Pointer to **[]int32** |  | [optional] 
+**ImportTargets** | Pointer to **[]int64** |  | [optional] 
+**ExportTargets** | Pointer to **[]int64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -96,20 +97,20 @@ HasRd returns a boolean if a field has been set.
 UnsetRd ensures that no value is present for Rd, not even an explicit nil
 ### GetTenant
 
-`func (o *PatchedVRFRequest) GetTenant() BriefTenantRequest`
+`func (o *PatchedVRFRequest) GetTenant() int64`
 
 GetTenant returns the Tenant field if non-nil, zero value otherwise.
 
 ### GetTenantOk
 
-`func (o *PatchedVRFRequest) GetTenantOk() (*BriefTenantRequest, bool)`
+`func (o *PatchedVRFRequest) GetTenantOk() (*int64, bool)`
 
 GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTenant
 
-`func (o *PatchedVRFRequest) SetTenant(v BriefTenantRequest)`
+`func (o *PatchedVRFRequest) SetTenant(v int64)`
 
 SetTenant sets Tenant field to given value.
 
@@ -179,6 +180,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedVRFRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedVRFRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedVRFRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedVRFRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedVRFRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedVRFRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *PatchedVRFRequest) GetComments() string`
@@ -206,20 +242,20 @@ HasComments returns a boolean if a field has been set.
 
 ### GetImportTargets
 
-`func (o *PatchedVRFRequest) GetImportTargets() []int32`
+`func (o *PatchedVRFRequest) GetImportTargets() []int64`
 
 GetImportTargets returns the ImportTargets field if non-nil, zero value otherwise.
 
 ### GetImportTargetsOk
 
-`func (o *PatchedVRFRequest) GetImportTargetsOk() (*[]int32, bool)`
+`func (o *PatchedVRFRequest) GetImportTargetsOk() (*[]int64, bool)`
 
 GetImportTargetsOk returns a tuple with the ImportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImportTargets
 
-`func (o *PatchedVRFRequest) SetImportTargets(v []int32)`
+`func (o *PatchedVRFRequest) SetImportTargets(v []int64)`
 
 SetImportTargets sets ImportTargets field to given value.
 
@@ -231,20 +267,20 @@ HasImportTargets returns a boolean if a field has been set.
 
 ### GetExportTargets
 
-`func (o *PatchedVRFRequest) GetExportTargets() []int32`
+`func (o *PatchedVRFRequest) GetExportTargets() []int64`
 
 GetExportTargets returns the ExportTargets field if non-nil, zero value otherwise.
 
 ### GetExportTargetsOk
 
-`func (o *PatchedVRFRequest) GetExportTargetsOk() (*[]int32, bool)`
+`func (o *PatchedVRFRequest) GetExportTargetsOk() (*[]int64, bool)`
 
 GetExportTargetsOk returns a tuple with the ExportTargets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExportTargets
 
-`func (o *PatchedVRFRequest) SetExportTargets(v []int32)`
+`func (o *PatchedVRFRequest) SetExportTargets(v []int64)`
 
 SetExportTargets sets ExportTargets field to given value.
 

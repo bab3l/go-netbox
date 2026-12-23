@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**Permissions** | Pointer to [**[]ObjectPermission**](ObjectPermission.md) |  | [optional] 
-**UserCount** | Pointer to **int32** |  | [optional] [readonly] 
+**Permissions** | Pointer to [**[]BriefObjectPermission**](BriefObjectPermission.md) |  | [optional] 
+**UserCount** | **int32** |  | [readonly] 
 
 ## Methods
 
 ### NewGroup
 
-`func NewGroup(id int32, url string, display string, name string, ) *Group`
+`func NewGroup(id int64, url string, display string, name string, userCount int32, ) *Group`
 
 NewGroup instantiates a new Group object
 This constructor will assign default values to properties that have it defined,
@@ -34,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Group) GetId() int32`
+`func (o *Group) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Group) GetIdOk() (*int32, bool)`
+`func (o *Group) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Group) SetId(v int32)`
+`func (o *Group) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -164,20 +164,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetPermissions
 
-`func (o *Group) GetPermissions() []ObjectPermission`
+`func (o *Group) GetPermissions() []BriefObjectPermission`
 
 GetPermissions returns the Permissions field if non-nil, zero value otherwise.
 
 ### GetPermissionsOk
 
-`func (o *Group) GetPermissionsOk() (*[]ObjectPermission, bool)`
+`func (o *Group) GetPermissionsOk() (*[]BriefObjectPermission, bool)`
 
 GetPermissionsOk returns a tuple with the Permissions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPermissions
 
-`func (o *Group) SetPermissions(v []ObjectPermission)`
+`func (o *Group) SetPermissions(v []BriefObjectPermission)`
 
 SetPermissions sets Permissions field to given value.
 
@@ -206,11 +206,6 @@ and a boolean to check if the value has been set.
 
 SetUserCount sets UserCount field to given value.
 
-### HasUserCount
-
-`func (o *Group) HasUserCount() bool`
-
-HasUserCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

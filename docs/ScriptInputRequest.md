@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Commit** | **bool** |  | 
 **ScheduleAt** | Pointer to **NullableTime** |  | [optional] 
 **Interval** | Pointer to **NullableInt32** |  | [optional] 
+**Notifications** | Pointer to [**ScriptInputNotificationsValue**](ScriptInputNotificationsValue.md) |  | [optional] 
 
 ## Methods
 
@@ -148,6 +149,31 @@ HasInterval returns a boolean if a field has been set.
 `func (o *ScriptInputRequest) UnsetInterval()`
 
 UnsetInterval ensures that no value is present for Interval, not even an explicit nil
+### GetNotifications
+
+`func (o *ScriptInputRequest) GetNotifications() ScriptInputNotificationsValue`
+
+GetNotifications returns the Notifications field if non-nil, zero value otherwise.
+
+### GetNotificationsOk
+
+`func (o *ScriptInputRequest) GetNotificationsOk() (*ScriptInputNotificationsValue, bool)`
+
+GetNotificationsOk returns a tuple with the Notifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotifications
+
+`func (o *ScriptInputRequest) SetNotifications(v ScriptInputNotificationsValue)`
+
+SetNotifications sets Notifications field to given value.
+
+### HasNotifications
+
+`func (o *ScriptInputRequest) HasNotifications() bool`
+
+HasNotifications returns a boolean if a field has been set.
+
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

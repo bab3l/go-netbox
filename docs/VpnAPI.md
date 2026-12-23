@@ -118,7 +118,7 @@ import (
 )
 
 func main() {
-	iKEPolicyRequest := []openapiclient.IKEPolicyRequest{*openapiclient.NewIKEPolicyRequest("Name_example", openapiclient.IKEPolicy_version_value(1))} // []IKEPolicyRequest | 
+	iKEPolicyRequest := []openapiclient.IKEPolicyRequest{*openapiclient.NewIKEPolicyRequest("Name_example", openapiclient.IKEPolicyVersionValue(1))} // []IKEPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -154,7 +154,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -163,7 +163,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkePoliciesBulkPartialUpdate
 
-> []IKEPolicy VpnIkePoliciesBulkPartialUpdate(ctx).IKEPolicyRequest(iKEPolicyRequest).Execute()
+> []IKEPolicy VpnIkePoliciesBulkPartialUpdate(ctx).PatchedBulkIKEPolicyRequest(patchedBulkIKEPolicyRequest).Execute()
 
 
 
@@ -182,11 +182,11 @@ import (
 )
 
 func main() {
-	iKEPolicyRequest := []openapiclient.IKEPolicyRequest{*openapiclient.NewIKEPolicyRequest("Name_example", openapiclient.IKEPolicy_version_value(1))} // []IKEPolicyRequest | 
+	patchedBulkIKEPolicyRequest := []openapiclient.PatchedBulkIKEPolicyRequest{*openapiclient.NewPatchedBulkIKEPolicyRequest(int64(123))} // []PatchedBulkIKEPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesBulkPartialUpdate(context.Background()).IKEPolicyRequest(iKEPolicyRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesBulkPartialUpdate(context.Background()).PatchedBulkIKEPolicyRequest(patchedBulkIKEPolicyRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkePoliciesBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -207,7 +207,7 @@ Other parameters are passed through a pointer to a apiVpnIkePoliciesBulkPartialU
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iKEPolicyRequest** | [**[]IKEPolicyRequest**](IKEPolicyRequest.md) |  | 
+ **patchedBulkIKEPolicyRequest** | [**[]PatchedBulkIKEPolicyRequest**](PatchedBulkIKEPolicyRequest.md) |  | 
 
 ### Return type
 
@@ -229,7 +229,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkePoliciesBulkUpdate
 
-> []IKEPolicy VpnIkePoliciesBulkUpdate(ctx).IKEPolicyRequest(iKEPolicyRequest).Execute()
+> []IKEPolicy VpnIkePoliciesBulkUpdate(ctx).BulkIKEPolicyRequest(bulkIKEPolicyRequest).Execute()
 
 
 
@@ -248,11 +248,11 @@ import (
 )
 
 func main() {
-	iKEPolicyRequest := []openapiclient.IKEPolicyRequest{*openapiclient.NewIKEPolicyRequest("Name_example", openapiclient.IKEPolicy_version_value(1))} // []IKEPolicyRequest | 
+	bulkIKEPolicyRequest := []openapiclient.BulkIKEPolicyRequest{*openapiclient.NewBulkIKEPolicyRequest(int64(123), "Name_example", openapiclient.IKEPolicyVersionValue(1))} // []BulkIKEPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesBulkUpdate(context.Background()).IKEPolicyRequest(iKEPolicyRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesBulkUpdate(context.Background()).BulkIKEPolicyRequest(bulkIKEPolicyRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkePoliciesBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -273,7 +273,7 @@ Other parameters are passed through a pointer to a apiVpnIkePoliciesBulkUpdateRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iKEPolicyRequest** | [**[]IKEPolicyRequest**](IKEPolicyRequest.md) |  | 
+ **bulkIKEPolicyRequest** | [**[]BulkIKEPolicyRequest**](BulkIKEPolicyRequest.md) |  | 
 
 ### Return type
 
@@ -380,7 +380,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE policy.
+	id := int64(789) // int64 | A unique integer value identifying this IKE policy.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -398,7 +398,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE policy. | 
+**id** | **int64** | A unique integer value identifying this IKE policy. | 
 
 ### Other Parameters
 
@@ -429,7 +429,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkePoliciesList
 
-> PaginatedIKEPolicyList VpnIkePoliciesList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkeProposal(ikeProposal).IkeProposalN(ikeProposalN).IkeProposalId(ikeProposalId).IkeProposalIdN(ikeProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).PresharedKey(presharedKey).PresharedKeyIc(presharedKeyIc).PresharedKeyIe(presharedKeyIe).PresharedKeyIew(presharedKeyIew).PresharedKeyIsw(presharedKeyIsw).PresharedKeyN(presharedKeyN).PresharedKeyNic(presharedKeyNic).PresharedKeyNie(presharedKeyNie).PresharedKeyNiew(presharedKeyNiew).PresharedKeyNisw(presharedKeyNisw).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Version(version).VersionIc(versionIc).VersionIe(versionIe).VersionIew(versionIew).VersionIsw(versionIsw).VersionN(versionN).VersionNic(versionNic).VersionNie(versionNie).VersionNiew(versionNiew).VersionNisw(versionNisw).Execute()
+> PaginatedIKEPolicyList VpnIkePoliciesList(ctx).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkeProposal(ikeProposal).IkeProposalN(ikeProposalN).IkeProposalId(ikeProposalId).IkeProposalIdN(ikeProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIregex(modeIregex).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModeRegex(modeRegex).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).PresharedKey(presharedKey).PresharedKeyIc(presharedKeyIc).PresharedKeyIe(presharedKeyIe).PresharedKeyIew(presharedKeyIew).PresharedKeyIregex(presharedKeyIregex).PresharedKeyIsw(presharedKeyIsw).PresharedKeyN(presharedKeyN).PresharedKeyNic(presharedKeyNic).PresharedKeyNie(presharedKeyNie).PresharedKeyNiew(presharedKeyNiew).PresharedKeyNisw(presharedKeyNisw).PresharedKeyRegex(presharedKeyRegex).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Version(version).VersionIc(versionIc).VersionIe(versionIe).VersionIew(versionIew).VersionIregex(versionIregex).VersionIsw(versionIsw).VersionN(versionN).VersionNic(versionNic).VersionNie(versionNie).VersionNiew(versionNiew).VersionNisw(versionNisw).VersionRegex(versionRegex).Execute()
 
 
 
@@ -449,8 +449,9 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -462,84 +463,109 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ikeProposal := []string{"Inner_example"} // []string |  (optional)
 	ikeProposalN := []string{"Inner_example"} // []string |  (optional)
-	ikeProposalId := []int32{int32(123)} // []int32 |  (optional)
-	ikeProposalIdN := []int32{int32(123)} // []int32 |  (optional)
+	ikeProposalId := []int64{int64(123)} // []int64 |  (optional)
+	ikeProposalIdN := []int64{int64(123)} // []int64 |  (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedN := []time.Time{time.Now()} // []time.Time |  (optional)
 	limit := int32(56) // int32 | Number of results to return per page. (optional)
-	mode := []string{"Inner_example"} // []string |  (optional)
+	mode := []*string{"Inner_example"} // []*string |  (optional)
 	modeEmpty := true // bool |  (optional)
-	modeIc := []string{"Inner_example"} // []string |  (optional)
-	modeIe := []string{"Inner_example"} // []string |  (optional)
-	modeIew := []string{"Inner_example"} // []string |  (optional)
-	modeIsw := []string{"Inner_example"} // []string |  (optional)
-	modeN := []string{"Inner_example"} // []string |  (optional)
-	modeNic := []string{"Inner_example"} // []string |  (optional)
-	modeNie := []string{"Inner_example"} // []string |  (optional)
-	modeNiew := []string{"Inner_example"} // []string |  (optional)
-	modeNisw := []string{"Inner_example"} // []string |  (optional)
+	modeIc := []*string{"Inner_example"} // []*string |  (optional)
+	modeIe := []*string{"Inner_example"} // []*string |  (optional)
+	modeIew := []*string{"Inner_example"} // []*string |  (optional)
+	modeIregex := []*string{"Inner_example"} // []*string |  (optional)
+	modeIsw := []*string{"Inner_example"} // []*string |  (optional)
+	modeN := []*string{"Inner_example"} // []*string |  (optional)
+	modeNic := []*string{"Inner_example"} // []*string |  (optional)
+	modeNie := []*string{"Inner_example"} // []*string |  (optional)
+	modeNiew := []*string{"Inner_example"} // []*string |  (optional)
+	modeNisw := []*string{"Inner_example"} // []*string |  (optional)
+	modeRegex := []*string{"Inner_example"} // []*string |  (optional)
 	modifiedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	name := []string{"Inner_example"} // []string |  (optional)
 	nameEmpty := true // bool |  (optional)
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	presharedKey := "presharedKey_example" // string |  (optional)
 	presharedKeyIc := "presharedKeyIc_example" // string |  (optional)
 	presharedKeyIe := "presharedKeyIe_example" // string |  (optional)
 	presharedKeyIew := "presharedKeyIew_example" // string |  (optional)
+	presharedKeyIregex := "presharedKeyIregex_example" // string |  (optional)
 	presharedKeyIsw := "presharedKeyIsw_example" // string |  (optional)
 	presharedKeyN := "presharedKeyN_example" // string |  (optional)
 	presharedKeyNic := "presharedKeyNic_example" // string |  (optional)
 	presharedKeyNie := "presharedKeyNie_example" // string |  (optional)
 	presharedKeyNiew := "presharedKeyNiew_example" // string |  (optional)
 	presharedKeyNisw := "presharedKeyNisw_example" // string |  (optional)
+	presharedKeyRegex := "presharedKeyRegex_example" // string |  (optional)
 	q := "q_example" // string | Search (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	version := []int32{int32(123)} // []int32 |  (optional)
 	versionIc := []int32{int32(123)} // []int32 |  (optional)
 	versionIe := []int32{int32(123)} // []int32 |  (optional)
 	versionIew := []int32{int32(123)} // []int32 |  (optional)
+	versionIregex := []int32{int32(123)} // []int32 |  (optional)
 	versionIsw := []int32{int32(123)} // []int32 |  (optional)
 	versionN := []int32{int32(123)} // []int32 |  (optional)
 	versionNic := []int32{int32(123)} // []int32 |  (optional)
 	versionNie := []int32{int32(123)} // []int32 |  (optional)
 	versionNiew := []int32{int32(123)} // []int32 |  (optional)
 	versionNisw := []int32{int32(123)} // []int32 |  (optional)
+	versionRegex := []int32{int32(123)} // []int32 |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkeProposal(ikeProposal).IkeProposalN(ikeProposalN).IkeProposalId(ikeProposalId).IkeProposalIdN(ikeProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).PresharedKey(presharedKey).PresharedKeyIc(presharedKeyIc).PresharedKeyIe(presharedKeyIe).PresharedKeyIew(presharedKeyIew).PresharedKeyIsw(presharedKeyIsw).PresharedKeyN(presharedKeyN).PresharedKeyNic(presharedKeyNic).PresharedKeyNie(presharedKeyNie).PresharedKeyNiew(presharedKeyNiew).PresharedKeyNisw(presharedKeyNisw).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Version(version).VersionIc(versionIc).VersionIe(versionIe).VersionIew(versionIew).VersionIsw(versionIsw).VersionN(versionN).VersionNic(versionNic).VersionNie(versionNie).VersionNiew(versionNiew).VersionNisw(versionNisw).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesList(context.Background()).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkeProposal(ikeProposal).IkeProposalN(ikeProposalN).IkeProposalId(ikeProposalId).IkeProposalIdN(ikeProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIregex(modeIregex).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModeRegex(modeRegex).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).PresharedKey(presharedKey).PresharedKeyIc(presharedKeyIc).PresharedKeyIe(presharedKeyIe).PresharedKeyIew(presharedKeyIew).PresharedKeyIregex(presharedKeyIregex).PresharedKeyIsw(presharedKeyIsw).PresharedKeyN(presharedKeyN).PresharedKeyNic(presharedKeyNic).PresharedKeyNie(presharedKeyNie).PresharedKeyNiew(presharedKeyNiew).PresharedKeyNisw(presharedKeyNisw).PresharedKeyRegex(presharedKeyRegex).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Version(version).VersionIc(versionIc).VersionIe(versionIe).VersionIew(versionIew).VersionIregex(versionIregex).VersionIsw(versionIsw).VersionN(versionN).VersionNic(versionNic).VersionNie(versionNie).VersionNiew(versionNiew).VersionNisw(versionNisw).VersionRegex(versionRegex).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkePoliciesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -560,8 +586,9 @@ Other parameters are passed through a pointer to a apiVpnIkePoliciesListRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -573,25 +600,28 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
- **id** | **[]int32** |  | 
+ **descriptionRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ikeProposal** | **[]string** |  | 
  **ikeProposalN** | **[]string** |  | 
- **ikeProposalId** | **[]int32** |  | 
- **ikeProposalIdN** | **[]int32** |  | 
+ **ikeProposalId** | **[]int64** |  | 
+ **ikeProposalIdN** | **[]int64** |  | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -603,50 +633,72 @@ Name | Type | Description  | Notes
  **modeIc** | **[]string** |  | 
  **modeIe** | **[]string** |  | 
  **modeIew** | **[]string** |  | 
+ **modeIregex** | **[]string** |  | 
  **modeIsw** | **[]string** |  | 
  **modeN** | **[]string** |  | 
  **modeNic** | **[]string** |  | 
  **modeNie** | **[]string** |  | 
  **modeNiew** | **[]string** |  | 
  **modeNisw** | **[]string** |  | 
+ **modeRegex** | **[]string** |  | 
  **modifiedByRequest** | **string** |  | 
  **name** | **[]string** |  | 
  **nameEmpty** | **bool** |  | 
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **presharedKey** | **string** |  | 
  **presharedKeyIc** | **string** |  | 
  **presharedKeyIe** | **string** |  | 
  **presharedKeyIew** | **string** |  | 
+ **presharedKeyIregex** | **string** |  | 
  **presharedKeyIsw** | **string** |  | 
  **presharedKeyN** | **string** |  | 
  **presharedKeyNic** | **string** |  | 
  **presharedKeyNie** | **string** |  | 
  **presharedKeyNiew** | **string** |  | 
  **presharedKeyNisw** | **string** |  | 
+ **presharedKeyRegex** | **string** |  | 
  **q** | **string** | Search | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
  **version** | **[]int32** |  | 
  **versionIc** | **[]int32** |  | 
  **versionIe** | **[]int32** |  | 
  **versionIew** | **[]int32** |  | 
+ **versionIregex** | **[]int32** |  | 
  **versionIsw** | **[]int32** |  | 
  **versionN** | **[]int32** |  | 
  **versionNic** | **[]int32** |  | 
  **versionNie** | **[]int32** |  | 
  **versionNiew** | **[]int32** |  | 
  **versionNisw** | **[]int32** |  | 
+ **versionRegex** | **[]int32** |  | 
 
 ### Return type
 
@@ -687,7 +739,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE policy.
+	id := int64(789) // int64 | A unique integer value identifying this IKE policy.
 	patchedWritableIKEPolicyRequest := *openapiclient.NewPatchedWritableIKEPolicyRequest() // PatchedWritableIKEPolicyRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -708,7 +760,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE policy. | 
+**id** | **int64** | A unique integer value identifying this IKE policy. | 
 
 ### Other Parameters
 
@@ -740,7 +792,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkePoliciesRetrieve
 
-> IKEPolicy VpnIkePoliciesRetrieve(ctx, id).Execute()
+> IKEPolicy VpnIkePoliciesRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -759,11 +811,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE policy.
+	id := int64(789) // int64 | A unique integer value identifying this IKE policy.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkePoliciesRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkePoliciesRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -779,7 +834,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE policy. | 
+**id** | **int64** | A unique integer value identifying this IKE policy. | 
 
 ### Other Parameters
 
@@ -789,6 +844,9 @@ Other parameters are passed through a pointer to a apiVpnIkePoliciesRetrieveRequ
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -829,7 +887,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE policy.
+	id := int64(789) // int64 | A unique integer value identifying this IKE policy.
 	writableIKEPolicyRequest := *openapiclient.NewWritableIKEPolicyRequest("Name_example") // WritableIKEPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -850,7 +908,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE policy. | 
+**id** | **int64** | A unique integer value identifying this IKE policy. | 
 
 ### Other Parameters
 
@@ -901,7 +959,7 @@ import (
 )
 
 func main() {
-	iKEProposalRequest := []openapiclient.IKEProposalRequest{*openapiclient.NewIKEProposalRequest("Name_example", openapiclient.IKEProposal_authentication_method_value("preshared-keys"), openapiclient.IKEProposal_encryption_algorithm_value("aes-128-cbc"), openapiclient.IKEProposal_group_value(1))} // []IKEProposalRequest | 
+	iKEProposalRequest := []openapiclient.IKEProposalRequest{*openapiclient.NewIKEProposalRequest("Name_example", openapiclient.IKEProposalAuthenticationMethodValue("preshared-keys"), openapiclient.IKEProposalEncryptionAlgorithmValue("aes-128-cbc"), openapiclient.IKEProposalGroupValue(1))} // []IKEProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -937,7 +995,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -946,7 +1004,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkeProposalsBulkPartialUpdate
 
-> []IKEProposal VpnIkeProposalsBulkPartialUpdate(ctx).IKEProposalRequest(iKEProposalRequest).Execute()
+> []IKEProposal VpnIkeProposalsBulkPartialUpdate(ctx).PatchedBulkIKEProposalRequest(patchedBulkIKEProposalRequest).Execute()
 
 
 
@@ -965,11 +1023,11 @@ import (
 )
 
 func main() {
-	iKEProposalRequest := []openapiclient.IKEProposalRequest{*openapiclient.NewIKEProposalRequest("Name_example", openapiclient.IKEProposal_authentication_method_value("preshared-keys"), openapiclient.IKEProposal_encryption_algorithm_value("aes-128-cbc"), openapiclient.IKEProposal_group_value(1))} // []IKEProposalRequest | 
+	patchedBulkIKEProposalRequest := []openapiclient.PatchedBulkIKEProposalRequest{*openapiclient.NewPatchedBulkIKEProposalRequest(int64(123))} // []PatchedBulkIKEProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsBulkPartialUpdate(context.Background()).IKEProposalRequest(iKEProposalRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsBulkPartialUpdate(context.Background()).PatchedBulkIKEProposalRequest(patchedBulkIKEProposalRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkeProposalsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -990,7 +1048,7 @@ Other parameters are passed through a pointer to a apiVpnIkeProposalsBulkPartial
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iKEProposalRequest** | [**[]IKEProposalRequest**](IKEProposalRequest.md) |  | 
+ **patchedBulkIKEProposalRequest** | [**[]PatchedBulkIKEProposalRequest**](PatchedBulkIKEProposalRequest.md) |  | 
 
 ### Return type
 
@@ -1012,7 +1070,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkeProposalsBulkUpdate
 
-> []IKEProposal VpnIkeProposalsBulkUpdate(ctx).IKEProposalRequest(iKEProposalRequest).Execute()
+> []IKEProposal VpnIkeProposalsBulkUpdate(ctx).BulkIKEProposalRequest(bulkIKEProposalRequest).Execute()
 
 
 
@@ -1031,11 +1089,11 @@ import (
 )
 
 func main() {
-	iKEProposalRequest := []openapiclient.IKEProposalRequest{*openapiclient.NewIKEProposalRequest("Name_example", openapiclient.IKEProposal_authentication_method_value("preshared-keys"), openapiclient.IKEProposal_encryption_algorithm_value("aes-128-cbc"), openapiclient.IKEProposal_group_value(1))} // []IKEProposalRequest | 
+	bulkIKEProposalRequest := []openapiclient.BulkIKEProposalRequest{*openapiclient.NewBulkIKEProposalRequest(int64(123), "Name_example", openapiclient.IKEProposalAuthenticationMethodValue("preshared-keys"), openapiclient.IKEProposalEncryptionAlgorithmValue("aes-128-cbc"), openapiclient.IKEProposalGroupValue(1))} // []BulkIKEProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsBulkUpdate(context.Background()).IKEProposalRequest(iKEProposalRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsBulkUpdate(context.Background()).BulkIKEProposalRequest(bulkIKEProposalRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkeProposalsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1056,7 +1114,7 @@ Other parameters are passed through a pointer to a apiVpnIkeProposalsBulkUpdateR
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iKEProposalRequest** | [**[]IKEProposalRequest**](IKEProposalRequest.md) |  | 
+ **bulkIKEProposalRequest** | [**[]BulkIKEProposalRequest**](BulkIKEProposalRequest.md) |  | 
 
 ### Return type
 
@@ -1097,7 +1155,7 @@ import (
 )
 
 func main() {
-	writableIKEProposalRequest := *openapiclient.NewWritableIKEProposalRequest("Name_example", openapiclient.IKEProposal_authentication_method_value("preshared-keys"), openapiclient.IKEProposal_encryption_algorithm_value("aes-128-cbc"), openapiclient.PatchedWritableIKEProposalRequest_group(1)) // WritableIKEProposalRequest | 
+	writableIKEProposalRequest := *openapiclient.NewWritableIKEProposalRequest("Name_example", openapiclient.IKEProposalAuthenticationMethodValue("preshared-keys"), openapiclient.IKEProposalEncryptionAlgorithmValue("aes-128-cbc"), openapiclient.IKEProposalGroupValue(1)) // WritableIKEProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1163,7 +1221,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IKE proposal.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1181,7 +1239,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE proposal. | 
+**id** | **int64** | A unique integer value identifying this IKE proposal. | 
 
 ### Other Parameters
 
@@ -1212,7 +1270,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkeProposalsList
 
-> PaginatedIKEProposalList VpnIkeProposalsList(ctx).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationMethod(authenticationMethod).AuthenticationMethodEmpty(authenticationMethodEmpty).AuthenticationMethodIc(authenticationMethodIc).AuthenticationMethodIe(authenticationMethodIe).AuthenticationMethodIew(authenticationMethodIew).AuthenticationMethodIsw(authenticationMethodIsw).AuthenticationMethodN(authenticationMethodN).AuthenticationMethodNic(authenticationMethodNic).AuthenticationMethodNie(authenticationMethodNie).AuthenticationMethodNiew(authenticationMethodNiew).AuthenticationMethodNisw(authenticationMethodNisw).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).Group(group).GroupIc(groupIc).GroupIe(groupIe).GroupIew(groupIew).GroupIsw(groupIsw).GroupN(groupN).GroupNic(groupNic).GroupNie(groupNie).GroupNiew(groupNiew).GroupNisw(groupNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).SaLifetime(saLifetime).SaLifetimeEmpty(saLifetimeEmpty).SaLifetimeGt(saLifetimeGt).SaLifetimeGte(saLifetimeGte).SaLifetimeLt(saLifetimeLt).SaLifetimeLte(saLifetimeLte).SaLifetimeN(saLifetimeN).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedIKEProposalList VpnIkeProposalsList(ctx).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIregex(authenticationAlgorithmIregex).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationAlgorithmRegex(authenticationAlgorithmRegex).AuthenticationMethod(authenticationMethod).AuthenticationMethodEmpty(authenticationMethodEmpty).AuthenticationMethodIc(authenticationMethodIc).AuthenticationMethodIe(authenticationMethodIe).AuthenticationMethodIew(authenticationMethodIew).AuthenticationMethodIregex(authenticationMethodIregex).AuthenticationMethodIsw(authenticationMethodIsw).AuthenticationMethodN(authenticationMethodN).AuthenticationMethodNic(authenticationMethodNic).AuthenticationMethodNie(authenticationMethodNie).AuthenticationMethodNiew(authenticationMethodNiew).AuthenticationMethodNisw(authenticationMethodNisw).AuthenticationMethodRegex(authenticationMethodRegex).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIregex(encryptionAlgorithmIregex).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).EncryptionAlgorithmRegex(encryptionAlgorithmRegex).Fields(fields).Group(group).GroupIc(groupIc).GroupIe(groupIe).GroupIew(groupIew).GroupIregex(groupIregex).GroupIsw(groupIsw).GroupN(groupN).GroupNic(groupNic).GroupNie(groupNie).GroupNiew(groupNiew).GroupNisw(groupNisw).GroupRegex(groupRegex).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).SaLifetime(saLifetime).SaLifetimeEmpty(saLifetimeEmpty).SaLifetimeGt(saLifetimeGt).SaLifetimeGte(saLifetimeGte).SaLifetimeLt(saLifetimeLt).SaLifetimeLte(saLifetimeLte).SaLifetimeN(saLifetimeN).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -1232,30 +1290,35 @@ import (
 )
 
 func main() {
-	authenticationAlgorithm := []string{"Inner_example"} // []string |  (optional)
+	authenticationAlgorithm := []*string{"Inner_example"} // []*string |  (optional)
 	authenticationAlgorithmEmpty := true // bool |  (optional)
-	authenticationAlgorithmIc := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIe := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIew := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIsw := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmN := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNic := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNie := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNiew := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNisw := []string{"Inner_example"} // []string |  (optional)
+	authenticationAlgorithmIc := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIe := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIew := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIregex := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIsw := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmN := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNic := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNie := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNiew := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNisw := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmRegex := []*string{"Inner_example"} // []*string |  (optional)
 	authenticationMethod := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodEmpty := true // bool |  (optional)
 	authenticationMethodIc := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodIe := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodIew := []string{"Inner_example"} // []string |  (optional)
+	authenticationMethodIregex := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodIsw := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodN := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodNic := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodNie := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodNiew := []string{"Inner_example"} // []string |  (optional)
 	authenticationMethodNisw := []string{"Inner_example"} // []string |  (optional)
+	authenticationMethodRegex := []string{"Inner_example"} // []string |  (optional)
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -1267,46 +1330,53 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithm := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmEmpty := true // bool |  (optional)
 	encryptionAlgorithmIc := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmIe := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmIew := []string{"Inner_example"} // []string |  (optional)
+	encryptionAlgorithmIregex := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmIsw := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmN := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmNic := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmNie := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmNiew := []string{"Inner_example"} // []string |  (optional)
 	encryptionAlgorithmNisw := []string{"Inner_example"} // []string |  (optional)
+	encryptionAlgorithmRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
 	group := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupIc := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupIe := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupIew := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
+	groupIregex := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupIsw := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupN := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupNic := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupNie := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupNiew := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
 	groupNisw := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	groupRegex := []int32{int32(123)} // []int32 | Diffie-Hellman group ID (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ikePolicy := []string{"Inner_example"} // []string | IKE policy (name) (optional)
 	ikePolicyN := []string{"Inner_example"} // []string | IKE policy (name) (optional)
-	ikePolicyId := []int32{int32(123)} // []int32 | IKE policy (ID) (optional)
-	ikePolicyIdN := []int32{int32(123)} // []int32 | IKE policy (ID) (optional)
+	ikePolicyId := []int64{int64(123)} // []int64 | IKE policy (ID) (optional)
+	ikePolicyIdN := []int64{int64(123)} // []int64 | IKE policy (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -1319,14 +1389,25 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
 	saLifetime := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeEmpty := true // bool |  (optional)
@@ -1335,13 +1416,18 @@ func main() {
 	saLifetimeLt := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeLte := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeN := []int32{int32(123)} // []int32 |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsList(context.Background()).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationMethod(authenticationMethod).AuthenticationMethodEmpty(authenticationMethodEmpty).AuthenticationMethodIc(authenticationMethodIc).AuthenticationMethodIe(authenticationMethodIe).AuthenticationMethodIew(authenticationMethodIew).AuthenticationMethodIsw(authenticationMethodIsw).AuthenticationMethodN(authenticationMethodN).AuthenticationMethodNic(authenticationMethodNic).AuthenticationMethodNie(authenticationMethodNie).AuthenticationMethodNiew(authenticationMethodNiew).AuthenticationMethodNisw(authenticationMethodNisw).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).Group(group).GroupIc(groupIc).GroupIe(groupIe).GroupIew(groupIew).GroupIsw(groupIsw).GroupN(groupN).GroupNic(groupNic).GroupNie(groupNie).GroupNiew(groupNiew).GroupNisw(groupNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).SaLifetime(saLifetime).SaLifetimeEmpty(saLifetimeEmpty).SaLifetimeGt(saLifetimeGt).SaLifetimeGte(saLifetimeGte).SaLifetimeLt(saLifetimeLt).SaLifetimeLte(saLifetimeLte).SaLifetimeN(saLifetimeN).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsList(context.Background()).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIregex(authenticationAlgorithmIregex).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationAlgorithmRegex(authenticationAlgorithmRegex).AuthenticationMethod(authenticationMethod).AuthenticationMethodEmpty(authenticationMethodEmpty).AuthenticationMethodIc(authenticationMethodIc).AuthenticationMethodIe(authenticationMethodIe).AuthenticationMethodIew(authenticationMethodIew).AuthenticationMethodIregex(authenticationMethodIregex).AuthenticationMethodIsw(authenticationMethodIsw).AuthenticationMethodN(authenticationMethodN).AuthenticationMethodNic(authenticationMethodNic).AuthenticationMethodNie(authenticationMethodNie).AuthenticationMethodNiew(authenticationMethodNiew).AuthenticationMethodNisw(authenticationMethodNisw).AuthenticationMethodRegex(authenticationMethodRegex).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIregex(encryptionAlgorithmIregex).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).EncryptionAlgorithmRegex(encryptionAlgorithmRegex).Fields(fields).Group(group).GroupIc(groupIc).GroupIe(groupIe).GroupIew(groupIew).GroupIregex(groupIregex).GroupIsw(groupIsw).GroupN(groupN).GroupNic(groupNic).GroupNie(groupNie).GroupNiew(groupNiew).GroupNisw(groupNisw).GroupRegex(groupRegex).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).SaLifetime(saLifetime).SaLifetimeEmpty(saLifetimeEmpty).SaLifetimeGt(saLifetimeGt).SaLifetimeGte(saLifetimeGte).SaLifetimeLt(saLifetimeLt).SaLifetimeLte(saLifetimeLte).SaLifetimeN(saLifetimeN).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkeProposalsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1367,25 +1453,30 @@ Name | Type | Description  | Notes
  **authenticationAlgorithmIc** | **[]string** |  | 
  **authenticationAlgorithmIe** | **[]string** |  | 
  **authenticationAlgorithmIew** | **[]string** |  | 
+ **authenticationAlgorithmIregex** | **[]string** |  | 
  **authenticationAlgorithmIsw** | **[]string** |  | 
  **authenticationAlgorithmN** | **[]string** |  | 
  **authenticationAlgorithmNic** | **[]string** |  | 
  **authenticationAlgorithmNie** | **[]string** |  | 
  **authenticationAlgorithmNiew** | **[]string** |  | 
  **authenticationAlgorithmNisw** | **[]string** |  | 
+ **authenticationAlgorithmRegex** | **[]string** |  | 
  **authenticationMethod** | **[]string** |  | 
  **authenticationMethodEmpty** | **bool** |  | 
  **authenticationMethodIc** | **[]string** |  | 
  **authenticationMethodIe** | **[]string** |  | 
  **authenticationMethodIew** | **[]string** |  | 
+ **authenticationMethodIregex** | **[]string** |  | 
  **authenticationMethodIsw** | **[]string** |  | 
  **authenticationMethodN** | **[]string** |  | 
  **authenticationMethodNic** | **[]string** |  | 
  **authenticationMethodNie** | **[]string** |  | 
  **authenticationMethodNiew** | **[]string** |  | 
  **authenticationMethodNisw** | **[]string** |  | 
+ **authenticationMethodRegex** | **[]string** |  | 
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -1397,46 +1488,53 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
+ **descriptionRegex** | **[]string** |  | 
  **encryptionAlgorithm** | **[]string** |  | 
  **encryptionAlgorithmEmpty** | **bool** |  | 
  **encryptionAlgorithmIc** | **[]string** |  | 
  **encryptionAlgorithmIe** | **[]string** |  | 
  **encryptionAlgorithmIew** | **[]string** |  | 
+ **encryptionAlgorithmIregex** | **[]string** |  | 
  **encryptionAlgorithmIsw** | **[]string** |  | 
  **encryptionAlgorithmN** | **[]string** |  | 
  **encryptionAlgorithmNic** | **[]string** |  | 
  **encryptionAlgorithmNie** | **[]string** |  | 
  **encryptionAlgorithmNiew** | **[]string** |  | 
  **encryptionAlgorithmNisw** | **[]string** |  | 
+ **encryptionAlgorithmRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
  **group** | **[]int32** | Diffie-Hellman group ID | 
  **groupIc** | **[]int32** | Diffie-Hellman group ID | 
  **groupIe** | **[]int32** | Diffie-Hellman group ID | 
  **groupIew** | **[]int32** | Diffie-Hellman group ID | 
+ **groupIregex** | **[]int32** | Diffie-Hellman group ID | 
  **groupIsw** | **[]int32** | Diffie-Hellman group ID | 
  **groupN** | **[]int32** | Diffie-Hellman group ID | 
  **groupNic** | **[]int32** | Diffie-Hellman group ID | 
  **groupNie** | **[]int32** | Diffie-Hellman group ID | 
  **groupNiew** | **[]int32** | Diffie-Hellman group ID | 
  **groupNisw** | **[]int32** | Diffie-Hellman group ID | 
- **id** | **[]int32** |  | 
+ **groupRegex** | **[]int32** | Diffie-Hellman group ID | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ikePolicy** | **[]string** | IKE policy (name) | 
  **ikePolicyN** | **[]string** | IKE policy (name) | 
- **ikePolicyId** | **[]int32** | IKE policy (ID) | 
- **ikePolicyIdN** | **[]int32** | IKE policy (ID) | 
+ **ikePolicyId** | **[]int64** | IKE policy (ID) | 
+ **ikePolicyIdN** | **[]int64** | IKE policy (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -1449,14 +1547,25 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
  **saLifetime** | **[]int32** |  | 
  **saLifetimeEmpty** | **bool** |  | 
@@ -1465,8 +1574,13 @@ Name | Type | Description  | Notes
  **saLifetimeLt** | **[]int32** |  | 
  **saLifetimeLte** | **[]int32** |  | 
  **saLifetimeN** | **[]int32** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -1508,7 +1622,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IKE proposal.
 	patchedWritableIKEProposalRequest := *openapiclient.NewPatchedWritableIKEProposalRequest() // PatchedWritableIKEProposalRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1529,7 +1643,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE proposal. | 
+**id** | **int64** | A unique integer value identifying this IKE proposal. | 
 
 ### Other Parameters
 
@@ -1561,7 +1675,7 @@ Name | Type | Description  | Notes
 
 ## VpnIkeProposalsRetrieve
 
-> IKEProposal VpnIkeProposalsRetrieve(ctx, id).Execute()
+> IKEProposal VpnIkeProposalsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -1580,11 +1694,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IKE proposal.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIkeProposalsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIkeProposalsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1600,7 +1717,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE proposal. | 
+**id** | **int64** | A unique integer value identifying this IKE proposal. | 
 
 ### Other Parameters
 
@@ -1610,6 +1727,9 @@ Other parameters are passed through a pointer to a apiVpnIkeProposalsRetrieveReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -1650,8 +1770,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IKE proposal.
-	writableIKEProposalRequest := *openapiclient.NewWritableIKEProposalRequest("Name_example", openapiclient.IKEProposal_authentication_method_value("preshared-keys"), openapiclient.IKEProposal_encryption_algorithm_value("aes-128-cbc"), openapiclient.PatchedWritableIKEProposalRequest_group(1)) // WritableIKEProposalRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this IKE proposal.
+	writableIKEProposalRequest := *openapiclient.NewWritableIKEProposalRequest("Name_example", openapiclient.IKEProposalAuthenticationMethodValue("preshared-keys"), openapiclient.IKEProposalEncryptionAlgorithmValue("aes-128-cbc"), openapiclient.IKEProposalGroupValue(1)) // WritableIKEProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1671,7 +1791,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IKE proposal. | 
+**id** | **int64** | A unique integer value identifying this IKE proposal. | 
 
 ### Other Parameters
 
@@ -1758,7 +1878,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1767,7 +1887,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecPoliciesBulkPartialUpdate
 
-> []IPSecPolicy VpnIpsecPoliciesBulkPartialUpdate(ctx).IPSecPolicyRequest(iPSecPolicyRequest).Execute()
+> []IPSecPolicy VpnIpsecPoliciesBulkPartialUpdate(ctx).PatchedBulkIPSecPolicyRequest(patchedBulkIPSecPolicyRequest).Execute()
 
 
 
@@ -1786,11 +1906,11 @@ import (
 )
 
 func main() {
-	iPSecPolicyRequest := []openapiclient.IPSecPolicyRequest{*openapiclient.NewIPSecPolicyRequest("Name_example")} // []IPSecPolicyRequest | 
+	patchedBulkIPSecPolicyRequest := []openapiclient.PatchedBulkIPSecPolicyRequest{*openapiclient.NewPatchedBulkIPSecPolicyRequest(int64(123))} // []PatchedBulkIPSecPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesBulkPartialUpdate(context.Background()).IPSecPolicyRequest(iPSecPolicyRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesBulkPartialUpdate(context.Background()).PatchedBulkIPSecPolicyRequest(patchedBulkIPSecPolicyRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecPoliciesBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1811,7 +1931,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecPoliciesBulkPartia
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecPolicyRequest** | [**[]IPSecPolicyRequest**](IPSecPolicyRequest.md) |  | 
+ **patchedBulkIPSecPolicyRequest** | [**[]PatchedBulkIPSecPolicyRequest**](PatchedBulkIPSecPolicyRequest.md) |  | 
 
 ### Return type
 
@@ -1833,7 +1953,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecPoliciesBulkUpdate
 
-> []IPSecPolicy VpnIpsecPoliciesBulkUpdate(ctx).IPSecPolicyRequest(iPSecPolicyRequest).Execute()
+> []IPSecPolicy VpnIpsecPoliciesBulkUpdate(ctx).BulkIPSecPolicyRequest(bulkIPSecPolicyRequest).Execute()
 
 
 
@@ -1852,11 +1972,11 @@ import (
 )
 
 func main() {
-	iPSecPolicyRequest := []openapiclient.IPSecPolicyRequest{*openapiclient.NewIPSecPolicyRequest("Name_example")} // []IPSecPolicyRequest | 
+	bulkIPSecPolicyRequest := []openapiclient.BulkIPSecPolicyRequest{*openapiclient.NewBulkIPSecPolicyRequest(int64(123), "Name_example")} // []BulkIPSecPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesBulkUpdate(context.Background()).IPSecPolicyRequest(iPSecPolicyRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesBulkUpdate(context.Background()).BulkIPSecPolicyRequest(bulkIPSecPolicyRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecPoliciesBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1877,7 +1997,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecPoliciesBulkUpdate
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecPolicyRequest** | [**[]IPSecPolicyRequest**](IPSecPolicyRequest.md) |  | 
+ **bulkIPSecPolicyRequest** | [**[]BulkIPSecPolicyRequest**](BulkIPSecPolicyRequest.md) |  | 
 
 ### Return type
 
@@ -1984,7 +2104,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec policy.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec policy.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2002,7 +2122,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec policy. | 
+**id** | **int64** | A unique integer value identifying this IPSec policy. | 
 
 ### Other Parameters
 
@@ -2033,7 +2153,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecPoliciesList
 
-> PaginatedIPSecPolicyList VpnIpsecPoliciesList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProposal(ipsecProposal).IpsecProposalN(ipsecProposalN).IpsecProposalId(ipsecProposalId).IpsecProposalIdN(ipsecProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).PfsGroup(pfsGroup).PfsGroupIc(pfsGroupIc).PfsGroupIe(pfsGroupIe).PfsGroupIew(pfsGroupIew).PfsGroupIsw(pfsGroupIsw).PfsGroupN(pfsGroupN).PfsGroupNic(pfsGroupNic).PfsGroupNie(pfsGroupNie).PfsGroupNiew(pfsGroupNiew).PfsGroupNisw(pfsGroupNisw).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedIPSecPolicyList VpnIpsecPoliciesList(ctx).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProposal(ipsecProposal).IpsecProposalN(ipsecProposalN).IpsecProposalId(ipsecProposalId).IpsecProposalIdN(ipsecProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).PfsGroup(pfsGroup).PfsGroupIc(pfsGroupIc).PfsGroupIe(pfsGroupIe).PfsGroupIew(pfsGroupIew).PfsGroupIregex(pfsGroupIregex).PfsGroupIsw(pfsGroupIsw).PfsGroupN(pfsGroupN).PfsGroupNic(pfsGroupNic).PfsGroupNie(pfsGroupNie).PfsGroupNiew(pfsGroupNiew).PfsGroupNisw(pfsGroupNisw).PfsGroupRegex(pfsGroupRegex).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -2053,8 +2173,9 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -2066,25 +2187,28 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ipsecProposal := []string{"Inner_example"} // []string |  (optional)
 	ipsecProposalN := []string{"Inner_example"} // []string |  (optional)
-	ipsecProposalId := []int32{int32(123)} // []int32 |  (optional)
-	ipsecProposalIdN := []int32{int32(123)} // []int32 |  (optional)
+	ipsecProposalId := []int64{int64(123)} // []int64 |  (optional)
+	ipsecProposalIdN := []int64{int64(123)} // []int64 |  (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -2097,32 +2221,50 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	pfsGroup := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupIc := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupIe := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupIew := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
+	pfsGroupIregex := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupIsw := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupN := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupNic := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupNie := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupNiew := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	pfsGroupNisw := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
+	pfsGroupRegex := []*int32{int32(123)} // []*int32 | Diffie-Hellman group for Perfect Forward Secrecy (optional)
 	q := "q_example" // string | Search (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProposal(ipsecProposal).IpsecProposalN(ipsecProposalN).IpsecProposalId(ipsecProposalId).IpsecProposalIdN(ipsecProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).PfsGroup(pfsGroup).PfsGroupIc(pfsGroupIc).PfsGroupIe(pfsGroupIe).PfsGroupIew(pfsGroupIew).PfsGroupIsw(pfsGroupIsw).PfsGroupN(pfsGroupN).PfsGroupNic(pfsGroupNic).PfsGroupNie(pfsGroupNie).PfsGroupNiew(pfsGroupNiew).PfsGroupNisw(pfsGroupNisw).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesList(context.Background()).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProposal(ipsecProposal).IpsecProposalN(ipsecProposalN).IpsecProposalId(ipsecProposalId).IpsecProposalIdN(ipsecProposalIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).PfsGroup(pfsGroup).PfsGroupIc(pfsGroupIc).PfsGroupIe(pfsGroupIe).PfsGroupIew(pfsGroupIew).PfsGroupIregex(pfsGroupIregex).PfsGroupIsw(pfsGroupIsw).PfsGroupN(pfsGroupN).PfsGroupNic(pfsGroupNic).PfsGroupNie(pfsGroupNie).PfsGroupNiew(pfsGroupNiew).PfsGroupNisw(pfsGroupNisw).PfsGroupRegex(pfsGroupRegex).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecPoliciesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2143,8 +2285,9 @@ Other parameters are passed through a pointer to a apiVpnIpsecPoliciesListReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -2156,25 +2299,28 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
- **id** | **[]int32** |  | 
+ **descriptionRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ipsecProposal** | **[]string** |  | 
  **ipsecProposalN** | **[]string** |  | 
- **ipsecProposalId** | **[]int32** |  | 
- **ipsecProposalIdN** | **[]int32** |  | 
+ **ipsecProposalId** | **[]int64** |  | 
+ **ipsecProposalIdN** | **[]int64** |  | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -2187,27 +2333,45 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **pfsGroup** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupIc** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupIe** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupIew** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
+ **pfsGroupIregex** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupIsw** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupN** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupNic** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupNie** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupNiew** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **pfsGroupNisw** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
+ **pfsGroupRegex** | **[]int32** | Diffie-Hellman group for Perfect Forward Secrecy | 
  **q** | **string** | Search | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -2249,7 +2413,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec policy.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec policy.
 	patchedWritableIPSecPolicyRequest := *openapiclient.NewPatchedWritableIPSecPolicyRequest() // PatchedWritableIPSecPolicyRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2270,7 +2434,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec policy. | 
+**id** | **int64** | A unique integer value identifying this IPSec policy. | 
 
 ### Other Parameters
 
@@ -2302,7 +2466,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecPoliciesRetrieve
 
-> IPSecPolicy VpnIpsecPoliciesRetrieve(ctx, id).Execute()
+> IPSecPolicy VpnIpsecPoliciesRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -2321,11 +2485,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec policy.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec policy.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecPoliciesRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecPoliciesRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2341,7 +2508,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec policy. | 
+**id** | **int64** | A unique integer value identifying this IPSec policy. | 
 
 ### Other Parameters
 
@@ -2351,6 +2518,9 @@ Other parameters are passed through a pointer to a apiVpnIpsecPoliciesRetrieveRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -2391,7 +2561,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec policy.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec policy.
 	writableIPSecPolicyRequest := *openapiclient.NewWritableIPSecPolicyRequest("Name_example") // WritableIPSecPolicyRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2412,7 +2582,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec policy. | 
+**id** | **int64** | A unique integer value identifying this IPSec policy. | 
 
 ### Other Parameters
 
@@ -2463,7 +2633,7 @@ import (
 )
 
 func main() {
-	iPSecProfileRequest := []openapiclient.IPSecProfileRequest{*openapiclient.NewIPSecProfileRequest("Name_example", openapiclient.IPSecProfile_mode_value("esp"), *openapiclient.NewBriefIKEPolicyRequest("Name_example"), *openapiclient.NewBriefIPSecPolicyRequest("Name_example"))} // []IPSecProfileRequest | 
+	iPSecProfileRequest := []openapiclient.IPSecProfileRequest{*openapiclient.NewIPSecProfileRequest("Name_example", openapiclient.IPSecProfileModeValue("esp"), int64(123), int64(123))} // []IPSecProfileRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2499,7 +2669,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -2508,7 +2678,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProfilesBulkPartialUpdate
 
-> []IPSecProfile VpnIpsecProfilesBulkPartialUpdate(ctx).IPSecProfileRequest(iPSecProfileRequest).Execute()
+> []IPSecProfile VpnIpsecProfilesBulkPartialUpdate(ctx).PatchedBulkIPSecProfileRequest(patchedBulkIPSecProfileRequest).Execute()
 
 
 
@@ -2527,11 +2697,11 @@ import (
 )
 
 func main() {
-	iPSecProfileRequest := []openapiclient.IPSecProfileRequest{*openapiclient.NewIPSecProfileRequest("Name_example", openapiclient.IPSecProfile_mode_value("esp"), *openapiclient.NewBriefIKEPolicyRequest("Name_example"), *openapiclient.NewBriefIPSecPolicyRequest("Name_example"))} // []IPSecProfileRequest | 
+	patchedBulkIPSecProfileRequest := []openapiclient.PatchedBulkIPSecProfileRequest{*openapiclient.NewPatchedBulkIPSecProfileRequest(int64(123))} // []PatchedBulkIPSecProfileRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesBulkPartialUpdate(context.Background()).IPSecProfileRequest(iPSecProfileRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesBulkPartialUpdate(context.Background()).PatchedBulkIPSecProfileRequest(patchedBulkIPSecProfileRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProfilesBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2552,7 +2722,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecProfilesBulkPartia
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecProfileRequest** | [**[]IPSecProfileRequest**](IPSecProfileRequest.md) |  | 
+ **patchedBulkIPSecProfileRequest** | [**[]PatchedBulkIPSecProfileRequest**](PatchedBulkIPSecProfileRequest.md) |  | 
 
 ### Return type
 
@@ -2574,7 +2744,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProfilesBulkUpdate
 
-> []IPSecProfile VpnIpsecProfilesBulkUpdate(ctx).IPSecProfileRequest(iPSecProfileRequest).Execute()
+> []IPSecProfile VpnIpsecProfilesBulkUpdate(ctx).BulkIPSecProfileRequest(bulkIPSecProfileRequest).Execute()
 
 
 
@@ -2593,11 +2763,11 @@ import (
 )
 
 func main() {
-	iPSecProfileRequest := []openapiclient.IPSecProfileRequest{*openapiclient.NewIPSecProfileRequest("Name_example", openapiclient.IPSecProfile_mode_value("esp"), *openapiclient.NewBriefIKEPolicyRequest("Name_example"), *openapiclient.NewBriefIPSecPolicyRequest("Name_example"))} // []IPSecProfileRequest | 
+	bulkIPSecProfileRequest := []openapiclient.BulkIPSecProfileRequest{*openapiclient.NewBulkIPSecProfileRequest(int64(123), "Name_example", openapiclient.IPSecProfileModeValue("esp"), int64(123), int64(123))} // []BulkIPSecProfileRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesBulkUpdate(context.Background()).IPSecProfileRequest(iPSecProfileRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesBulkUpdate(context.Background()).BulkIPSecProfileRequest(bulkIPSecProfileRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProfilesBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2618,7 +2788,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecProfilesBulkUpdate
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecProfileRequest** | [**[]IPSecProfileRequest**](IPSecProfileRequest.md) |  | 
+ **bulkIPSecProfileRequest** | [**[]BulkIPSecProfileRequest**](BulkIPSecProfileRequest.md) |  | 
 
 ### Return type
 
@@ -2659,7 +2829,7 @@ import (
 )
 
 func main() {
-	writableIPSecProfileRequest := *openapiclient.NewWritableIPSecProfileRequest("Name_example", openapiclient.IPSecProfile_mode_value("esp"), *openapiclient.NewBriefIKEPolicyRequest("Name_example"), *openapiclient.NewBriefIPSecPolicyRequest("Name_example")) // WritableIPSecProfileRequest | 
+	writableIPSecProfileRequest := *openapiclient.NewWritableIPSecProfileRequest("Name_example", openapiclient.IPSecProfileModeValue("esp"), int64(123), int64(123)) // WritableIPSecProfileRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2725,7 +2895,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec profile.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec profile.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2743,7 +2913,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec profile. | 
+**id** | **int64** | A unique integer value identifying this IPSec profile. | 
 
 ### Other Parameters
 
@@ -2774,7 +2944,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProfilesList
 
-> PaginatedIPSecProfileList VpnIpsecProfilesList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedIPSecProfileList VpnIpsecProfilesList(ctx).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIregex(modeIregex).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModeRegex(modeRegex).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -2794,8 +2964,9 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -2807,29 +2978,32 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ikePolicy := []string{"Inner_example"} // []string | IKE policy (name) (optional)
 	ikePolicyN := []string{"Inner_example"} // []string | IKE policy (name) (optional)
-	ikePolicyId := []int32{int32(123)} // []int32 | IKE policy (ID) (optional)
-	ikePolicyIdN := []int32{int32(123)} // []int32 | IKE policy (ID) (optional)
+	ikePolicyId := []int64{int64(123)} // []int64 | IKE policy (ID) (optional)
+	ikePolicyIdN := []int64{int64(123)} // []int64 | IKE policy (ID) (optional)
 	ipsecPolicy := []string{"Inner_example"} // []string | IPSec policy (name) (optional)
 	ipsecPolicyN := []string{"Inner_example"} // []string | IPSec policy (name) (optional)
-	ipsecPolicyId := []int32{int32(123)} // []int32 | IPSec policy (ID) (optional)
-	ipsecPolicyIdN := []int32{int32(123)} // []int32 | IPSec policy (ID) (optional)
+	ipsecPolicyId := []int64{int64(123)} // []int64 | IPSec policy (ID) (optional)
+	ipsecPolicyIdN := []int64{int64(123)} // []int64 | IPSec policy (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -2841,34 +3015,52 @@ func main() {
 	modeIc := []string{"Inner_example"} // []string |  (optional)
 	modeIe := []string{"Inner_example"} // []string |  (optional)
 	modeIew := []string{"Inner_example"} // []string |  (optional)
+	modeIregex := []string{"Inner_example"} // []string |  (optional)
 	modeIsw := []string{"Inner_example"} // []string |  (optional)
 	modeN := []string{"Inner_example"} // []string |  (optional)
 	modeNic := []string{"Inner_example"} // []string |  (optional)
 	modeNie := []string{"Inner_example"} // []string |  (optional)
 	modeNiew := []string{"Inner_example"} // []string |  (optional)
 	modeNisw := []string{"Inner_example"} // []string |  (optional)
+	modeRegex := []string{"Inner_example"} // []string |  (optional)
 	modifiedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	name := []string{"Inner_example"} // []string |  (optional)
 	nameEmpty := true // bool |  (optional)
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesList(context.Background()).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IkePolicy(ikePolicy).IkePolicyN(ikePolicyN).IkePolicyId(ikePolicyId).IkePolicyIdN(ikePolicyIdN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).Mode(mode).ModeEmpty(modeEmpty).ModeIc(modeIc).ModeIe(modeIe).ModeIew(modeIew).ModeIregex(modeIregex).ModeIsw(modeIsw).ModeN(modeN).ModeNic(modeNic).ModeNie(modeNie).ModeNiew(modeNiew).ModeNisw(modeNisw).ModeRegex(modeRegex).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProfilesList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2889,8 +3081,9 @@ Other parameters are passed through a pointer to a apiVpnIpsecProfilesListReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -2902,29 +3095,32 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
- **id** | **[]int32** |  | 
+ **descriptionRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ikePolicy** | **[]string** | IKE policy (name) | 
  **ikePolicyN** | **[]string** | IKE policy (name) | 
- **ikePolicyId** | **[]int32** | IKE policy (ID) | 
- **ikePolicyIdN** | **[]int32** | IKE policy (ID) | 
+ **ikePolicyId** | **[]int64** | IKE policy (ID) | 
+ **ikePolicyIdN** | **[]int64** | IKE policy (ID) | 
  **ipsecPolicy** | **[]string** | IPSec policy (name) | 
  **ipsecPolicyN** | **[]string** | IPSec policy (name) | 
- **ipsecPolicyId** | **[]int32** | IPSec policy (ID) | 
- **ipsecPolicyIdN** | **[]int32** | IPSec policy (ID) | 
+ **ipsecPolicyId** | **[]int64** | IPSec policy (ID) | 
+ **ipsecPolicyIdN** | **[]int64** | IPSec policy (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -2936,29 +3132,47 @@ Name | Type | Description  | Notes
  **modeIc** | **[]string** |  | 
  **modeIe** | **[]string** |  | 
  **modeIew** | **[]string** |  | 
+ **modeIregex** | **[]string** |  | 
  **modeIsw** | **[]string** |  | 
  **modeN** | **[]string** |  | 
  **modeNic** | **[]string** |  | 
  **modeNie** | **[]string** |  | 
  **modeNiew** | **[]string** |  | 
  **modeNisw** | **[]string** |  | 
+ **modeRegex** | **[]string** |  | 
  **modifiedByRequest** | **string** |  | 
  **name** | **[]string** |  | 
  **nameEmpty** | **bool** |  | 
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -3000,7 +3214,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec profile.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec profile.
 	patchedWritableIPSecProfileRequest := *openapiclient.NewPatchedWritableIPSecProfileRequest() // PatchedWritableIPSecProfileRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3021,7 +3235,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec profile. | 
+**id** | **int64** | A unique integer value identifying this IPSec profile. | 
 
 ### Other Parameters
 
@@ -3053,7 +3267,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProfilesRetrieve
 
-> IPSecProfile VpnIpsecProfilesRetrieve(ctx, id).Execute()
+> IPSecProfile VpnIpsecProfilesRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -3072,11 +3286,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec profile.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec profile.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProfilesRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProfilesRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3092,7 +3309,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec profile. | 
+**id** | **int64** | A unique integer value identifying this IPSec profile. | 
 
 ### Other Parameters
 
@@ -3102,6 +3319,9 @@ Other parameters are passed through a pointer to a apiVpnIpsecProfilesRetrieveRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -3142,8 +3362,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec profile.
-	writableIPSecProfileRequest := *openapiclient.NewWritableIPSecProfileRequest("Name_example", openapiclient.IPSecProfile_mode_value("esp"), *openapiclient.NewBriefIKEPolicyRequest("Name_example"), *openapiclient.NewBriefIPSecPolicyRequest("Name_example")) // WritableIPSecProfileRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this IPSec profile.
+	writableIPSecProfileRequest := *openapiclient.NewWritableIPSecProfileRequest("Name_example", openapiclient.IPSecProfileModeValue("esp"), int64(123), int64(123)) // WritableIPSecProfileRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3163,7 +3383,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec profile. | 
+**id** | **int64** | A unique integer value identifying this IPSec profile. | 
 
 ### Other Parameters
 
@@ -3250,7 +3470,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -3259,7 +3479,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProposalsBulkPartialUpdate
 
-> []IPSecProposal VpnIpsecProposalsBulkPartialUpdate(ctx).IPSecProposalRequest(iPSecProposalRequest).Execute()
+> []IPSecProposal VpnIpsecProposalsBulkPartialUpdate(ctx).PatchedBulkIPSecProposalRequest(patchedBulkIPSecProposalRequest).Execute()
 
 
 
@@ -3278,11 +3498,11 @@ import (
 )
 
 func main() {
-	iPSecProposalRequest := []openapiclient.IPSecProposalRequest{*openapiclient.NewIPSecProposalRequest("Name_example")} // []IPSecProposalRequest | 
+	patchedBulkIPSecProposalRequest := []openapiclient.PatchedBulkIPSecProposalRequest{*openapiclient.NewPatchedBulkIPSecProposalRequest(int64(123))} // []PatchedBulkIPSecProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsBulkPartialUpdate(context.Background()).IPSecProposalRequest(iPSecProposalRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsBulkPartialUpdate(context.Background()).PatchedBulkIPSecProposalRequest(patchedBulkIPSecProposalRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProposalsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3303,7 +3523,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecProposalsBulkParti
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecProposalRequest** | [**[]IPSecProposalRequest**](IPSecProposalRequest.md) |  | 
+ **patchedBulkIPSecProposalRequest** | [**[]PatchedBulkIPSecProposalRequest**](PatchedBulkIPSecProposalRequest.md) |  | 
 
 ### Return type
 
@@ -3325,7 +3545,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProposalsBulkUpdate
 
-> []IPSecProposal VpnIpsecProposalsBulkUpdate(ctx).IPSecProposalRequest(iPSecProposalRequest).Execute()
+> []IPSecProposal VpnIpsecProposalsBulkUpdate(ctx).BulkIPSecProposalRequest(bulkIPSecProposalRequest).Execute()
 
 
 
@@ -3344,11 +3564,11 @@ import (
 )
 
 func main() {
-	iPSecProposalRequest := []openapiclient.IPSecProposalRequest{*openapiclient.NewIPSecProposalRequest("Name_example")} // []IPSecProposalRequest | 
+	bulkIPSecProposalRequest := []openapiclient.BulkIPSecProposalRequest{*openapiclient.NewBulkIPSecProposalRequest(int64(123), "Name_example")} // []BulkIPSecProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsBulkUpdate(context.Background()).IPSecProposalRequest(iPSecProposalRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsBulkUpdate(context.Background()).BulkIPSecProposalRequest(bulkIPSecProposalRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProposalsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3369,7 +3589,7 @@ Other parameters are passed through a pointer to a apiVpnIpsecProposalsBulkUpdat
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **iPSecProposalRequest** | [**[]IPSecProposalRequest**](IPSecProposalRequest.md) |  | 
+ **bulkIPSecProposalRequest** | [**[]BulkIPSecProposalRequest**](BulkIPSecProposalRequest.md) |  | 
 
 ### Return type
 
@@ -3476,7 +3696,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec proposal.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3494,7 +3714,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec proposal. | 
+**id** | **int64** | A unique integer value identifying this IPSec proposal. | 
 
 ### Other Parameters
 
@@ -3525,7 +3745,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProposalsList
 
-> PaginatedIPSecProposalList VpnIpsecProposalsList(ctx).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).SaLifetimeData(saLifetimeData).SaLifetimeDataEmpty(saLifetimeDataEmpty).SaLifetimeDataGt(saLifetimeDataGt).SaLifetimeDataGte(saLifetimeDataGte).SaLifetimeDataLt(saLifetimeDataLt).SaLifetimeDataLte(saLifetimeDataLte).SaLifetimeDataN(saLifetimeDataN).SaLifetimeSeconds(saLifetimeSeconds).SaLifetimeSecondsEmpty(saLifetimeSecondsEmpty).SaLifetimeSecondsGt(saLifetimeSecondsGt).SaLifetimeSecondsGte(saLifetimeSecondsGte).SaLifetimeSecondsLt(saLifetimeSecondsLt).SaLifetimeSecondsLte(saLifetimeSecondsLte).SaLifetimeSecondsN(saLifetimeSecondsN).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedIPSecProposalList VpnIpsecProposalsList(ctx).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIregex(authenticationAlgorithmIregex).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationAlgorithmRegex(authenticationAlgorithmRegex).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIregex(encryptionAlgorithmIregex).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).EncryptionAlgorithmRegex(encryptionAlgorithmRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).SaLifetimeData(saLifetimeData).SaLifetimeDataEmpty(saLifetimeDataEmpty).SaLifetimeDataGt(saLifetimeDataGt).SaLifetimeDataGte(saLifetimeDataGte).SaLifetimeDataLt(saLifetimeDataLt).SaLifetimeDataLte(saLifetimeDataLte).SaLifetimeDataN(saLifetimeDataN).SaLifetimeSeconds(saLifetimeSeconds).SaLifetimeSecondsEmpty(saLifetimeSecondsEmpty).SaLifetimeSecondsGt(saLifetimeSecondsGt).SaLifetimeSecondsGte(saLifetimeSecondsGte).SaLifetimeSecondsLt(saLifetimeSecondsLt).SaLifetimeSecondsLte(saLifetimeSecondsLte).SaLifetimeSecondsN(saLifetimeSecondsN).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -3545,19 +3765,22 @@ import (
 )
 
 func main() {
-	authenticationAlgorithm := []string{"Inner_example"} // []string |  (optional)
+	authenticationAlgorithm := []*string{"Inner_example"} // []*string |  (optional)
 	authenticationAlgorithmEmpty := true // bool |  (optional)
-	authenticationAlgorithmIc := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIe := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIew := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmIsw := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmN := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNic := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNie := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNiew := []string{"Inner_example"} // []string |  (optional)
-	authenticationAlgorithmNisw := []string{"Inner_example"} // []string |  (optional)
+	authenticationAlgorithmIc := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIe := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIew := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIregex := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmIsw := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmN := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNic := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNie := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNiew := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmNisw := []*string{"Inner_example"} // []*string |  (optional)
+	authenticationAlgorithmRegex := []*string{"Inner_example"} // []*string |  (optional)
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -3569,36 +3792,41 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithm := []string{"Inner_example"} // []string |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
+	encryptionAlgorithm := []*string{"Inner_example"} // []*string |  (optional)
 	encryptionAlgorithmEmpty := true // bool |  (optional)
-	encryptionAlgorithmIc := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmIe := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmIew := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmIsw := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmN := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmNic := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmNie := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmNiew := []string{"Inner_example"} // []string |  (optional)
-	encryptionAlgorithmNisw := []string{"Inner_example"} // []string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	encryptionAlgorithmIc := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmIe := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmIew := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmIregex := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmIsw := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmN := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmNic := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmNie := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmNiew := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmNisw := []*string{"Inner_example"} // []*string |  (optional)
+	encryptionAlgorithmRegex := []*string{"Inner_example"} // []*string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ipsecPolicy := []string{"Inner_example"} // []string | IPSec policy (name) (optional)
 	ipsecPolicyN := []string{"Inner_example"} // []string | IPSec policy (name) (optional)
-	ipsecPolicyId := []int32{int32(123)} // []int32 | IPSec policy (ID) (optional)
-	ipsecPolicyIdN := []int32{int32(123)} // []int32 | IPSec policy (ID) (optional)
+	ipsecPolicyId := []int64{int64(123)} // []int64 | IPSec policy (ID) (optional)
+	ipsecPolicyIdN := []int64{int64(123)} // []int64 | IPSec policy (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -3611,14 +3839,25 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
 	saLifetimeData := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeDataEmpty := true // bool |  (optional)
@@ -3634,13 +3873,18 @@ func main() {
 	saLifetimeSecondsLt := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeSecondsLte := []int32{int32(123)} // []int32 |  (optional)
 	saLifetimeSecondsN := []int32{int32(123)} // []int32 |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsList(context.Background()).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).SaLifetimeData(saLifetimeData).SaLifetimeDataEmpty(saLifetimeDataEmpty).SaLifetimeDataGt(saLifetimeDataGt).SaLifetimeDataGte(saLifetimeDataGte).SaLifetimeDataLt(saLifetimeDataLt).SaLifetimeDataLte(saLifetimeDataLte).SaLifetimeDataN(saLifetimeDataN).SaLifetimeSeconds(saLifetimeSeconds).SaLifetimeSecondsEmpty(saLifetimeSecondsEmpty).SaLifetimeSecondsGt(saLifetimeSecondsGt).SaLifetimeSecondsGte(saLifetimeSecondsGte).SaLifetimeSecondsLt(saLifetimeSecondsLt).SaLifetimeSecondsLte(saLifetimeSecondsLte).SaLifetimeSecondsN(saLifetimeSecondsN).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsList(context.Background()).AuthenticationAlgorithm(authenticationAlgorithm).AuthenticationAlgorithmEmpty(authenticationAlgorithmEmpty).AuthenticationAlgorithmIc(authenticationAlgorithmIc).AuthenticationAlgorithmIe(authenticationAlgorithmIe).AuthenticationAlgorithmIew(authenticationAlgorithmIew).AuthenticationAlgorithmIregex(authenticationAlgorithmIregex).AuthenticationAlgorithmIsw(authenticationAlgorithmIsw).AuthenticationAlgorithmN(authenticationAlgorithmN).AuthenticationAlgorithmNic(authenticationAlgorithmNic).AuthenticationAlgorithmNie(authenticationAlgorithmNie).AuthenticationAlgorithmNiew(authenticationAlgorithmNiew).AuthenticationAlgorithmNisw(authenticationAlgorithmNisw).AuthenticationAlgorithmRegex(authenticationAlgorithmRegex).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).EncryptionAlgorithm(encryptionAlgorithm).EncryptionAlgorithmEmpty(encryptionAlgorithmEmpty).EncryptionAlgorithmIc(encryptionAlgorithmIc).EncryptionAlgorithmIe(encryptionAlgorithmIe).EncryptionAlgorithmIew(encryptionAlgorithmIew).EncryptionAlgorithmIregex(encryptionAlgorithmIregex).EncryptionAlgorithmIsw(encryptionAlgorithmIsw).EncryptionAlgorithmN(encryptionAlgorithmN).EncryptionAlgorithmNic(encryptionAlgorithmNic).EncryptionAlgorithmNie(encryptionAlgorithmNie).EncryptionAlgorithmNiew(encryptionAlgorithmNiew).EncryptionAlgorithmNisw(encryptionAlgorithmNisw).EncryptionAlgorithmRegex(encryptionAlgorithmRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecPolicy(ipsecPolicy).IpsecPolicyN(ipsecPolicyN).IpsecPolicyId(ipsecPolicyId).IpsecPolicyIdN(ipsecPolicyIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).SaLifetimeData(saLifetimeData).SaLifetimeDataEmpty(saLifetimeDataEmpty).SaLifetimeDataGt(saLifetimeDataGt).SaLifetimeDataGte(saLifetimeDataGte).SaLifetimeDataLt(saLifetimeDataLt).SaLifetimeDataLte(saLifetimeDataLte).SaLifetimeDataN(saLifetimeDataN).SaLifetimeSeconds(saLifetimeSeconds).SaLifetimeSecondsEmpty(saLifetimeSecondsEmpty).SaLifetimeSecondsGt(saLifetimeSecondsGt).SaLifetimeSecondsGte(saLifetimeSecondsGte).SaLifetimeSecondsLt(saLifetimeSecondsLt).SaLifetimeSecondsLte(saLifetimeSecondsLte).SaLifetimeSecondsN(saLifetimeSecondsN).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProposalsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3666,14 +3910,17 @@ Name | Type | Description  | Notes
  **authenticationAlgorithmIc** | **[]string** |  | 
  **authenticationAlgorithmIe** | **[]string** |  | 
  **authenticationAlgorithmIew** | **[]string** |  | 
+ **authenticationAlgorithmIregex** | **[]string** |  | 
  **authenticationAlgorithmIsw** | **[]string** |  | 
  **authenticationAlgorithmN** | **[]string** |  | 
  **authenticationAlgorithmNic** | **[]string** |  | 
  **authenticationAlgorithmNie** | **[]string** |  | 
  **authenticationAlgorithmNiew** | **[]string** |  | 
  **authenticationAlgorithmNisw** | **[]string** |  | 
+ **authenticationAlgorithmRegex** | **[]string** |  | 
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -3685,36 +3932,41 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
+ **descriptionRegex** | **[]string** |  | 
  **encryptionAlgorithm** | **[]string** |  | 
  **encryptionAlgorithmEmpty** | **bool** |  | 
  **encryptionAlgorithmIc** | **[]string** |  | 
  **encryptionAlgorithmIe** | **[]string** |  | 
  **encryptionAlgorithmIew** | **[]string** |  | 
+ **encryptionAlgorithmIregex** | **[]string** |  | 
  **encryptionAlgorithmIsw** | **[]string** |  | 
  **encryptionAlgorithmN** | **[]string** |  | 
  **encryptionAlgorithmNic** | **[]string** |  | 
  **encryptionAlgorithmNie** | **[]string** |  | 
  **encryptionAlgorithmNiew** | **[]string** |  | 
  **encryptionAlgorithmNisw** | **[]string** |  | 
- **id** | **[]int32** |  | 
+ **encryptionAlgorithmRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ipsecPolicy** | **[]string** | IPSec policy (name) | 
  **ipsecPolicyN** | **[]string** | IPSec policy (name) | 
- **ipsecPolicyId** | **[]int32** | IPSec policy (ID) | 
- **ipsecPolicyIdN** | **[]int32** | IPSec policy (ID) | 
+ **ipsecPolicyId** | **[]int64** | IPSec policy (ID) | 
+ **ipsecPolicyIdN** | **[]int64** | IPSec policy (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -3727,14 +3979,25 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
  **saLifetimeData** | **[]int32** |  | 
  **saLifetimeDataEmpty** | **bool** |  | 
@@ -3750,8 +4013,13 @@ Name | Type | Description  | Notes
  **saLifetimeSecondsLt** | **[]int32** |  | 
  **saLifetimeSecondsLte** | **[]int32** |  | 
  **saLifetimeSecondsN** | **[]int32** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -3793,7 +4061,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec proposal.
 	patchedWritableIPSecProposalRequest := *openapiclient.NewPatchedWritableIPSecProposalRequest() // PatchedWritableIPSecProposalRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3814,7 +4082,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec proposal. | 
+**id** | **int64** | A unique integer value identifying this IPSec proposal. | 
 
 ### Other Parameters
 
@@ -3846,7 +4114,7 @@ Name | Type | Description  | Notes
 
 ## VpnIpsecProposalsRetrieve
 
-> IPSecProposal VpnIpsecProposalsRetrieve(ctx, id).Execute()
+> IPSecProposal VpnIpsecProposalsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -3865,11 +4133,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec proposal.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnIpsecProposalsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnIpsecProposalsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3885,7 +4156,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec proposal. | 
+**id** | **int64** | A unique integer value identifying this IPSec proposal. | 
 
 ### Other Parameters
 
@@ -3895,6 +4166,9 @@ Other parameters are passed through a pointer to a apiVpnIpsecProposalsRetrieveR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -3935,7 +4209,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this IPSec proposal.
+	id := int64(789) // int64 | A unique integer value identifying this IPSec proposal.
 	writableIPSecProposalRequest := *openapiclient.NewWritableIPSecProposalRequest("Name_example") // WritableIPSecProposalRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -3956,7 +4230,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this IPSec proposal. | 
+**id** | **int64** | A unique integer value identifying this IPSec proposal. | 
 
 ### Other Parameters
 
@@ -4007,7 +4281,7 @@ import (
 )
 
 func main() {
-	l2VPNTerminationRequest := []openapiclient.L2VPNTerminationRequest{*openapiclient.NewL2VPNTerminationRequest(*openapiclient.NewBriefL2VPNRequest("Name_example", "Slug_example"), "AssignedObjectType_example", int64(123))} // []L2VPNTerminationRequest | 
+	l2VPNTerminationRequest := []openapiclient.L2VPNTerminationRequest{*openapiclient.NewL2VPNTerminationRequest(int64(123), "AssignedObjectType_example", int64(123))} // []L2VPNTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4043,7 +4317,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -4052,7 +4326,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnTerminationsBulkPartialUpdate
 
-> []L2VPNTermination VpnL2vpnTerminationsBulkPartialUpdate(ctx).L2VPNTerminationRequest(l2VPNTerminationRequest).Execute()
+> []L2VPNTermination VpnL2vpnTerminationsBulkPartialUpdate(ctx).PatchedBulkL2VPNTerminationRequest(patchedBulkL2VPNTerminationRequest).Execute()
 
 
 
@@ -4071,11 +4345,11 @@ import (
 )
 
 func main() {
-	l2VPNTerminationRequest := []openapiclient.L2VPNTerminationRequest{*openapiclient.NewL2VPNTerminationRequest(*openapiclient.NewBriefL2VPNRequest("Name_example", "Slug_example"), "AssignedObjectType_example", int64(123))} // []L2VPNTerminationRequest | 
+	patchedBulkL2VPNTerminationRequest := []openapiclient.PatchedBulkL2VPNTerminationRequest{*openapiclient.NewPatchedBulkL2VPNTerminationRequest(int64(123))} // []PatchedBulkL2VPNTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsBulkPartialUpdate(context.Background()).L2VPNTerminationRequest(l2VPNTerminationRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsBulkPartialUpdate(context.Background()).PatchedBulkL2VPNTerminationRequest(patchedBulkL2VPNTerminationRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnTerminationsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4096,7 +4370,7 @@ Other parameters are passed through a pointer to a apiVpnL2vpnTerminationsBulkPa
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **l2VPNTerminationRequest** | [**[]L2VPNTerminationRequest**](L2VPNTerminationRequest.md) |  | 
+ **patchedBulkL2VPNTerminationRequest** | [**[]PatchedBulkL2VPNTerminationRequest**](PatchedBulkL2VPNTerminationRequest.md) |  | 
 
 ### Return type
 
@@ -4118,7 +4392,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnTerminationsBulkUpdate
 
-> []L2VPNTermination VpnL2vpnTerminationsBulkUpdate(ctx).L2VPNTerminationRequest(l2VPNTerminationRequest).Execute()
+> []L2VPNTermination VpnL2vpnTerminationsBulkUpdate(ctx).BulkL2VPNTerminationRequest(bulkL2VPNTerminationRequest).Execute()
 
 
 
@@ -4137,11 +4411,11 @@ import (
 )
 
 func main() {
-	l2VPNTerminationRequest := []openapiclient.L2VPNTerminationRequest{*openapiclient.NewL2VPNTerminationRequest(*openapiclient.NewBriefL2VPNRequest("Name_example", "Slug_example"), "AssignedObjectType_example", int64(123))} // []L2VPNTerminationRequest | 
+	bulkL2VPNTerminationRequest := []openapiclient.BulkL2VPNTerminationRequest{*openapiclient.NewBulkL2VPNTerminationRequest(int64(123), int64(123), "AssignedObjectType_example", int64(123))} // []BulkL2VPNTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsBulkUpdate(context.Background()).L2VPNTerminationRequest(l2VPNTerminationRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsBulkUpdate(context.Background()).BulkL2VPNTerminationRequest(bulkL2VPNTerminationRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnTerminationsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4162,7 +4436,7 @@ Other parameters are passed through a pointer to a apiVpnL2vpnTerminationsBulkUp
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **l2VPNTerminationRequest** | [**[]L2VPNTerminationRequest**](L2VPNTerminationRequest.md) |  | 
+ **bulkL2VPNTerminationRequest** | [**[]BulkL2VPNTerminationRequest**](BulkL2VPNTerminationRequest.md) |  | 
 
 ### Return type
 
@@ -4203,7 +4477,7 @@ import (
 )
 
 func main() {
-	l2VPNTerminationRequest := *openapiclient.NewL2VPNTerminationRequest(*openapiclient.NewBriefL2VPNRequest("Name_example", "Slug_example"), "AssignedObjectType_example", int64(123)) // L2VPNTerminationRequest | 
+	l2VPNTerminationRequest := *openapiclient.NewL2VPNTerminationRequest(int64(123), "AssignedObjectType_example", int64(123)) // L2VPNTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4269,7 +4543,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN termination.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN termination.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4287,7 +4561,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN termination. | 
+**id** | **int64** | A unique integer value identifying this L2VPN termination. | 
 
 ### Other Parameters
 
@@ -4318,7 +4592,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnTerminationsList
 
-> PaginatedL2VPNTerminationList VpnL2vpnTerminationsList(ctx).AssignedObjectId(assignedObjectId).AssignedObjectIdEmpty(assignedObjectIdEmpty).AssignedObjectIdGt(assignedObjectIdGt).AssignedObjectIdGte(assignedObjectIdGte).AssignedObjectIdLt(assignedObjectIdLt).AssignedObjectIdLte(assignedObjectIdLte).AssignedObjectIdN(assignedObjectIdN).AssignedObjectType(assignedObjectType).AssignedObjectTypeN(assignedObjectTypeN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Device(device).DeviceN(deviceN).DeviceId(deviceId).DeviceIdN(deviceIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).L2vpn(l2vpn).L2vpnN(l2vpnN).L2vpnId(l2vpnId).L2vpnIdN(l2vpnIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Ordering(ordering).Q(q).Region(region).RegionId(regionId).Site(site).SiteId(siteId).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).VirtualMachine(virtualMachine).VirtualMachineN(virtualMachineN).VirtualMachineId(virtualMachineId).VirtualMachineIdN(virtualMachineIdN).Vlan(vlan).VlanN(vlanN).VlanId(vlanId).VlanIdN(vlanIdN).VlanVid(vlanVid).VlanVidEmpty(vlanVidEmpty).VlanVidGt(vlanVidGt).VlanVidGte(vlanVidGte).VlanVidLt(vlanVidLt).VlanVidLte(vlanVidLte).VlanVidN(vlanVidN).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
+> PaginatedL2VPNTerminationList VpnL2vpnTerminationsList(ctx).AssignedObjectId(assignedObjectId).AssignedObjectIdEmpty(assignedObjectIdEmpty).AssignedObjectIdGt(assignedObjectIdGt).AssignedObjectIdGte(assignedObjectIdGte).AssignedObjectIdLt(assignedObjectIdLt).AssignedObjectIdLte(assignedObjectIdLte).AssignedObjectIdN(assignedObjectIdN).AssignedObjectType(assignedObjectType).AssignedObjectTypeN(assignedObjectTypeN).AssignedObjectTypeId(assignedObjectTypeId).AssignedObjectTypeIdN(assignedObjectTypeIdN).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Device(device).DeviceN(deviceN).DeviceId(deviceId).DeviceIdN(deviceIdN).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).L2vpn(l2vpn).L2vpnN(l2vpnN).L2vpnId(l2vpnId).L2vpnIdN(l2vpnIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Omit(omit).Ordering(ordering).Q(q).Region(region).RegionId(regionId).Site(site).SiteId(siteId).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).VirtualMachine(virtualMachine).VirtualMachineN(virtualMachineN).VirtualMachineId(virtualMachineId).VirtualMachineIdN(virtualMachineIdN).Vlan(vlan).VlanN(vlanN).VlanId(vlanId).VlanIdN(vlanIdN).VlanVid(vlanVid).VlanVidEmpty(vlanVidEmpty).VlanVidGt(vlanVidGt).VlanVidGte(vlanVidGte).VlanVidLt(vlanVidLt).VlanVidLte(vlanVidLte).VlanVidN(vlanVidN).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
 
 
 
@@ -4338,17 +4612,20 @@ import (
 )
 
 func main() {
-	assignedObjectId := []int32{int32(123)} // []int32 |  (optional)
+	assignedObjectId := []int64{int64(123)} // []int64 |  (optional)
 	assignedObjectIdEmpty := true // bool |  (optional)
-	assignedObjectIdGt := []int32{int32(123)} // []int32 |  (optional)
-	assignedObjectIdGte := []int32{int32(123)} // []int32 |  (optional)
-	assignedObjectIdLt := []int32{int32(123)} // []int32 |  (optional)
-	assignedObjectIdLte := []int32{int32(123)} // []int32 |  (optional)
-	assignedObjectIdN := []int32{int32(123)} // []int32 |  (optional)
-	assignedObjectType := "assignedObjectType_example" // string |  (optional)
-	assignedObjectTypeN := "assignedObjectTypeN_example" // string |  (optional)
+	assignedObjectIdGt := []int64{int64(123)} // []int64 |  (optional)
+	assignedObjectIdGte := []int64{int64(123)} // []int64 |  (optional)
+	assignedObjectIdLt := []int64{int64(123)} // []int64 |  (optional)
+	assignedObjectIdLte := []int64{int64(123)} // []int64 |  (optional)
+	assignedObjectIdN := []int64{int64(123)} // []int64 |  (optional)
+	assignedObjectType := []string{"Inner_example"} // []string |  (optional)
+	assignedObjectTypeN := []string{"Inner_example"} // []string |  (optional)
+	assignedObjectTypeId := []int32{int32(123)} // []int32 |  (optional)
+	assignedObjectTypeIdN := []int32{int32(123)} // []int32 |  (optional)
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -4357,25 +4634,26 @@ func main() {
 	createdByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	device := []*string{"Inner_example"} // []*string | Device (name) (optional)
 	deviceN := []*string{"Inner_example"} // []*string | Device (name) (optional)
-	deviceId := []int32{int32(123)} // []int32 | Device (ID) (optional)
-	deviceIdN := []int32{int32(123)} // []int32 | Device (ID) (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	deviceId := []int64{int64(123)} // []int64 | Device (ID) (optional)
+	deviceIdN := []int64{int64(123)} // []int64 | Device (ID) (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	interface_ := []string{"Inner_example"} // []string | Interface (name) (optional)
 	interfaceN := []string{"Inner_example"} // []string | Interface (name) (optional)
-	interfaceId := []int32{int32(123)} // []int32 | Interface (ID) (optional)
-	interfaceIdN := []int32{int32(123)} // []int32 | Interface (ID) (optional)
+	interfaceId := []int64{int64(123)} // []int64 | Interface (ID) (optional)
+	interfaceIdN := []int64{int64(123)} // []int64 | Interface (ID) (optional)
 	l2vpn := []string{"Inner_example"} // []string | L2VPN (slug) (optional)
 	l2vpnN := []string{"Inner_example"} // []string | L2VPN (slug) (optional)
-	l2vpnId := []int32{int32(123)} // []int32 | L2VPN (ID) (optional)
-	l2vpnIdN := []int32{int32(123)} // []int32 | L2VPN (ID) (optional)
+	l2vpnId := []int64{int64(123)} // []int64 | L2VPN (ID) (optional)
+	l2vpnIdN := []int64{int64(123)} // []int64 | L2VPN (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -4384,25 +4662,31 @@ func main() {
 	limit := int32(56) // int32 | Number of results to return per page. (optional)
 	modifiedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
 	q := "q_example" // string | Search (optional)
 	region := []string{"Inner_example"} // []string |  (optional)
-	regionId := []int32{int32(123)} // []int32 |  (optional)
+	regionId := []int64{int64(123)} // []int64 |  (optional)
 	site := []string{"Inner_example"} // []string |  (optional)
-	siteId := []int32{int32(123)} // []int32 |  (optional)
+	siteId := []int64{int64(123)} // []int64 |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	virtualMachine := []string{"Inner_example"} // []string | Virtual machine (name) (optional)
 	virtualMachineN := []string{"Inner_example"} // []string | Virtual machine (name) (optional)
-	virtualMachineId := []int32{int32(123)} // []int32 | Virtual machine (ID) (optional)
-	virtualMachineIdN := []int32{int32(123)} // []int32 | Virtual machine (ID) (optional)
+	virtualMachineId := []int64{int64(123)} // []int64 | Virtual machine (ID) (optional)
+	virtualMachineIdN := []int64{int64(123)} // []int64 | Virtual machine (ID) (optional)
 	vlan := []string{"Inner_example"} // []string | VLAN (name) (optional)
 	vlanN := []string{"Inner_example"} // []string | VLAN (name) (optional)
-	vlanId := []int32{int32(123)} // []int32 | VLAN (ID) (optional)
-	vlanIdN := []int32{int32(123)} // []int32 | VLAN (ID) (optional)
+	vlanId := []int64{int64(123)} // []int64 | VLAN (ID) (optional)
+	vlanIdN := []int64{int64(123)} // []int64 | VLAN (ID) (optional)
 	vlanVid := int32(56) // int32 | VLAN number (1-4094) (optional)
-	vlanVidEmpty := int32(56) // int32 | VLAN number (1-4094) (optional)
+	vlanVidEmpty := true // bool | VLAN number (1-4094) (optional)
 	vlanVidGt := int32(56) // int32 | VLAN number (1-4094) (optional)
 	vlanVidGte := int32(56) // int32 | VLAN number (1-4094) (optional)
 	vlanVidLt := int32(56) // int32 | VLAN number (1-4094) (optional)
@@ -4410,12 +4694,12 @@ func main() {
 	vlanVidN := int32(56) // int32 | VLAN number (1-4094) (optional)
 	vminterface := []string{"Inner_example"} // []string | VM interface (name) (optional)
 	vminterfaceN := []string{"Inner_example"} // []string | VM interface (name) (optional)
-	vminterfaceId := []int32{int32(123)} // []int32 | VM Interface (ID) (optional)
-	vminterfaceIdN := []int32{int32(123)} // []int32 | VM Interface (ID) (optional)
+	vminterfaceId := []int64{int64(123)} // []int64 | VM Interface (ID) (optional)
+	vminterfaceIdN := []int64{int64(123)} // []int64 | VM Interface (ID) (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsList(context.Background()).AssignedObjectId(assignedObjectId).AssignedObjectIdEmpty(assignedObjectIdEmpty).AssignedObjectIdGt(assignedObjectIdGt).AssignedObjectIdGte(assignedObjectIdGte).AssignedObjectIdLt(assignedObjectIdLt).AssignedObjectIdLte(assignedObjectIdLte).AssignedObjectIdN(assignedObjectIdN).AssignedObjectType(assignedObjectType).AssignedObjectTypeN(assignedObjectTypeN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Device(device).DeviceN(deviceN).DeviceId(deviceId).DeviceIdN(deviceIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).L2vpn(l2vpn).L2vpnN(l2vpnN).L2vpnId(l2vpnId).L2vpnIdN(l2vpnIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Ordering(ordering).Q(q).Region(region).RegionId(regionId).Site(site).SiteId(siteId).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).VirtualMachine(virtualMachine).VirtualMachineN(virtualMachineN).VirtualMachineId(virtualMachineId).VirtualMachineIdN(virtualMachineIdN).Vlan(vlan).VlanN(vlanN).VlanId(vlanId).VlanIdN(vlanIdN).VlanVid(vlanVid).VlanVidEmpty(vlanVidEmpty).VlanVidGt(vlanVidGt).VlanVidGte(vlanVidGte).VlanVidLt(vlanVidLt).VlanVidLte(vlanVidLte).VlanVidN(vlanVidN).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsList(context.Background()).AssignedObjectId(assignedObjectId).AssignedObjectIdEmpty(assignedObjectIdEmpty).AssignedObjectIdGt(assignedObjectIdGt).AssignedObjectIdGte(assignedObjectIdGte).AssignedObjectIdLt(assignedObjectIdLt).AssignedObjectIdLte(assignedObjectIdLte).AssignedObjectIdN(assignedObjectIdN).AssignedObjectType(assignedObjectType).AssignedObjectTypeN(assignedObjectTypeN).AssignedObjectTypeId(assignedObjectTypeId).AssignedObjectTypeIdN(assignedObjectTypeIdN).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Device(device).DeviceN(deviceN).DeviceId(deviceId).DeviceIdN(deviceIdN).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).L2vpn(l2vpn).L2vpnN(l2vpnN).L2vpnId(l2vpnId).L2vpnIdN(l2vpnIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Omit(omit).Ordering(ordering).Q(q).Region(region).RegionId(regionId).Site(site).SiteId(siteId).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).VirtualMachine(virtualMachine).VirtualMachineN(virtualMachineN).VirtualMachineId(virtualMachineId).VirtualMachineIdN(virtualMachineIdN).Vlan(vlan).VlanN(vlanN).VlanId(vlanId).VlanIdN(vlanIdN).VlanVid(vlanVid).VlanVidEmpty(vlanVidEmpty).VlanVidGt(vlanVidGt).VlanVidGte(vlanVidGte).VlanVidLt(vlanVidLt).VlanVidLte(vlanVidLte).VlanVidN(vlanVidN).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnTerminationsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4436,17 +4720,20 @@ Other parameters are passed through a pointer to a apiVpnL2vpnTerminationsListRe
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **assignedObjectId** | **[]int32** |  | 
+ **assignedObjectId** | **[]int64** |  | 
  **assignedObjectIdEmpty** | **bool** |  | 
- **assignedObjectIdGt** | **[]int32** |  | 
- **assignedObjectIdGte** | **[]int32** |  | 
- **assignedObjectIdLt** | **[]int32** |  | 
- **assignedObjectIdLte** | **[]int32** |  | 
- **assignedObjectIdN** | **[]int32** |  | 
- **assignedObjectType** | **string** |  | 
- **assignedObjectTypeN** | **string** |  | 
+ **assignedObjectIdGt** | **[]int64** |  | 
+ **assignedObjectIdGte** | **[]int64** |  | 
+ **assignedObjectIdLt** | **[]int64** |  | 
+ **assignedObjectIdLte** | **[]int64** |  | 
+ **assignedObjectIdN** | **[]int64** |  | 
+ **assignedObjectType** | **[]string** |  | 
+ **assignedObjectTypeN** | **[]string** |  | 
+ **assignedObjectTypeId** | **[]int32** |  | 
+ **assignedObjectTypeIdN** | **[]int32** |  | 
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -4455,25 +4742,26 @@ Name | Type | Description  | Notes
  **createdByRequest** | **string** |  | 
  **device** | **[]string** | Device (name) | 
  **deviceN** | **[]string** | Device (name) | 
- **deviceId** | **[]int32** | Device (ID) | 
- **deviceIdN** | **[]int32** | Device (ID) | 
- **id** | **[]int32** |  | 
+ **deviceId** | **[]int64** | Device (ID) | 
+ **deviceIdN** | **[]int64** | Device (ID) | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **interface_** | **[]string** | Interface (name) | 
  **interfaceN** | **[]string** | Interface (name) | 
- **interfaceId** | **[]int32** | Interface (ID) | 
- **interfaceIdN** | **[]int32** | Interface (ID) | 
+ **interfaceId** | **[]int64** | Interface (ID) | 
+ **interfaceIdN** | **[]int64** | Interface (ID) | 
  **l2vpn** | **[]string** | L2VPN (slug) | 
  **l2vpnN** | **[]string** | L2VPN (slug) | 
- **l2vpnId** | **[]int32** | L2VPN (ID) | 
- **l2vpnIdN** | **[]int32** | L2VPN (ID) | 
+ **l2vpnId** | **[]int64** | L2VPN (ID) | 
+ **l2vpnIdN** | **[]int64** | L2VPN (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -4482,25 +4770,31 @@ Name | Type | Description  | Notes
  **limit** | **int32** | Number of results to return per page. | 
  **modifiedByRequest** | **string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
  **q** | **string** | Search | 
  **region** | **[]string** |  | 
- **regionId** | **[]int32** |  | 
+ **regionId** | **[]int64** |  | 
  **site** | **[]string** |  | 
- **siteId** | **[]int32** |  | 
+ **siteId** | **[]int64** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
  **virtualMachine** | **[]string** | Virtual machine (name) | 
  **virtualMachineN** | **[]string** | Virtual machine (name) | 
- **virtualMachineId** | **[]int32** | Virtual machine (ID) | 
- **virtualMachineIdN** | **[]int32** | Virtual machine (ID) | 
+ **virtualMachineId** | **[]int64** | Virtual machine (ID) | 
+ **virtualMachineIdN** | **[]int64** | Virtual machine (ID) | 
  **vlan** | **[]string** | VLAN (name) | 
  **vlanN** | **[]string** | VLAN (name) | 
- **vlanId** | **[]int32** | VLAN (ID) | 
- **vlanIdN** | **[]int32** | VLAN (ID) | 
+ **vlanId** | **[]int64** | VLAN (ID) | 
+ **vlanIdN** | **[]int64** | VLAN (ID) | 
  **vlanVid** | **int32** | VLAN number (1-4094) | 
- **vlanVidEmpty** | **int32** | VLAN number (1-4094) | 
+ **vlanVidEmpty** | **bool** | VLAN number (1-4094) | 
  **vlanVidGt** | **int32** | VLAN number (1-4094) | 
  **vlanVidGte** | **int32** | VLAN number (1-4094) | 
  **vlanVidLt** | **int32** | VLAN number (1-4094) | 
@@ -4508,8 +4802,8 @@ Name | Type | Description  | Notes
  **vlanVidN** | **int32** | VLAN number (1-4094) | 
  **vminterface** | **[]string** | VM interface (name) | 
  **vminterfaceN** | **[]string** | VM interface (name) | 
- **vminterfaceId** | **[]int32** | VM Interface (ID) | 
- **vminterfaceIdN** | **[]int32** | VM Interface (ID) | 
+ **vminterfaceId** | **[]int64** | VM Interface (ID) | 
+ **vminterfaceIdN** | **[]int64** | VM Interface (ID) | 
 
 ### Return type
 
@@ -4550,7 +4844,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN termination.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN termination.
 	patchedL2VPNTerminationRequest := *openapiclient.NewPatchedL2VPNTerminationRequest() // PatchedL2VPNTerminationRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -4571,7 +4865,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN termination. | 
+**id** | **int64** | A unique integer value identifying this L2VPN termination. | 
 
 ### Other Parameters
 
@@ -4603,7 +4897,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnTerminationsRetrieve
 
-> L2VPNTermination VpnL2vpnTerminationsRetrieve(ctx, id).Execute()
+> L2VPNTermination VpnL2vpnTerminationsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -4622,11 +4916,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN termination.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN termination.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnTerminationsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnTerminationsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4642,7 +4939,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN termination. | 
+**id** | **int64** | A unique integer value identifying this L2VPN termination. | 
 
 ### Other Parameters
 
@@ -4652,6 +4949,9 @@ Other parameters are passed through a pointer to a apiVpnL2vpnTerminationsRetrie
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -4692,8 +4992,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN termination.
-	l2VPNTerminationRequest := *openapiclient.NewL2VPNTerminationRequest(*openapiclient.NewBriefL2VPNRequest("Name_example", "Slug_example"), "AssignedObjectType_example", int64(123)) // L2VPNTerminationRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN termination.
+	l2VPNTerminationRequest := *openapiclient.NewL2VPNTerminationRequest(int64(123), "AssignedObjectType_example", int64(123)) // L2VPNTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4713,7 +5013,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN termination. | 
+**id** | **int64** | A unique integer value identifying this L2VPN termination. | 
 
 ### Other Parameters
 
@@ -4764,7 +5064,7 @@ import (
 )
 
 func main() {
-	l2VPNRequest := []openapiclient.L2VPNRequest{*openapiclient.NewL2VPNRequest("Name_example", "Slug_example")} // []L2VPNRequest | 
+	l2VPNRequest := []openapiclient.L2VPNRequest{*openapiclient.NewL2VPNRequest("Name_example", "Slug_example", openapiclient.L2VPNTypeValue("vpws"))} // []L2VPNRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4800,7 +5100,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -4809,7 +5109,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnsBulkPartialUpdate
 
-> []L2VPN VpnL2vpnsBulkPartialUpdate(ctx).L2VPNRequest(l2VPNRequest).Execute()
+> []L2VPN VpnL2vpnsBulkPartialUpdate(ctx).PatchedBulkL2VPNRequest(patchedBulkL2VPNRequest).Execute()
 
 
 
@@ -4828,11 +5128,11 @@ import (
 )
 
 func main() {
-	l2VPNRequest := []openapiclient.L2VPNRequest{*openapiclient.NewL2VPNRequest("Name_example", "Slug_example")} // []L2VPNRequest | 
+	patchedBulkL2VPNRequest := []openapiclient.PatchedBulkL2VPNRequest{*openapiclient.NewPatchedBulkL2VPNRequest(int64(123))} // []PatchedBulkL2VPNRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnsBulkPartialUpdate(context.Background()).L2VPNRequest(l2VPNRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnsBulkPartialUpdate(context.Background()).PatchedBulkL2VPNRequest(patchedBulkL2VPNRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4853,7 +5153,7 @@ Other parameters are passed through a pointer to a apiVpnL2vpnsBulkPartialUpdate
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **l2VPNRequest** | [**[]L2VPNRequest**](L2VPNRequest.md) |  | 
+ **patchedBulkL2VPNRequest** | [**[]PatchedBulkL2VPNRequest**](PatchedBulkL2VPNRequest.md) |  | 
 
 ### Return type
 
@@ -4875,7 +5175,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnsBulkUpdate
 
-> []L2VPN VpnL2vpnsBulkUpdate(ctx).L2VPNRequest(l2VPNRequest).Execute()
+> []L2VPN VpnL2vpnsBulkUpdate(ctx).BulkL2VPNRequest(bulkL2VPNRequest).Execute()
 
 
 
@@ -4894,11 +5194,11 @@ import (
 )
 
 func main() {
-	l2VPNRequest := []openapiclient.L2VPNRequest{*openapiclient.NewL2VPNRequest("Name_example", "Slug_example")} // []L2VPNRequest | 
+	bulkL2VPNRequest := []openapiclient.BulkL2VPNRequest{*openapiclient.NewBulkL2VPNRequest(int64(123), "Name_example", "Slug_example", openapiclient.L2VPNTypeValue("vpws"))} // []BulkL2VPNRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnsBulkUpdate(context.Background()).L2VPNRequest(l2VPNRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnsBulkUpdate(context.Background()).BulkL2VPNRequest(bulkL2VPNRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4919,7 +5219,7 @@ Other parameters are passed through a pointer to a apiVpnL2vpnsBulkUpdateRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **l2VPNRequest** | [**[]L2VPNRequest**](L2VPNRequest.md) |  | 
+ **bulkL2VPNRequest** | [**[]BulkL2VPNRequest**](BulkL2VPNRequest.md) |  | 
 
 ### Return type
 
@@ -4960,7 +5260,7 @@ import (
 )
 
 func main() {
-	writableL2VPNRequest := *openapiclient.NewWritableL2VPNRequest("Name_example", "Slug_example", openapiclient.BriefL2VPN_type_value("vpws")) // WritableL2VPNRequest | 
+	writableL2VPNRequest := *openapiclient.NewWritableL2VPNRequest("Name_example", "Slug_example", openapiclient.L2VPNTypeValue("vpws")) // WritableL2VPNRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5026,7 +5326,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5044,7 +5344,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN. | 
+**id** | **int64** | A unique integer value identifying this L2VPN. | 
 
 ### Other Parameters
 
@@ -5075,7 +5375,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnsList
 
-> PaginatedL2VPNList VpnL2vpnsList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).ExportTarget(exportTarget).ExportTargetN(exportTargetN).ExportTargetId(exportTargetId).ExportTargetIdN(exportTargetIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Identifier(identifier).IdentifierEmpty(identifierEmpty).IdentifierGt(identifierGt).IdentifierGte(identifierGte).IdentifierLt(identifierLt).IdentifierLte(identifierLte).IdentifierN(identifierN).ImportTarget(importTarget).ImportTargetN(importTargetN).ImportTargetId(importTargetId).ImportTargetIdN(importTargetIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).Tag(tag).TagN(tagN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).Type_(type_).TypeEmpty(typeEmpty).TypeIc(typeIc).TypeIe(typeIe).TypeIew(typeIew).TypeIsw(typeIsw).TypeN(typeN).TypeNic(typeNic).TypeNie(typeNie).TypeNiew(typeNiew).TypeNisw(typeNisw).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedL2VPNList VpnL2vpnsList(ctx).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).ExportTarget(exportTarget).ExportTargetN(exportTargetN).ExportTargetId(exportTargetId).ExportTargetIdN(exportTargetIdN).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Identifier(identifier).IdentifierEmpty(identifierEmpty).IdentifierGt(identifierGt).IdentifierGte(identifierGte).IdentifierLt(identifierLt).IdentifierLte(identifierLte).IdentifierN(identifierN).ImportTarget(importTarget).ImportTargetN(importTargetN).ImportTargetId(importTargetId).ImportTargetIdN(importTargetIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIregex(slugIregex).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).SlugRegex(slugRegex).Start(start).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIregex(statusIregex).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).StatusRegex(statusRegex).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).Type_(type_).TypeEmpty(typeEmpty).TypeIc(typeIc).TypeIe(typeIe).TypeIew(typeIew).TypeIregex(typeIregex).TypeIsw(typeIsw).TypeN(typeN).TypeNic(typeNic).TypeNie(typeNie).TypeNiew(typeNiew).TypeNisw(typeNisw).TypeRegex(typeRegex).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -5095,8 +5395,15 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
+	contact := []int64{int64(123)} // []int64 | Contact (optional)
+	contactN := []int64{int64(123)} // []int64 | Contact (optional)
+	contactGroup := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactGroupN := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactRole := []int64{int64(123)} // []int64 | Contact Role (optional)
+	contactRoleN := []int64{int64(123)} // []int64 | Contact Role (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -5108,36 +5415,39 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
 	exportTarget := []string{"Inner_example"} // []string | Export target (name) (optional)
 	exportTargetN := []string{"Inner_example"} // []string | Export target (name) (optional)
-	exportTargetId := []int32{int32(123)} // []int32 | Export target (optional)
-	exportTargetIdN := []int32{int32(123)} // []int32 | Export target (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	exportTargetId := []int64{int64(123)} // []int64 | Export target (optional)
+	exportTargetIdN := []int64{int64(123)} // []int64 | Export target (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
-	identifier := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
+	identifier := []int64{int64(123)} // []int64 |  (optional)
 	identifierEmpty := true // bool |  (optional)
-	identifierGt := []int32{int32(123)} // []int32 |  (optional)
-	identifierGte := []int32{int32(123)} // []int32 |  (optional)
-	identifierLt := []int32{int32(123)} // []int32 |  (optional)
-	identifierLte := []int32{int32(123)} // []int32 |  (optional)
-	identifierN := []int32{int32(123)} // []int32 |  (optional)
+	identifierGt := []int64{int64(123)} // []int64 |  (optional)
+	identifierGte := []int64{int64(123)} // []int64 |  (optional)
+	identifierLt := []int64{int64(123)} // []int64 |  (optional)
+	identifierLte := []int64{int64(123)} // []int64 |  (optional)
+	identifierN := []int64{int64(123)} // []int64 |  (optional)
 	importTarget := []string{"Inner_example"} // []string | Import target (name) (optional)
 	importTargetN := []string{"Inner_example"} // []string | Import target (name) (optional)
-	importTargetId := []int32{int32(123)} // []int32 | Import target (optional)
-	importTargetIdN := []int32{int32(123)} // []int32 | Import target (optional)
+	importTargetId := []int64{int64(123)} // []int64 | Import target (optional)
+	importTargetIdN := []int64{int64(123)} // []int64 | Import target (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -5150,52 +5460,85 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
 	slug := []string{"Inner_example"} // []string |  (optional)
 	slugEmpty := true // bool |  (optional)
 	slugIc := []string{"Inner_example"} // []string |  (optional)
 	slugIe := []string{"Inner_example"} // []string |  (optional)
 	slugIew := []string{"Inner_example"} // []string |  (optional)
+	slugIregex := []string{"Inner_example"} // []string |  (optional)
 	slugIsw := []string{"Inner_example"} // []string |  (optional)
 	slugN := []string{"Inner_example"} // []string |  (optional)
 	slugNic := []string{"Inner_example"} // []string |  (optional)
 	slugNie := []string{"Inner_example"} // []string |  (optional)
 	slugNiew := []string{"Inner_example"} // []string |  (optional)
 	slugNisw := []string{"Inner_example"} // []string |  (optional)
+	slugRegex := []string{"Inner_example"} // []string |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
+	status := []string{"Inner_example"} // []string |  (optional)
+	statusEmpty := true // bool |  (optional)
+	statusIc := []string{"Inner_example"} // []string |  (optional)
+	statusIe := []string{"Inner_example"} // []string |  (optional)
+	statusIew := []string{"Inner_example"} // []string |  (optional)
+	statusIregex := []string{"Inner_example"} // []string |  (optional)
+	statusIsw := []string{"Inner_example"} // []string |  (optional)
+	statusN := []string{"Inner_example"} // []string |  (optional)
+	statusNic := []string{"Inner_example"} // []string |  (optional)
+	statusNie := []string{"Inner_example"} // []string |  (optional)
+	statusNiew := []string{"Inner_example"} // []string |  (optional)
+	statusNisw := []string{"Inner_example"} // []string |  (optional)
+	statusRegex := []string{"Inner_example"} // []string |  (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	tenant := []string{"Inner_example"} // []string | Tenant (slug) (optional)
 	tenantN := []string{"Inner_example"} // []string | Tenant (slug) (optional)
-	tenantGroup := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupN := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupId := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupIdN := []string{"Inner_example"} // []string |  (optional)
-	tenantId := []*int32{int32(123)} // []*int32 | Tenant (ID) (optional)
-	tenantIdN := []*int32{int32(123)} // []*int32 | Tenant (ID) (optional)
+	tenantGroup := []string{"Inner_example"} // []string | Tenant Group (slug) (optional)
+	tenantGroupN := []string{"Inner_example"} // []string | Tenant Group (slug) (optional)
+	tenantGroupId := []int64{int64(123)} // []int64 | Tenant Group (ID) (optional)
+	tenantGroupIdN := []int64{int64(123)} // []int64 | Tenant Group (ID) (optional)
+	tenantId := []*int64{int64(123)} // []*int64 | Tenant (ID) (optional)
+	tenantIdN := []*int64{int64(123)} // []*int64 | Tenant (ID) (optional)
 	type_ := []string{"Inner_example"} // []string |  (optional)
 	typeEmpty := true // bool |  (optional)
 	typeIc := []string{"Inner_example"} // []string |  (optional)
 	typeIe := []string{"Inner_example"} // []string |  (optional)
 	typeIew := []string{"Inner_example"} // []string |  (optional)
+	typeIregex := []string{"Inner_example"} // []string |  (optional)
 	typeIsw := []string{"Inner_example"} // []string |  (optional)
 	typeN := []string{"Inner_example"} // []string |  (optional)
 	typeNic := []string{"Inner_example"} // []string |  (optional)
 	typeNie := []string{"Inner_example"} // []string |  (optional)
 	typeNiew := []string{"Inner_example"} // []string |  (optional)
 	typeNisw := []string{"Inner_example"} // []string |  (optional)
+	typeRegex := []string{"Inner_example"} // []string |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnsList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).ExportTarget(exportTarget).ExportTargetN(exportTargetN).ExportTargetId(exportTargetId).ExportTargetIdN(exportTargetIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Identifier(identifier).IdentifierEmpty(identifierEmpty).IdentifierGt(identifierGt).IdentifierGte(identifierGte).IdentifierLt(identifierLt).IdentifierLte(identifierLte).IdentifierN(identifierN).ImportTarget(importTarget).ImportTargetN(importTargetN).ImportTargetId(importTargetId).ImportTargetIdN(importTargetIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).Tag(tag).TagN(tagN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).Type_(type_).TypeEmpty(typeEmpty).TypeIc(typeIc).TypeIe(typeIe).TypeIew(typeIew).TypeIsw(typeIsw).TypeN(typeN).TypeNic(typeNic).TypeNie(typeNie).TypeNiew(typeNiew).TypeNisw(typeNisw).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnsList(context.Background()).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).ExportTarget(exportTarget).ExportTargetN(exportTargetN).ExportTargetId(exportTargetId).ExportTargetIdN(exportTargetIdN).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Identifier(identifier).IdentifierEmpty(identifierEmpty).IdentifierGt(identifierGt).IdentifierGte(identifierGte).IdentifierLt(identifierLt).IdentifierLte(identifierLte).IdentifierN(identifierN).ImportTarget(importTarget).ImportTargetN(importTargetN).ImportTargetId(importTargetId).ImportTargetIdN(importTargetIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIregex(slugIregex).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).SlugRegex(slugRegex).Start(start).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIregex(statusIregex).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).StatusRegex(statusRegex).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).Type_(type_).TypeEmpty(typeEmpty).TypeIc(typeIc).TypeIe(typeIe).TypeIew(typeIew).TypeIregex(typeIregex).TypeIsw(typeIsw).TypeN(typeN).TypeNic(typeNic).TypeNie(typeNie).TypeNiew(typeNiew).TypeNisw(typeNisw).TypeRegex(typeRegex).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5216,8 +5559,15 @@ Other parameters are passed through a pointer to a apiVpnL2vpnsListRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **contact** | **[]int64** | Contact | 
+ **contactN** | **[]int64** | Contact | 
+ **contactGroup** | **[]int64** | Contact group | 
+ **contactGroupN** | **[]int64** | Contact group | 
+ **contactRole** | **[]int64** | Contact Role | 
+ **contactRoleN** | **[]int64** | Contact Role | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -5229,36 +5579,39 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
+ **descriptionRegex** | **[]string** |  | 
  **exportTarget** | **[]string** | Export target (name) | 
  **exportTargetN** | **[]string** | Export target (name) | 
- **exportTargetId** | **[]int32** | Export target | 
- **exportTargetIdN** | **[]int32** | Export target | 
- **id** | **[]int32** |  | 
+ **exportTargetId** | **[]int64** | Export target | 
+ **exportTargetIdN** | **[]int64** | Export target | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
- **identifier** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
+ **identifier** | **[]int64** |  | 
  **identifierEmpty** | **bool** |  | 
- **identifierGt** | **[]int32** |  | 
- **identifierGte** | **[]int32** |  | 
- **identifierLt** | **[]int32** |  | 
- **identifierLte** | **[]int32** |  | 
- **identifierN** | **[]int32** |  | 
+ **identifierGt** | **[]int64** |  | 
+ **identifierGte** | **[]int64** |  | 
+ **identifierLt** | **[]int64** |  | 
+ **identifierLte** | **[]int64** |  | 
+ **identifierN** | **[]int64** |  | 
  **importTarget** | **[]string** | Import target (name) | 
  **importTargetN** | **[]string** | Import target (name) | 
- **importTargetId** | **[]int32** | Import target | 
- **importTargetIdN** | **[]int32** | Import target | 
+ **importTargetId** | **[]int64** | Import target | 
+ **importTargetIdN** | **[]int64** | Import target | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -5271,47 +5624,80 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
  **slug** | **[]string** |  | 
  **slugEmpty** | **bool** |  | 
  **slugIc** | **[]string** |  | 
  **slugIe** | **[]string** |  | 
  **slugIew** | **[]string** |  | 
+ **slugIregex** | **[]string** |  | 
  **slugIsw** | **[]string** |  | 
  **slugN** | **[]string** |  | 
  **slugNic** | **[]string** |  | 
  **slugNie** | **[]string** |  | 
  **slugNiew** | **[]string** |  | 
  **slugNisw** | **[]string** |  | 
+ **slugRegex** | **[]string** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
+ **status** | **[]string** |  | 
+ **statusEmpty** | **bool** |  | 
+ **statusIc** | **[]string** |  | 
+ **statusIe** | **[]string** |  | 
+ **statusIew** | **[]string** |  | 
+ **statusIregex** | **[]string** |  | 
+ **statusIsw** | **[]string** |  | 
+ **statusN** | **[]string** |  | 
+ **statusNic** | **[]string** |  | 
+ **statusNie** | **[]string** |  | 
+ **statusNiew** | **[]string** |  | 
+ **statusNisw** | **[]string** |  | 
+ **statusRegex** | **[]string** |  | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **tenant** | **[]string** | Tenant (slug) | 
  **tenantN** | **[]string** | Tenant (slug) | 
- **tenantGroup** | **[]string** |  | 
- **tenantGroupN** | **[]string** |  | 
- **tenantGroupId** | **[]string** |  | 
- **tenantGroupIdN** | **[]string** |  | 
- **tenantId** | **[]int32** | Tenant (ID) | 
- **tenantIdN** | **[]int32** | Tenant (ID) | 
+ **tenantGroup** | **[]string** | Tenant Group (slug) | 
+ **tenantGroupN** | **[]string** | Tenant Group (slug) | 
+ **tenantGroupId** | **[]int64** | Tenant Group (ID) | 
+ **tenantGroupIdN** | **[]int64** | Tenant Group (ID) | 
+ **tenantId** | **[]int64** | Tenant (ID) | 
+ **tenantIdN** | **[]int64** | Tenant (ID) | 
  **type_** | **[]string** |  | 
  **typeEmpty** | **bool** |  | 
  **typeIc** | **[]string** |  | 
  **typeIe** | **[]string** |  | 
  **typeIew** | **[]string** |  | 
+ **typeIregex** | **[]string** |  | 
  **typeIsw** | **[]string** |  | 
  **typeN** | **[]string** |  | 
  **typeNic** | **[]string** |  | 
  **typeNie** | **[]string** |  | 
  **typeNiew** | **[]string** |  | 
  **typeNisw** | **[]string** |  | 
+ **typeRegex** | **[]string** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -5353,7 +5739,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN.
 	patchedWritableL2VPNRequest := *openapiclient.NewPatchedWritableL2VPNRequest() // PatchedWritableL2VPNRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -5374,7 +5760,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN. | 
+**id** | **int64** | A unique integer value identifying this L2VPN. | 
 
 ### Other Parameters
 
@@ -5406,7 +5792,7 @@ Name | Type | Description  | Notes
 
 ## VpnL2vpnsRetrieve
 
-> L2VPN VpnL2vpnsRetrieve(ctx, id).Execute()
+> L2VPN VpnL2vpnsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -5425,11 +5811,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN.
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnL2vpnsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnL2vpnsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnL2vpnsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5445,7 +5834,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN. | 
+**id** | **int64** | A unique integer value identifying this L2VPN. | 
 
 ### Other Parameters
 
@@ -5455,6 +5844,9 @@ Other parameters are passed through a pointer to a apiVpnL2vpnsRetrieveRequest s
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -5495,8 +5887,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this L2VPN.
-	writableL2VPNRequest := *openapiclient.NewWritableL2VPNRequest("Name_example", "Slug_example", openapiclient.BriefL2VPN_type_value("vpws")) // WritableL2VPNRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this L2VPN.
+	writableL2VPNRequest := *openapiclient.NewWritableL2VPNRequest("Name_example", "Slug_example", openapiclient.L2VPNTypeValue("vpws")) // WritableL2VPNRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5516,7 +5908,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this L2VPN. | 
+**id** | **int64** | A unique integer value identifying this L2VPN. | 
 
 ### Other Parameters
 
@@ -5603,7 +5995,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -5612,7 +6004,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelGroupsBulkPartialUpdate
 
-> []TunnelGroup VpnTunnelGroupsBulkPartialUpdate(ctx).TunnelGroupRequest(tunnelGroupRequest).Execute()
+> []TunnelGroup VpnTunnelGroupsBulkPartialUpdate(ctx).PatchedBulkTunnelGroupRequest(patchedBulkTunnelGroupRequest).Execute()
 
 
 
@@ -5631,11 +6023,11 @@ import (
 )
 
 func main() {
-	tunnelGroupRequest := []openapiclient.TunnelGroupRequest{*openapiclient.NewTunnelGroupRequest("Name_example", "Slug_example")} // []TunnelGroupRequest | 
+	patchedBulkTunnelGroupRequest := []openapiclient.PatchedBulkTunnelGroupRequest{*openapiclient.NewPatchedBulkTunnelGroupRequest(int64(123))} // []PatchedBulkTunnelGroupRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsBulkPartialUpdate(context.Background()).TunnelGroupRequest(tunnelGroupRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsBulkPartialUpdate(context.Background()).PatchedBulkTunnelGroupRequest(patchedBulkTunnelGroupRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelGroupsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5656,7 +6048,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelGroupsBulkPartial
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelGroupRequest** | [**[]TunnelGroupRequest**](TunnelGroupRequest.md) |  | 
+ **patchedBulkTunnelGroupRequest** | [**[]PatchedBulkTunnelGroupRequest**](PatchedBulkTunnelGroupRequest.md) |  | 
 
 ### Return type
 
@@ -5678,7 +6070,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelGroupsBulkUpdate
 
-> []TunnelGroup VpnTunnelGroupsBulkUpdate(ctx).TunnelGroupRequest(tunnelGroupRequest).Execute()
+> []TunnelGroup VpnTunnelGroupsBulkUpdate(ctx).BulkTunnelGroupRequest(bulkTunnelGroupRequest).Execute()
 
 
 
@@ -5697,11 +6089,11 @@ import (
 )
 
 func main() {
-	tunnelGroupRequest := []openapiclient.TunnelGroupRequest{*openapiclient.NewTunnelGroupRequest("Name_example", "Slug_example")} // []TunnelGroupRequest | 
+	bulkTunnelGroupRequest := []openapiclient.BulkTunnelGroupRequest{*openapiclient.NewBulkTunnelGroupRequest(int64(123), "Name_example", "Slug_example")} // []BulkTunnelGroupRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsBulkUpdate(context.Background()).TunnelGroupRequest(tunnelGroupRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsBulkUpdate(context.Background()).BulkTunnelGroupRequest(bulkTunnelGroupRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelGroupsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5722,7 +6114,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelGroupsBulkUpdateR
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelGroupRequest** | [**[]TunnelGroupRequest**](TunnelGroupRequest.md) |  | 
+ **bulkTunnelGroupRequest** | [**[]BulkTunnelGroupRequest**](BulkTunnelGroupRequest.md) |  | 
 
 ### Return type
 
@@ -5829,7 +6221,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel group.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel group.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5847,7 +6239,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel group. | 
+**id** | **int64** | A unique integer value identifying this tunnel group. | 
 
 ### Other Parameters
 
@@ -5878,7 +6270,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelGroupsList
 
-> PaginatedTunnelGroupList VpnTunnelGroupsList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedTunnelGroupList VpnTunnelGroupsList(ctx).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIregex(slugIregex).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).SlugRegex(slugRegex).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -5898,8 +6290,15 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
+	contact := []int64{int64(123)} // []int64 | Contact (optional)
+	contactN := []int64{int64(123)} // []int64 | Contact (optional)
+	contactGroup := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactGroupN := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactRole := []int64{int64(123)} // []int64 | Contact Role (optional)
+	contactRoleN := []int64{int64(123)} // []int64 | Contact Role (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -5911,21 +6310,24 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -5938,33 +6340,51 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
 	slug := []string{"Inner_example"} // []string |  (optional)
 	slugEmpty := true // bool |  (optional)
 	slugIc := []string{"Inner_example"} // []string |  (optional)
 	slugIe := []string{"Inner_example"} // []string |  (optional)
 	slugIew := []string{"Inner_example"} // []string |  (optional)
+	slugIregex := []string{"Inner_example"} // []string |  (optional)
 	slugIsw := []string{"Inner_example"} // []string |  (optional)
 	slugN := []string{"Inner_example"} // []string |  (optional)
 	slugNic := []string{"Inner_example"} // []string |  (optional)
 	slugNie := []string{"Inner_example"} // []string |  (optional)
 	slugNiew := []string{"Inner_example"} // []string |  (optional)
 	slugNisw := []string{"Inner_example"} // []string |  (optional)
+	slugRegex := []string{"Inner_example"} // []string |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).Tag(tag).TagN(tagN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsList(context.Background()).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Slug(slug).SlugEmpty(slugEmpty).SlugIc(slugIc).SlugIe(slugIe).SlugIew(slugIew).SlugIregex(slugIregex).SlugIsw(slugIsw).SlugN(slugN).SlugNic(slugNic).SlugNie(slugNie).SlugNiew(slugNiew).SlugNisw(slugNisw).SlugRegex(slugRegex).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelGroupsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -5985,8 +6405,15 @@ Other parameters are passed through a pointer to a apiVpnTunnelGroupsListRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **contact** | **[]int64** | Contact | 
+ **contactN** | **[]int64** | Contact | 
+ **contactGroup** | **[]int64** | Contact group | 
+ **contactGroupN** | **[]int64** | Contact group | 
+ **contactRole** | **[]int64** | Contact Role | 
+ **contactRoleN** | **[]int64** | Contact Role | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -5998,21 +6425,24 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
- **id** | **[]int32** |  | 
+ **descriptionRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -6025,28 +6455,46 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
  **slug** | **[]string** |  | 
  **slugEmpty** | **bool** |  | 
  **slugIc** | **[]string** |  | 
  **slugIe** | **[]string** |  | 
  **slugIew** | **[]string** |  | 
+ **slugIregex** | **[]string** |  | 
  **slugIsw** | **[]string** |  | 
  **slugN** | **[]string** |  | 
  **slugNic** | **[]string** |  | 
  **slugNie** | **[]string** |  | 
  **slugNiew** | **[]string** |  | 
  **slugNisw** | **[]string** |  | 
+ **slugRegex** | **[]string** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -6088,7 +6536,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel group.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel group.
 	patchedTunnelGroupRequest := *openapiclient.NewPatchedTunnelGroupRequest() // PatchedTunnelGroupRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -6109,7 +6557,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel group. | 
+**id** | **int64** | A unique integer value identifying this tunnel group. | 
 
 ### Other Parameters
 
@@ -6141,7 +6589,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelGroupsRetrieve
 
-> TunnelGroup VpnTunnelGroupsRetrieve(ctx, id).Execute()
+> TunnelGroup VpnTunnelGroupsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -6160,11 +6608,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel group.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel group.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelGroupsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelGroupsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6180,7 +6631,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel group. | 
+**id** | **int64** | A unique integer value identifying this tunnel group. | 
 
 ### Other Parameters
 
@@ -6190,6 +6641,9 @@ Other parameters are passed through a pointer to a apiVpnTunnelGroupsRetrieveReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -6230,7 +6684,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel group.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel group.
 	tunnelGroupRequest := *openapiclient.NewTunnelGroupRequest("Name_example", "Slug_example") // TunnelGroupRequest | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -6251,7 +6705,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel group. | 
+**id** | **int64** | A unique integer value identifying this tunnel group. | 
 
 ### Other Parameters
 
@@ -6302,7 +6756,7 @@ import (
 )
 
 func main() {
-	tunnelTerminationRequest := []openapiclient.TunnelTerminationRequest{*openapiclient.NewTunnelTerminationRequest(*openapiclient.NewBriefTunnelRequest("Name_example"), openapiclient.PatchedWritableTunnelTerminationRequest_role("peer"), "TerminationType_example")} // []TunnelTerminationRequest | 
+	tunnelTerminationRequest := []openapiclient.TunnelTerminationRequest{*openapiclient.NewTunnelTerminationRequest(int64(123), openapiclient.TunnelTerminationRoleValue("peer"), "TerminationType_example")} // []TunnelTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -6338,7 +6792,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -6347,7 +6801,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelTerminationsBulkPartialUpdate
 
-> []TunnelTermination VpnTunnelTerminationsBulkPartialUpdate(ctx).TunnelTerminationRequest(tunnelTerminationRequest).Execute()
+> []TunnelTermination VpnTunnelTerminationsBulkPartialUpdate(ctx).PatchedBulkTunnelTerminationRequest(patchedBulkTunnelTerminationRequest).Execute()
 
 
 
@@ -6366,11 +6820,11 @@ import (
 )
 
 func main() {
-	tunnelTerminationRequest := []openapiclient.TunnelTerminationRequest{*openapiclient.NewTunnelTerminationRequest(*openapiclient.NewBriefTunnelRequest("Name_example"), openapiclient.PatchedWritableTunnelTerminationRequest_role("peer"), "TerminationType_example")} // []TunnelTerminationRequest | 
+	patchedBulkTunnelTerminationRequest := []openapiclient.PatchedBulkTunnelTerminationRequest{*openapiclient.NewPatchedBulkTunnelTerminationRequest(int64(123))} // []PatchedBulkTunnelTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsBulkPartialUpdate(context.Background()).TunnelTerminationRequest(tunnelTerminationRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsBulkPartialUpdate(context.Background()).PatchedBulkTunnelTerminationRequest(patchedBulkTunnelTerminationRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelTerminationsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6391,7 +6845,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelTerminationsBulkP
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelTerminationRequest** | [**[]TunnelTerminationRequest**](TunnelTerminationRequest.md) |  | 
+ **patchedBulkTunnelTerminationRequest** | [**[]PatchedBulkTunnelTerminationRequest**](PatchedBulkTunnelTerminationRequest.md) |  | 
 
 ### Return type
 
@@ -6413,7 +6867,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelTerminationsBulkUpdate
 
-> []TunnelTermination VpnTunnelTerminationsBulkUpdate(ctx).TunnelTerminationRequest(tunnelTerminationRequest).Execute()
+> []TunnelTermination VpnTunnelTerminationsBulkUpdate(ctx).BulkTunnelTerminationRequest(bulkTunnelTerminationRequest).Execute()
 
 
 
@@ -6432,11 +6886,11 @@ import (
 )
 
 func main() {
-	tunnelTerminationRequest := []openapiclient.TunnelTerminationRequest{*openapiclient.NewTunnelTerminationRequest(*openapiclient.NewBriefTunnelRequest("Name_example"), openapiclient.PatchedWritableTunnelTerminationRequest_role("peer"), "TerminationType_example")} // []TunnelTerminationRequest | 
+	bulkTunnelTerminationRequest := []openapiclient.BulkTunnelTerminationRequest{*openapiclient.NewBulkTunnelTerminationRequest(int64(123), int64(123), openapiclient.TunnelTerminationRoleValue("peer"), "TerminationType_example")} // []BulkTunnelTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsBulkUpdate(context.Background()).TunnelTerminationRequest(tunnelTerminationRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsBulkUpdate(context.Background()).BulkTunnelTerminationRequest(bulkTunnelTerminationRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelTerminationsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6457,7 +6911,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelTerminationsBulkU
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelTerminationRequest** | [**[]TunnelTerminationRequest**](TunnelTerminationRequest.md) |  | 
+ **bulkTunnelTerminationRequest** | [**[]BulkTunnelTerminationRequest**](BulkTunnelTerminationRequest.md) |  | 
 
 ### Return type
 
@@ -6498,7 +6952,7 @@ import (
 )
 
 func main() {
-	writableTunnelTerminationRequest := *openapiclient.NewWritableTunnelTerminationRequest(*openapiclient.NewBriefTunnelRequest("Name_example"), "TerminationType_example") // WritableTunnelTerminationRequest | 
+	writableTunnelTerminationRequest := *openapiclient.NewWritableTunnelTerminationRequest(int64(123), "TerminationType_example") // WritableTunnelTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -6564,7 +7018,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel termination.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel termination.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -6582,7 +7036,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel termination. | 
+**id** | **int64** | A unique integer value identifying this tunnel termination. | 
 
 ### Other Parameters
 
@@ -6613,7 +7067,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelTerminationsList
 
-> PaginatedTunnelTerminationList VpnTunnelTerminationsList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Ordering(ordering).OutsideIpId(outsideIpId).OutsideIpIdN(outsideIpIdN).Q(q).Role(role).RoleEmpty(roleEmpty).RoleIc(roleIc).RoleIe(roleIe).RoleIew(roleIew).RoleIsw(roleIsw).RoleN(roleN).RoleNic(roleNic).RoleNie(roleNie).RoleNiew(roleNiew).RoleNisw(roleNisw).Tag(tag).TagN(tagN).TerminationId(terminationId).TerminationIdEmpty(terminationIdEmpty).TerminationIdGt(terminationIdGt).TerminationIdGte(terminationIdGte).TerminationIdLt(terminationIdLt).TerminationIdLte(terminationIdLte).TerminationIdN(terminationIdN).TerminationType(terminationType).TerminationTypeN(terminationTypeN).Tunnel(tunnel).TunnelN(tunnelN).TunnelId(tunnelId).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
+> PaginatedTunnelTerminationList VpnTunnelTerminationsList(ctx).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Omit(omit).Ordering(ordering).OutsideIpId(outsideIpId).OutsideIpIdN(outsideIpIdN).Q(q).Role(role).RoleEmpty(roleEmpty).RoleIc(roleIc).RoleIe(roleIe).RoleIew(roleIew).RoleIregex(roleIregex).RoleIsw(roleIsw).RoleN(roleN).RoleNic(roleNic).RoleNie(roleNie).RoleNiew(roleNiew).RoleNisw(roleNisw).RoleRegex(roleRegex).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).TerminationId(terminationId).TerminationIdEmpty(terminationIdEmpty).TerminationIdGt(terminationIdGt).TerminationIdGte(terminationIdGte).TerminationIdLt(terminationIdLt).TerminationIdLte(terminationIdLte).TerminationIdN(terminationIdN).TerminationType(terminationType).TerminationTypeN(terminationTypeN).Tunnel(tunnel).TunnelN(tunnelN).TunnelId(tunnelId).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
 
 
 
@@ -6633,27 +7087,29 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdN := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	interface_ := []string{"Inner_example"} // []string | Interface (name) (optional)
 	interfaceN := []string{"Inner_example"} // []string | Interface (name) (optional)
-	interfaceId := []int32{int32(123)} // []int32 | Interface (ID) (optional)
-	interfaceIdN := []int32{int32(123)} // []int32 | Interface (ID) (optional)
+	interfaceId := []int64{int64(123)} // []int64 | Interface (ID) (optional)
+	interfaceIdN := []int64{int64(123)} // []int64 | Interface (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -6662,45 +7118,53 @@ func main() {
 	limit := int32(56) // int32 | Number of results to return per page. (optional)
 	modifiedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
-	outsideIpId := []int32{int32(123)} // []int32 | Outside IP (ID) (optional)
-	outsideIpIdN := []int32{int32(123)} // []int32 | Outside IP (ID) (optional)
+	outsideIpId := []int64{int64(123)} // []int64 | Outside IP (ID) (optional)
+	outsideIpIdN := []int64{int64(123)} // []int64 | Outside IP (ID) (optional)
 	q := "q_example" // string | Search (optional)
 	role := []string{"Inner_example"} // []string |  (optional)
 	roleEmpty := true // bool |  (optional)
 	roleIc := []string{"Inner_example"} // []string |  (optional)
 	roleIe := []string{"Inner_example"} // []string |  (optional)
 	roleIew := []string{"Inner_example"} // []string |  (optional)
+	roleIregex := []string{"Inner_example"} // []string |  (optional)
 	roleIsw := []string{"Inner_example"} // []string |  (optional)
 	roleN := []string{"Inner_example"} // []string |  (optional)
 	roleNic := []string{"Inner_example"} // []string |  (optional)
 	roleNie := []string{"Inner_example"} // []string |  (optional)
 	roleNiew := []string{"Inner_example"} // []string |  (optional)
 	roleNisw := []string{"Inner_example"} // []string |  (optional)
+	roleRegex := []string{"Inner_example"} // []string |  (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
-	terminationId := []int32{int32(123)} // []int32 |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
+	terminationId := []int64{int64(123)} // []int64 |  (optional)
 	terminationIdEmpty := true // bool |  (optional)
-	terminationIdGt := []int32{int32(123)} // []int32 |  (optional)
-	terminationIdGte := []int32{int32(123)} // []int32 |  (optional)
-	terminationIdLt := []int32{int32(123)} // []int32 |  (optional)
-	terminationIdLte := []int32{int32(123)} // []int32 |  (optional)
-	terminationIdN := []int32{int32(123)} // []int32 |  (optional)
-	terminationType := "terminationType_example" // string |  (optional)
-	terminationTypeN := "terminationTypeN_example" // string |  (optional)
+	terminationIdGt := []int64{int64(123)} // []int64 |  (optional)
+	terminationIdGte := []int64{int64(123)} // []int64 |  (optional)
+	terminationIdLt := []int64{int64(123)} // []int64 |  (optional)
+	terminationIdLte := []int64{int64(123)} // []int64 |  (optional)
+	terminationIdN := []int64{int64(123)} // []int64 |  (optional)
+	terminationType := []string{"Inner_example"} // []string |  (optional)
+	terminationTypeN := []string{"Inner_example"} // []string |  (optional)
 	tunnel := []string{"Inner_example"} // []string | Tunnel (name) (optional)
 	tunnelN := []string{"Inner_example"} // []string | Tunnel (name) (optional)
-	tunnelId := []int32{int32(123)} // []int32 | Tunnel (ID) (optional)
-	tunnelIdN := []int32{int32(123)} // []int32 | Tunnel (ID) (optional)
+	tunnelId := []int64{int64(123)} // []int64 | Tunnel (ID) (optional)
+	tunnelIdN := []int64{int64(123)} // []int64 | Tunnel (ID) (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 	vminterface := []string{"Inner_example"} // []string | VM interface (name) (optional)
 	vminterfaceN := []string{"Inner_example"} // []string | VM interface (name) (optional)
-	vminterfaceId := []int32{int32(123)} // []int32 | VM interface (ID) (optional)
-	vminterfaceIdN := []int32{int32(123)} // []int32 | VM interface (ID) (optional)
+	vminterfaceId := []int64{int64(123)} // []int64 | VM interface (ID) (optional)
+	vminterfaceIdN := []int64{int64(123)} // []int64 | VM interface (ID) (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Ordering(ordering).OutsideIpId(outsideIpId).OutsideIpIdN(outsideIpIdN).Q(q).Role(role).RoleEmpty(roleEmpty).RoleIc(roleIc).RoleIe(roleIe).RoleIew(roleIew).RoleIsw(roleIsw).RoleN(roleN).RoleNic(roleNic).RoleNie(roleNie).RoleNiew(roleNiew).RoleNisw(roleNisw).Tag(tag).TagN(tagN).TerminationId(terminationId).TerminationIdEmpty(terminationIdEmpty).TerminationIdGt(terminationIdGt).TerminationIdGte(terminationIdGte).TerminationIdLt(terminationIdLt).TerminationIdLte(terminationIdLte).TerminationIdN(terminationIdN).TerminationType(terminationType).TerminationTypeN(terminationTypeN).Tunnel(tunnel).TunnelN(tunnelN).TunnelId(tunnelId).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsList(context.Background()).Brief(brief).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Fields(fields).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).Interface_(interface_).InterfaceN(interfaceN).InterfaceId(interfaceId).InterfaceIdN(interfaceIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Offset(offset).Omit(omit).Ordering(ordering).OutsideIpId(outsideIpId).OutsideIpIdN(outsideIpIdN).Q(q).Role(role).RoleEmpty(roleEmpty).RoleIc(roleIc).RoleIe(roleIe).RoleIew(roleIew).RoleIregex(roleIregex).RoleIsw(roleIsw).RoleN(roleN).RoleNic(roleNic).RoleNie(roleNie).RoleNiew(roleNiew).RoleNisw(roleNisw).RoleRegex(roleRegex).Start(start).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).TerminationId(terminationId).TerminationIdEmpty(terminationIdEmpty).TerminationIdGt(terminationIdGt).TerminationIdGte(terminationIdGte).TerminationIdLt(terminationIdLt).TerminationIdLte(terminationIdLte).TerminationIdN(terminationIdN).TerminationType(terminationType).TerminationTypeN(terminationTypeN).Tunnel(tunnel).TunnelN(tunnelN).TunnelId(tunnelId).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Vminterface(vminterface).VminterfaceN(vminterfaceN).VminterfaceId(vminterfaceId).VminterfaceIdN(vminterfaceIdN).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelTerminationsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6721,27 +7185,29 @@ Other parameters are passed through a pointer to a apiVpnTunnelTerminationsListR
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
  **createdLte** | [**[]time.Time**](time.Time.md) |  | 
  **createdN** | [**[]time.Time**](time.Time.md) |  | 
  **createdByRequest** | **string** |  | 
- **id** | **[]int32** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **interface_** | **[]string** | Interface (name) | 
  **interfaceN** | **[]string** | Interface (name) | 
- **interfaceId** | **[]int32** | Interface (ID) | 
- **interfaceIdN** | **[]int32** | Interface (ID) | 
+ **interfaceId** | **[]int64** | Interface (ID) | 
+ **interfaceIdN** | **[]int64** | Interface (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -6750,41 +7216,49 @@ Name | Type | Description  | Notes
  **limit** | **int32** | Number of results to return per page. | 
  **modifiedByRequest** | **string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
- **outsideIpId** | **[]int32** | Outside IP (ID) | 
- **outsideIpIdN** | **[]int32** | Outside IP (ID) | 
+ **outsideIpId** | **[]int64** | Outside IP (ID) | 
+ **outsideIpIdN** | **[]int64** | Outside IP (ID) | 
  **q** | **string** | Search | 
  **role** | **[]string** |  | 
  **roleEmpty** | **bool** |  | 
  **roleIc** | **[]string** |  | 
  **roleIe** | **[]string** |  | 
  **roleIew** | **[]string** |  | 
+ **roleIregex** | **[]string** |  | 
  **roleIsw** | **[]string** |  | 
  **roleN** | **[]string** |  | 
  **roleNic** | **[]string** |  | 
  **roleNie** | **[]string** |  | 
  **roleNiew** | **[]string** |  | 
  **roleNisw** | **[]string** |  | 
+ **roleRegex** | **[]string** |  | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
- **terminationId** | **[]int32** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
+ **terminationId** | **[]int64** |  | 
  **terminationIdEmpty** | **bool** |  | 
- **terminationIdGt** | **[]int32** |  | 
- **terminationIdGte** | **[]int32** |  | 
- **terminationIdLt** | **[]int32** |  | 
- **terminationIdLte** | **[]int32** |  | 
- **terminationIdN** | **[]int32** |  | 
- **terminationType** | **string** |  | 
- **terminationTypeN** | **string** |  | 
+ **terminationIdGt** | **[]int64** |  | 
+ **terminationIdGte** | **[]int64** |  | 
+ **terminationIdLt** | **[]int64** |  | 
+ **terminationIdLte** | **[]int64** |  | 
+ **terminationIdN** | **[]int64** |  | 
+ **terminationType** | **[]string** |  | 
+ **terminationTypeN** | **[]string** |  | 
  **tunnel** | **[]string** | Tunnel (name) | 
  **tunnelN** | **[]string** | Tunnel (name) | 
- **tunnelId** | **[]int32** | Tunnel (ID) | 
- **tunnelIdN** | **[]int32** | Tunnel (ID) | 
+ **tunnelId** | **[]int64** | Tunnel (ID) | 
+ **tunnelIdN** | **[]int64** | Tunnel (ID) | 
  **updatedByRequest** | **string** |  | 
  **vminterface** | **[]string** | VM interface (name) | 
  **vminterfaceN** | **[]string** | VM interface (name) | 
- **vminterfaceId** | **[]int32** | VM interface (ID) | 
- **vminterfaceIdN** | **[]int32** | VM interface (ID) | 
+ **vminterfaceId** | **[]int64** | VM interface (ID) | 
+ **vminterfaceIdN** | **[]int64** | VM interface (ID) | 
 
 ### Return type
 
@@ -6825,7 +7299,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel termination.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel termination.
 	patchedWritableTunnelTerminationRequest := *openapiclient.NewPatchedWritableTunnelTerminationRequest() // PatchedWritableTunnelTerminationRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -6846,7 +7320,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel termination. | 
+**id** | **int64** | A unique integer value identifying this tunnel termination. | 
 
 ### Other Parameters
 
@@ -6878,7 +7352,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelTerminationsRetrieve
 
-> TunnelTermination VpnTunnelTerminationsRetrieve(ctx, id).Execute()
+> TunnelTermination VpnTunnelTerminationsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -6897,11 +7371,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel termination.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel termination.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelTerminationsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelTerminationsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -6917,7 +7394,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel termination. | 
+**id** | **int64** | A unique integer value identifying this tunnel termination. | 
 
 ### Other Parameters
 
@@ -6927,6 +7404,9 @@ Other parameters are passed through a pointer to a apiVpnTunnelTerminationsRetri
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -6967,8 +7447,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel termination.
-	writableTunnelTerminationRequest := *openapiclient.NewWritableTunnelTerminationRequest(*openapiclient.NewBriefTunnelRequest("Name_example"), "TerminationType_example") // WritableTunnelTerminationRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this tunnel termination.
+	writableTunnelTerminationRequest := *openapiclient.NewWritableTunnelTerminationRequest(int64(123), "TerminationType_example") // WritableTunnelTerminationRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -6988,7 +7468,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel termination. | 
+**id** | **int64** | A unique integer value identifying this tunnel termination. | 
 
 ### Other Parameters
 
@@ -7039,7 +7519,7 @@ import (
 )
 
 func main() {
-	tunnelRequest := []openapiclient.TunnelRequest{*openapiclient.NewTunnelRequest("Name_example", openapiclient.PatchedWritableTunnelRequest_status("planned"), openapiclient.PatchedWritableTunnelRequest_encapsulation("ipsec-transport"))} // []TunnelRequest | 
+	tunnelRequest := []openapiclient.TunnelRequest{*openapiclient.NewTunnelRequest("Name_example", openapiclient.TunnelStatusValue("planned"), openapiclient.TunnelEncapsulationValue("ipsec-transport"))} // []TunnelRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -7075,7 +7555,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json, multipart/form-data
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -7084,7 +7564,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelsBulkPartialUpdate
 
-> []Tunnel VpnTunnelsBulkPartialUpdate(ctx).TunnelRequest(tunnelRequest).Execute()
+> []Tunnel VpnTunnelsBulkPartialUpdate(ctx).PatchedBulkTunnelRequest(patchedBulkTunnelRequest).Execute()
 
 
 
@@ -7103,11 +7583,11 @@ import (
 )
 
 func main() {
-	tunnelRequest := []openapiclient.TunnelRequest{*openapiclient.NewTunnelRequest("Name_example", openapiclient.PatchedWritableTunnelRequest_status("planned"), openapiclient.PatchedWritableTunnelRequest_encapsulation("ipsec-transport"))} // []TunnelRequest | 
+	patchedBulkTunnelRequest := []openapiclient.PatchedBulkTunnelRequest{*openapiclient.NewPatchedBulkTunnelRequest(int64(123))} // []PatchedBulkTunnelRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelsBulkPartialUpdate(context.Background()).TunnelRequest(tunnelRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelsBulkPartialUpdate(context.Background()).PatchedBulkTunnelRequest(patchedBulkTunnelRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelsBulkPartialUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7128,7 +7608,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelsBulkPartialUpdat
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelRequest** | [**[]TunnelRequest**](TunnelRequest.md) |  | 
+ **patchedBulkTunnelRequest** | [**[]PatchedBulkTunnelRequest**](PatchedBulkTunnelRequest.md) |  | 
 
 ### Return type
 
@@ -7150,7 +7630,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelsBulkUpdate
 
-> []Tunnel VpnTunnelsBulkUpdate(ctx).TunnelRequest(tunnelRequest).Execute()
+> []Tunnel VpnTunnelsBulkUpdate(ctx).BulkTunnelRequest(bulkTunnelRequest).Execute()
 
 
 
@@ -7169,11 +7649,11 @@ import (
 )
 
 func main() {
-	tunnelRequest := []openapiclient.TunnelRequest{*openapiclient.NewTunnelRequest("Name_example", openapiclient.PatchedWritableTunnelRequest_status("planned"), openapiclient.PatchedWritableTunnelRequest_encapsulation("ipsec-transport"))} // []TunnelRequest | 
+	bulkTunnelRequest := []openapiclient.BulkTunnelRequest{*openapiclient.NewBulkTunnelRequest(int64(123), "Name_example", openapiclient.TunnelStatusValue("planned"), openapiclient.TunnelEncapsulationValue("ipsec-transport"))} // []BulkTunnelRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelsBulkUpdate(context.Background()).TunnelRequest(tunnelRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelsBulkUpdate(context.Background()).BulkTunnelRequest(bulkTunnelRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelsBulkUpdate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7194,7 +7674,7 @@ Other parameters are passed through a pointer to a apiVpnTunnelsBulkUpdateReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **tunnelRequest** | [**[]TunnelRequest**](TunnelRequest.md) |  | 
+ **bulkTunnelRequest** | [**[]BulkTunnelRequest**](BulkTunnelRequest.md) |  | 
 
 ### Return type
 
@@ -7235,7 +7715,7 @@ import (
 )
 
 func main() {
-	writableTunnelRequest := *openapiclient.NewWritableTunnelRequest("Name_example", openapiclient.PatchedWritableTunnelRequest_encapsulation("ipsec-transport")) // WritableTunnelRequest | 
+	writableTunnelRequest := *openapiclient.NewWritableTunnelRequest("Name_example", openapiclient.TunnelEncapsulationValue("ipsec-transport")) // WritableTunnelRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -7301,7 +7781,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -7319,7 +7799,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel. | 
+**id** | **int64** | A unique integer value identifying this tunnel. | 
 
 ### Other Parameters
 
@@ -7350,7 +7830,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelsList
 
-> PaginatedTunnelList VpnTunnelsList(ctx).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Encapsulation(encapsulation).EncapsulationEmpty(encapsulationEmpty).EncapsulationIc(encapsulationIc).EncapsulationIe(encapsulationIe).EncapsulationIew(encapsulationIew).EncapsulationIsw(encapsulationIsw).EncapsulationN(encapsulationN).EncapsulationNic(encapsulationNic).EncapsulationNie(encapsulationNie).EncapsulationNiew(encapsulationNiew).EncapsulationNisw(encapsulationNisw).Group(group).GroupN(groupN).GroupId(groupId).GroupIdN(groupIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProfile(ipsecProfile).IpsecProfileN(ipsecProfileN).IpsecProfileId(ipsecProfileId).IpsecProfileIdN(ipsecProfileIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).Tag(tag).TagN(tagN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).TunnelId(tunnelId).TunnelIdEmpty(tunnelIdEmpty).TunnelIdGt(tunnelIdGt).TunnelIdGte(tunnelIdGte).TunnelIdLt(tunnelIdLt).TunnelIdLte(tunnelIdLte).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Execute()
+> PaginatedTunnelList VpnTunnelsList(ctx).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Encapsulation(encapsulation).EncapsulationEmpty(encapsulationEmpty).EncapsulationIc(encapsulationIc).EncapsulationIe(encapsulationIe).EncapsulationIew(encapsulationIew).EncapsulationIregex(encapsulationIregex).EncapsulationIsw(encapsulationIsw).EncapsulationN(encapsulationN).EncapsulationNic(encapsulationNic).EncapsulationNie(encapsulationNie).EncapsulationNiew(encapsulationNiew).EncapsulationNisw(encapsulationNisw).EncapsulationRegex(encapsulationRegex).Fields(fields).Group(group).GroupN(groupN).GroupId(groupId).GroupIdN(groupIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProfile(ipsecProfile).IpsecProfileN(ipsecProfileN).IpsecProfileId(ipsecProfileId).IpsecProfileIdN(ipsecProfileIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Start(start).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIregex(statusIregex).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).StatusRegex(statusRegex).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).TunnelId(tunnelId).TunnelIdEmpty(tunnelIdEmpty).TunnelIdGt(tunnelIdGt).TunnelIdGte(tunnelIdGte).TunnelIdLt(tunnelIdLt).TunnelIdLte(tunnelIdLte).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Execute()
 
 
 
@@ -7370,8 +7850,15 @@ import (
 )
 
 func main() {
+	brief := true // bool | Return only brief fields for each object. (optional)
+	contact := []int64{int64(123)} // []int64 | Contact (optional)
+	contactN := []int64{int64(123)} // []int64 | Contact (optional)
+	contactGroup := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactGroupN := []int64{int64(123)} // []int64 | Contact group (optional)
+	contactRole := []int64{int64(123)} // []int64 | Contact Role (optional)
+	contactRoleN := []int64{int64(123)} // []int64 | Contact Role (optional)
 	created := []time.Time{time.Now()} // []time.Time |  (optional)
-	createdEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	createdEmpty := true // bool |  (optional)
 	createdGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	createdLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -7383,40 +7870,45 @@ func main() {
 	descriptionIc := []string{"Inner_example"} // []string |  (optional)
 	descriptionIe := []string{"Inner_example"} // []string |  (optional)
 	descriptionIew := []string{"Inner_example"} // []string |  (optional)
+	descriptionIregex := []string{"Inner_example"} // []string |  (optional)
 	descriptionIsw := []string{"Inner_example"} // []string |  (optional)
 	descriptionN := []string{"Inner_example"} // []string |  (optional)
 	descriptionNic := []string{"Inner_example"} // []string |  (optional)
 	descriptionNie := []string{"Inner_example"} // []string |  (optional)
 	descriptionNiew := []string{"Inner_example"} // []string |  (optional)
 	descriptionNisw := []string{"Inner_example"} // []string |  (optional)
+	descriptionRegex := []string{"Inner_example"} // []string |  (optional)
 	encapsulation := []string{"Inner_example"} // []string |  (optional)
 	encapsulationEmpty := true // bool |  (optional)
 	encapsulationIc := []string{"Inner_example"} // []string |  (optional)
 	encapsulationIe := []string{"Inner_example"} // []string |  (optional)
 	encapsulationIew := []string{"Inner_example"} // []string |  (optional)
+	encapsulationIregex := []string{"Inner_example"} // []string |  (optional)
 	encapsulationIsw := []string{"Inner_example"} // []string |  (optional)
 	encapsulationN := []string{"Inner_example"} // []string |  (optional)
 	encapsulationNic := []string{"Inner_example"} // []string |  (optional)
 	encapsulationNie := []string{"Inner_example"} // []string |  (optional)
 	encapsulationNiew := []string{"Inner_example"} // []string |  (optional)
 	encapsulationNisw := []string{"Inner_example"} // []string |  (optional)
+	encapsulationRegex := []string{"Inner_example"} // []string |  (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
 	group := []string{"Inner_example"} // []string | Tunnel group (slug) (optional)
 	groupN := []string{"Inner_example"} // []string | Tunnel group (slug) (optional)
-	groupId := []*int32{int32(123)} // []*int32 | Tunnel group (ID) (optional)
-	groupIdN := []*int32{int32(123)} // []*int32 | Tunnel group (ID) (optional)
-	id := []int32{int32(123)} // []int32 |  (optional)
+	groupId := []*int64{int64(123)} // []*int64 | Tunnel group (ID) (optional)
+	groupIdN := []*int64{int64(123)} // []*int64 | Tunnel group (ID) (optional)
+	id := []int64{int64(123)} // []int64 |  (optional)
 	idEmpty := true // bool |  (optional)
-	idGt := []int32{int32(123)} // []int32 |  (optional)
-	idGte := []int32{int32(123)} // []int32 |  (optional)
-	idLt := []int32{int32(123)} // []int32 |  (optional)
-	idLte := []int32{int32(123)} // []int32 |  (optional)
-	idN := []int32{int32(123)} // []int32 |  (optional)
+	idGt := []int64{int64(123)} // []int64 |  (optional)
+	idGte := []int64{int64(123)} // []int64 |  (optional)
+	idLt := []int64{int64(123)} // []int64 |  (optional)
+	idLte := []int64{int64(123)} // []int64 |  (optional)
+	idN := []int64{int64(123)} // []int64 |  (optional)
 	ipsecProfile := []string{"Inner_example"} // []string | IPSec profile (name) (optional)
 	ipsecProfileN := []string{"Inner_example"} // []string | IPSec profile (name) (optional)
-	ipsecProfileId := []*int32{int32(123)} // []*int32 | IPSec profile (ID) (optional)
-	ipsecProfileIdN := []*int32{int32(123)} // []*int32 | IPSec profile (ID) (optional)
+	ipsecProfileId := []*int64{int64(123)} // []*int64 | IPSec profile (ID) (optional)
+	ipsecProfileIdN := []*int64{int64(123)} // []*int64 | IPSec profile (ID) (optional)
 	lastUpdated := []time.Time{time.Now()} // []time.Time |  (optional)
-	lastUpdatedEmpty := []time.Time{time.Now()} // []time.Time |  (optional)
+	lastUpdatedEmpty := true // bool |  (optional)
 	lastUpdatedGt := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedGte := []time.Time{time.Now()} // []time.Time |  (optional)
 	lastUpdatedLt := []time.Time{time.Now()} // []time.Time |  (optional)
@@ -7429,48 +7921,66 @@ func main() {
 	nameIc := []string{"Inner_example"} // []string |  (optional)
 	nameIe := []string{"Inner_example"} // []string |  (optional)
 	nameIew := []string{"Inner_example"} // []string |  (optional)
+	nameIregex := []string{"Inner_example"} // []string |  (optional)
 	nameIsw := []string{"Inner_example"} // []string |  (optional)
 	nameN := []string{"Inner_example"} // []string |  (optional)
 	nameNic := []string{"Inner_example"} // []string |  (optional)
 	nameNie := []string{"Inner_example"} // []string |  (optional)
 	nameNiew := []string{"Inner_example"} // []string |  (optional)
 	nameNisw := []string{"Inner_example"} // []string |  (optional)
+	nameRegex := []string{"Inner_example"} // []string |  (optional)
 	offset := int32(56) // int32 | The initial index from which to return the results. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 	ordering := "ordering_example" // string | Which field to use when ordering the results. (optional)
+	owner := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerN := []string{"Inner_example"} // []string | Owner (name) (optional)
+	ownerGroup := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupN := []string{"Inner_example"} // []string | Owner Group (name) (optional)
+	ownerGroupId := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerGroupIdN := []int64{int64(123)} // []int64 | Owner Group (ID) (optional)
+	ownerId := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
+	ownerIdN := []*int64{int64(123)} // []*int64 | Owner (ID) (optional)
 	q := "q_example" // string | Search (optional)
+	start := int32(56) // int32 | Cursor-based pagination: return results with pk >= start, ordered by pk. Mutually exclusive with offset. (optional)
 	status := []string{"Inner_example"} // []string |  (optional)
 	statusEmpty := true // bool |  (optional)
 	statusIc := []string{"Inner_example"} // []string |  (optional)
 	statusIe := []string{"Inner_example"} // []string |  (optional)
 	statusIew := []string{"Inner_example"} // []string |  (optional)
+	statusIregex := []string{"Inner_example"} // []string |  (optional)
 	statusIsw := []string{"Inner_example"} // []string |  (optional)
 	statusN := []string{"Inner_example"} // []string |  (optional)
 	statusNic := []string{"Inner_example"} // []string |  (optional)
 	statusNie := []string{"Inner_example"} // []string |  (optional)
 	statusNiew := []string{"Inner_example"} // []string |  (optional)
 	statusNisw := []string{"Inner_example"} // []string |  (optional)
+	statusRegex := []string{"Inner_example"} // []string |  (optional)
 	tag := []string{"Inner_example"} // []string |  (optional)
+	tagAny := []string{"Inner_example"} // []string |  (optional)
 	tagN := []string{"Inner_example"} // []string |  (optional)
+	tagId := []int64{int64(123)} // []int64 |  (optional)
+	tagIdAny := []int64{int64(123)} // []int64 |  (optional)
+	tagIdN := []int64{int64(123)} // []int64 |  (optional)
 	tenant := []string{"Inner_example"} // []string | Tenant (slug) (optional)
 	tenantN := []string{"Inner_example"} // []string | Tenant (slug) (optional)
-	tenantGroup := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupN := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupId := []string{"Inner_example"} // []string |  (optional)
-	tenantGroupIdN := []string{"Inner_example"} // []string |  (optional)
-	tenantId := []*int32{int32(123)} // []*int32 | Tenant (ID) (optional)
-	tenantIdN := []*int32{int32(123)} // []*int32 | Tenant (ID) (optional)
-	tunnelId := []int32{int32(123)} // []int32 |  (optional)
+	tenantGroup := []string{"Inner_example"} // []string | Tenant Group (slug) (optional)
+	tenantGroupN := []string{"Inner_example"} // []string | Tenant Group (slug) (optional)
+	tenantGroupId := []int64{int64(123)} // []int64 | Tenant Group (ID) (optional)
+	tenantGroupIdN := []int64{int64(123)} // []int64 | Tenant Group (ID) (optional)
+	tenantId := []*int64{int64(123)} // []*int64 | Tenant (ID) (optional)
+	tenantIdN := []*int64{int64(123)} // []*int64 | Tenant (ID) (optional)
+	tunnelId := []int64{int64(123)} // []int64 |  (optional)
 	tunnelIdEmpty := true // bool |  (optional)
-	tunnelIdGt := []int32{int32(123)} // []int32 |  (optional)
-	tunnelIdGte := []int32{int32(123)} // []int32 |  (optional)
-	tunnelIdLt := []int32{int32(123)} // []int32 |  (optional)
-	tunnelIdLte := []int32{int32(123)} // []int32 |  (optional)
-	tunnelIdN := []int32{int32(123)} // []int32 |  (optional)
+	tunnelIdGt := []int64{int64(123)} // []int64 |  (optional)
+	tunnelIdGte := []int64{int64(123)} // []int64 |  (optional)
+	tunnelIdLt := []int64{int64(123)} // []int64 |  (optional)
+	tunnelIdLte := []int64{int64(123)} // []int64 |  (optional)
+	tunnelIdN := []int64{int64(123)} // []int64 |  (optional)
 	updatedByRequest := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelsList(context.Background()).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).Encapsulation(encapsulation).EncapsulationEmpty(encapsulationEmpty).EncapsulationIc(encapsulationIc).EncapsulationIe(encapsulationIe).EncapsulationIew(encapsulationIew).EncapsulationIsw(encapsulationIsw).EncapsulationN(encapsulationN).EncapsulationNic(encapsulationNic).EncapsulationNie(encapsulationNie).EncapsulationNiew(encapsulationNiew).EncapsulationNisw(encapsulationNisw).Group(group).GroupN(groupN).GroupId(groupId).GroupIdN(groupIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProfile(ipsecProfile).IpsecProfileN(ipsecProfileN).IpsecProfileId(ipsecProfileId).IpsecProfileIdN(ipsecProfileIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).Offset(offset).Ordering(ordering).Q(q).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).Tag(tag).TagN(tagN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).TunnelId(tunnelId).TunnelIdEmpty(tunnelIdEmpty).TunnelIdGt(tunnelIdGt).TunnelIdGte(tunnelIdGte).TunnelIdLt(tunnelIdLt).TunnelIdLte(tunnelIdLte).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelsList(context.Background()).Brief(brief).Contact(contact).ContactN(contactN).ContactGroup(contactGroup).ContactGroupN(contactGroupN).ContactRole(contactRole).ContactRoleN(contactRoleN).Created(created).CreatedEmpty(createdEmpty).CreatedGt(createdGt).CreatedGte(createdGte).CreatedLt(createdLt).CreatedLte(createdLte).CreatedN(createdN).CreatedByRequest(createdByRequest).Description(description).DescriptionEmpty(descriptionEmpty).DescriptionIc(descriptionIc).DescriptionIe(descriptionIe).DescriptionIew(descriptionIew).DescriptionIregex(descriptionIregex).DescriptionIsw(descriptionIsw).DescriptionN(descriptionN).DescriptionNic(descriptionNic).DescriptionNie(descriptionNie).DescriptionNiew(descriptionNiew).DescriptionNisw(descriptionNisw).DescriptionRegex(descriptionRegex).Encapsulation(encapsulation).EncapsulationEmpty(encapsulationEmpty).EncapsulationIc(encapsulationIc).EncapsulationIe(encapsulationIe).EncapsulationIew(encapsulationIew).EncapsulationIregex(encapsulationIregex).EncapsulationIsw(encapsulationIsw).EncapsulationN(encapsulationN).EncapsulationNic(encapsulationNic).EncapsulationNie(encapsulationNie).EncapsulationNiew(encapsulationNiew).EncapsulationNisw(encapsulationNisw).EncapsulationRegex(encapsulationRegex).Fields(fields).Group(group).GroupN(groupN).GroupId(groupId).GroupIdN(groupIdN).Id(id).IdEmpty(idEmpty).IdGt(idGt).IdGte(idGte).IdLt(idLt).IdLte(idLte).IdN(idN).IpsecProfile(ipsecProfile).IpsecProfileN(ipsecProfileN).IpsecProfileId(ipsecProfileId).IpsecProfileIdN(ipsecProfileIdN).LastUpdated(lastUpdated).LastUpdatedEmpty(lastUpdatedEmpty).LastUpdatedGt(lastUpdatedGt).LastUpdatedGte(lastUpdatedGte).LastUpdatedLt(lastUpdatedLt).LastUpdatedLte(lastUpdatedLte).LastUpdatedN(lastUpdatedN).Limit(limit).ModifiedByRequest(modifiedByRequest).Name(name).NameEmpty(nameEmpty).NameIc(nameIc).NameIe(nameIe).NameIew(nameIew).NameIregex(nameIregex).NameIsw(nameIsw).NameN(nameN).NameNic(nameNic).NameNie(nameNie).NameNiew(nameNiew).NameNisw(nameNisw).NameRegex(nameRegex).Offset(offset).Omit(omit).Ordering(ordering).Owner(owner).OwnerN(ownerN).OwnerGroup(ownerGroup).OwnerGroupN(ownerGroupN).OwnerGroupId(ownerGroupId).OwnerGroupIdN(ownerGroupIdN).OwnerId(ownerId).OwnerIdN(ownerIdN).Q(q).Start(start).Status(status).StatusEmpty(statusEmpty).StatusIc(statusIc).StatusIe(statusIe).StatusIew(statusIew).StatusIregex(statusIregex).StatusIsw(statusIsw).StatusN(statusN).StatusNic(statusNic).StatusNie(statusNie).StatusNiew(statusNiew).StatusNisw(statusNisw).StatusRegex(statusRegex).Tag(tag).TagAny(tagAny).TagN(tagN).TagId(tagId).TagIdAny(tagIdAny).TagIdN(tagIdN).Tenant(tenant).TenantN(tenantN).TenantGroup(tenantGroup).TenantGroupN(tenantGroupN).TenantGroupId(tenantGroupId).TenantGroupIdN(tenantGroupIdN).TenantId(tenantId).TenantIdN(tenantIdN).TunnelId(tunnelId).TunnelIdEmpty(tunnelIdEmpty).TunnelIdGt(tunnelIdGt).TunnelIdGte(tunnelIdGte).TunnelIdLt(tunnelIdLt).TunnelIdLte(tunnelIdLte).TunnelIdN(tunnelIdN).UpdatedByRequest(updatedByRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelsList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7491,8 +8001,15 @@ Other parameters are passed through a pointer to a apiVpnTunnelsListRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **contact** | **[]int64** | Contact | 
+ **contactN** | **[]int64** | Contact | 
+ **contactGroup** | **[]int64** | Contact group | 
+ **contactGroupN** | **[]int64** | Contact group | 
+ **contactRole** | **[]int64** | Contact Role | 
+ **contactRoleN** | **[]int64** | Contact Role | 
  **created** | [**[]time.Time**](time.Time.md) |  | 
- **createdEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **createdEmpty** | **bool** |  | 
  **createdGt** | [**[]time.Time**](time.Time.md) |  | 
  **createdGte** | [**[]time.Time**](time.Time.md) |  | 
  **createdLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -7504,40 +8021,45 @@ Name | Type | Description  | Notes
  **descriptionIc** | **[]string** |  | 
  **descriptionIe** | **[]string** |  | 
  **descriptionIew** | **[]string** |  | 
+ **descriptionIregex** | **[]string** |  | 
  **descriptionIsw** | **[]string** |  | 
  **descriptionN** | **[]string** |  | 
  **descriptionNic** | **[]string** |  | 
  **descriptionNie** | **[]string** |  | 
  **descriptionNiew** | **[]string** |  | 
  **descriptionNisw** | **[]string** |  | 
+ **descriptionRegex** | **[]string** |  | 
  **encapsulation** | **[]string** |  | 
  **encapsulationEmpty** | **bool** |  | 
  **encapsulationIc** | **[]string** |  | 
  **encapsulationIe** | **[]string** |  | 
  **encapsulationIew** | **[]string** |  | 
+ **encapsulationIregex** | **[]string** |  | 
  **encapsulationIsw** | **[]string** |  | 
  **encapsulationN** | **[]string** |  | 
  **encapsulationNic** | **[]string** |  | 
  **encapsulationNie** | **[]string** |  | 
  **encapsulationNiew** | **[]string** |  | 
  **encapsulationNisw** | **[]string** |  | 
+ **encapsulationRegex** | **[]string** |  | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
  **group** | **[]string** | Tunnel group (slug) | 
  **groupN** | **[]string** | Tunnel group (slug) | 
- **groupId** | **[]int32** | Tunnel group (ID) | 
- **groupIdN** | **[]int32** | Tunnel group (ID) | 
- **id** | **[]int32** |  | 
+ **groupId** | **[]int64** | Tunnel group (ID) | 
+ **groupIdN** | **[]int64** | Tunnel group (ID) | 
+ **id** | **[]int64** |  | 
  **idEmpty** | **bool** |  | 
- **idGt** | **[]int32** |  | 
- **idGte** | **[]int32** |  | 
- **idLt** | **[]int32** |  | 
- **idLte** | **[]int32** |  | 
- **idN** | **[]int32** |  | 
+ **idGt** | **[]int64** |  | 
+ **idGte** | **[]int64** |  | 
+ **idLt** | **[]int64** |  | 
+ **idLte** | **[]int64** |  | 
+ **idN** | **[]int64** |  | 
  **ipsecProfile** | **[]string** | IPSec profile (name) | 
  **ipsecProfileN** | **[]string** | IPSec profile (name) | 
- **ipsecProfileId** | **[]int32** | IPSec profile (ID) | 
- **ipsecProfileIdN** | **[]int32** | IPSec profile (ID) | 
+ **ipsecProfileId** | **[]int64** | IPSec profile (ID) | 
+ **ipsecProfileIdN** | **[]int64** | IPSec profile (ID) | 
  **lastUpdated** | [**[]time.Time**](time.Time.md) |  | 
- **lastUpdatedEmpty** | [**[]time.Time**](time.Time.md) |  | 
+ **lastUpdatedEmpty** | **bool** |  | 
  **lastUpdatedGt** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedGte** | [**[]time.Time**](time.Time.md) |  | 
  **lastUpdatedLt** | [**[]time.Time**](time.Time.md) |  | 
@@ -7550,43 +8072,61 @@ Name | Type | Description  | Notes
  **nameIc** | **[]string** |  | 
  **nameIe** | **[]string** |  | 
  **nameIew** | **[]string** |  | 
+ **nameIregex** | **[]string** |  | 
  **nameIsw** | **[]string** |  | 
  **nameN** | **[]string** |  | 
  **nameNic** | **[]string** |  | 
  **nameNie** | **[]string** |  | 
  **nameNiew** | **[]string** |  | 
  **nameNisw** | **[]string** |  | 
+ **nameRegex** | **[]string** |  | 
  **offset** | **int32** | The initial index from which to return the results. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
  **ordering** | **string** | Which field to use when ordering the results. | 
+ **owner** | **[]string** | Owner (name) | 
+ **ownerN** | **[]string** | Owner (name) | 
+ **ownerGroup** | **[]string** | Owner Group (name) | 
+ **ownerGroupN** | **[]string** | Owner Group (name) | 
+ **ownerGroupId** | **[]int64** | Owner Group (ID) | 
+ **ownerGroupIdN** | **[]int64** | Owner Group (ID) | 
+ **ownerId** | **[]int64** | Owner (ID) | 
+ **ownerIdN** | **[]int64** | Owner (ID) | 
  **q** | **string** | Search | 
+ **start** | **int32** | Cursor-based pagination: return results with pk &gt;&#x3D; start, ordered by pk. Mutually exclusive with offset. | 
  **status** | **[]string** |  | 
  **statusEmpty** | **bool** |  | 
  **statusIc** | **[]string** |  | 
  **statusIe** | **[]string** |  | 
  **statusIew** | **[]string** |  | 
+ **statusIregex** | **[]string** |  | 
  **statusIsw** | **[]string** |  | 
  **statusN** | **[]string** |  | 
  **statusNic** | **[]string** |  | 
  **statusNie** | **[]string** |  | 
  **statusNiew** | **[]string** |  | 
  **statusNisw** | **[]string** |  | 
+ **statusRegex** | **[]string** |  | 
  **tag** | **[]string** |  | 
+ **tagAny** | **[]string** |  | 
  **tagN** | **[]string** |  | 
+ **tagId** | **[]int64** |  | 
+ **tagIdAny** | **[]int64** |  | 
+ **tagIdN** | **[]int64** |  | 
  **tenant** | **[]string** | Tenant (slug) | 
  **tenantN** | **[]string** | Tenant (slug) | 
- **tenantGroup** | **[]string** |  | 
- **tenantGroupN** | **[]string** |  | 
- **tenantGroupId** | **[]string** |  | 
- **tenantGroupIdN** | **[]string** |  | 
- **tenantId** | **[]int32** | Tenant (ID) | 
- **tenantIdN** | **[]int32** | Tenant (ID) | 
- **tunnelId** | **[]int32** |  | 
+ **tenantGroup** | **[]string** | Tenant Group (slug) | 
+ **tenantGroupN** | **[]string** | Tenant Group (slug) | 
+ **tenantGroupId** | **[]int64** | Tenant Group (ID) | 
+ **tenantGroupIdN** | **[]int64** | Tenant Group (ID) | 
+ **tenantId** | **[]int64** | Tenant (ID) | 
+ **tenantIdN** | **[]int64** | Tenant (ID) | 
+ **tunnelId** | **[]int64** |  | 
  **tunnelIdEmpty** | **bool** |  | 
- **tunnelIdGt** | **[]int32** |  | 
- **tunnelIdGte** | **[]int32** |  | 
- **tunnelIdLt** | **[]int32** |  | 
- **tunnelIdLte** | **[]int32** |  | 
- **tunnelIdN** | **[]int32** |  | 
+ **tunnelIdGt** | **[]int64** |  | 
+ **tunnelIdGte** | **[]int64** |  | 
+ **tunnelIdLt** | **[]int64** |  | 
+ **tunnelIdLte** | **[]int64** |  | 
+ **tunnelIdN** | **[]int64** |  | 
  **updatedByRequest** | **string** |  | 
 
 ### Return type
@@ -7628,7 +8168,7 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel.
 	patchedWritableTunnelRequest := *openapiclient.NewPatchedWritableTunnelRequest() // PatchedWritableTunnelRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -7649,7 +8189,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel. | 
+**id** | **int64** | A unique integer value identifying this tunnel. | 
 
 ### Other Parameters
 
@@ -7681,7 +8221,7 @@ Name | Type | Description  | Notes
 
 ## VpnTunnelsRetrieve
 
-> Tunnel VpnTunnelsRetrieve(ctx, id).Execute()
+> Tunnel VpnTunnelsRetrieve(ctx, id).Brief(brief).Fields(fields).Omit(omit).Execute()
 
 
 
@@ -7700,11 +8240,14 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel.
+	id := int64(789) // int64 | A unique integer value identifying this tunnel.
+	brief := true // bool | Return only brief fields for each object. (optional)
+	fields := "fields_example" // string | Comma-separated list of fields to include in the response. Example: `fields=id,name`. (optional)
+	omit := "omit_example" // string | Comma-separated list of fields to exclude from the response. Example: `omit=description,tags`. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VpnAPI.VpnTunnelsRetrieve(context.Background(), id).Execute()
+	resp, r, err := apiClient.VpnAPI.VpnTunnelsRetrieve(context.Background(), id).Brief(brief).Fields(fields).Omit(omit).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VpnAPI.VpnTunnelsRetrieve``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7720,7 +8263,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel. | 
+**id** | **int64** | A unique integer value identifying this tunnel. | 
 
 ### Other Parameters
 
@@ -7730,6 +8273,9 @@ Other parameters are passed through a pointer to a apiVpnTunnelsRetrieveRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **brief** | **bool** | Return only brief fields for each object. | 
+ **fields** | **string** | Comma-separated list of fields to include in the response. Example: &#x60;fields&#x3D;id,name&#x60;. | 
+ **omit** | **string** | Comma-separated list of fields to exclude from the response. Example: &#x60;omit&#x3D;description,tags&#x60;. | 
 
 ### Return type
 
@@ -7770,8 +8316,8 @@ import (
 )
 
 func main() {
-	id := int32(56) // int32 | A unique integer value identifying this tunnel.
-	writableTunnelRequest := *openapiclient.NewWritableTunnelRequest("Name_example", openapiclient.PatchedWritableTunnelRequest_encapsulation("ipsec-transport")) // WritableTunnelRequest | 
+	id := int64(789) // int64 | A unique integer value identifying this tunnel.
+	writableTunnelRequest := *openapiclient.NewWritableTunnelRequest("Name_example", openapiclient.TunnelEncapsulationValue("ipsec-transport")) // WritableTunnelRequest | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -7791,7 +8337,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **int32** | A unique integer value identifying this tunnel. | 
+**id** | **int64** | A unique integer value identifying this tunnel. | 
 
 ### Other Parameters
 

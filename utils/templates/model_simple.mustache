@@ -311,9 +311,15 @@ func (o {{classname}}) ToMap() (map[string]interface{}, error) {
 	{{#isNullable}}
 	{{#vendorExtensions.x-golang-is-container}}
 	{{! support for container fields is not ideal at this point because of lack of Nullable* types}}
+	{{! go-netbox: x-go-always-serialize (set by utils/fix-spec.py) sends the field even when nil, as null, which is how NetBox clears it.}}
+	{{#vendorExtensions.x-go-always-serialize}}
+	toSerialize["{{{baseName}}}"] = o.{{name}}
+	{{/vendorExtensions.x-go-always-serialize}}
+	{{^vendorExtensions.x-go-always-serialize}}
 	if o.{{name}} != nil {
 		toSerialize["{{{baseName}}}"] = o.{{name}}
 	}
+	{{/vendorExtensions.x-go-always-serialize}}
 	{{/vendorExtensions.x-golang-is-container}}
 	{{^vendorExtensions.x-golang-is-container}}
 	{{#required}}

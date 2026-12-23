@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -22,13 +22,16 @@ Name | Type | Description | Notes
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **RackCount** | **int32** |  | [readonly] [default to 0]
 **DeviceCount** | **int32** |  | [readonly] [default to 0]
+**PrefixCount** | **int64** |  | [readonly] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
+**Comments** | Pointer to **string** |  | [optional] 
 **Depth** | **int32** |  | [readonly] 
 
 ## Methods
 
 ### NewLocation
 
-`func NewLocation(id int32, url string, display string, name string, slug string, site BriefSite, rackCount int32, deviceCount int32, depth int32, ) *Location`
+`func NewLocation(id int64, url string, display string, name string, slug string, site BriefSite, rackCount int32, deviceCount int32, prefixCount int64, depth int32, ) *Location`
 
 NewLocation instantiates a new Location object
 This constructor will assign default values to properties that have it defined,
@@ -45,20 +48,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *Location) GetId() int32`
+`func (o *Location) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *Location) GetIdOk() (*int32, bool)`
+`func (o *Location) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *Location) SetId(v int32)`
+`func (o *Location) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -492,6 +495,86 @@ and a boolean to check if the value has been set.
 
 SetDeviceCount sets DeviceCount field to given value.
 
+
+### GetPrefixCount
+
+`func (o *Location) GetPrefixCount() int64`
+
+GetPrefixCount returns the PrefixCount field if non-nil, zero value otherwise.
+
+### GetPrefixCountOk
+
+`func (o *Location) GetPrefixCountOk() (*int64, bool)`
+
+GetPrefixCountOk returns a tuple with the PrefixCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrefixCount
+
+`func (o *Location) SetPrefixCount(v int64)`
+
+SetPrefixCount sets PrefixCount field to given value.
+
+
+### GetOwner
+
+`func (o *Location) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *Location) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *Location) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *Location) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *Location) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Location) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+### GetComments
+
+`func (o *Location) GetComments() string`
+
+GetComments returns the Comments field if non-nil, zero value otherwise.
+
+### GetCommentsOk
+
+`func (o *Location) GetCommentsOk() (*string, bool)`
+
+GetCommentsOk returns a tuple with the Comments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComments
+
+`func (o *Location) SetComments(v string)`
+
+SetComments sets Comments field to given value.
+
+### HasComments
+
+`func (o *Location) HasComments() bool`
+
+HasComments returns a boolean if a field has been set.
 
 ### GetDepth
 

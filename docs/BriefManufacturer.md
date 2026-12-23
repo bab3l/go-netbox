@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**DevicetypeCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefManufacturer
 
-`func NewBriefManufacturer(id int32, url string, display string, name string, slug string, ) *BriefManufacturer`
+`func NewBriefManufacturer(id int64, url string, display string, name string, slug string, ) *BriefManufacturer`
 
 NewBriefManufacturer instantiates a new BriefManufacturer object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefManufacturer) GetId() int32`
+`func (o *BriefManufacturer) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefManufacturer) GetIdOk() (*int32, bool)`
+`func (o *BriefManufacturer) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefManufacturer) SetId(v int32)`
+`func (o *BriefManufacturer) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefManufacturer) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetDevicetypeCount
-
-`func (o *BriefManufacturer) GetDevicetypeCount() int64`
-
-GetDevicetypeCount returns the DevicetypeCount field if non-nil, zero value otherwise.
-
-### GetDevicetypeCountOk
-
-`func (o *BriefManufacturer) GetDevicetypeCountOk() (*int64, bool)`
-
-GetDevicetypeCountOk returns a tuple with the DevicetypeCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetDevicetypeCount
-
-`func (o *BriefManufacturer) SetDevicetypeCount(v int64)`
-
-SetDevicetypeCount sets DevicetypeCount field to given value.
-
-### HasDevicetypeCount
-
-`func (o *BriefManufacturer) HasDevicetypeCount() bool`
-
-HasDevicetypeCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

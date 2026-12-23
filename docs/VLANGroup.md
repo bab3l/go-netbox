@@ -4,16 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **ScopeType** | Pointer to **NullableString** |  | [optional] 
-**ScopeId** | Pointer to **NullableInt32** |  | [optional] 
+**ScopeId** | Pointer to **NullableInt64** |  | [optional] 
 **Scope** | **interface{}** |  | [readonly] 
+**VidRanges** | Pointer to **[][]int32** |  | [optional] 
+**TotalVlanIds** | **int64** |  | [readonly] 
+**Tenant** | Pointer to [**NullableBriefTenant**](BriefTenant.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
+**Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
@@ -25,7 +30,7 @@ Name | Type | Description | Notes
 
 ### NewVLANGroup
 
-`func NewVLANGroup(id int32, url string, display string, name string, slug string, scope interface{}, ) *VLANGroup`
+`func NewVLANGroup(id int64, url string, display string, name string, slug string, scope interface{}, totalVlanIds int64, ) *VLANGroup`
 
 NewVLANGroup instantiates a new VLANGroup object
 This constructor will assign default values to properties that have it defined,
@@ -42,20 +47,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *VLANGroup) GetId() int32`
+`func (o *VLANGroup) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *VLANGroup) GetIdOk() (*int32, bool)`
+`func (o *VLANGroup) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *VLANGroup) SetId(v int32)`
+`func (o *VLANGroup) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -202,20 +207,20 @@ HasScopeType returns a boolean if a field has been set.
 UnsetScopeType ensures that no value is present for ScopeType, not even an explicit nil
 ### GetScopeId
 
-`func (o *VLANGroup) GetScopeId() int32`
+`func (o *VLANGroup) GetScopeId() int64`
 
 GetScopeId returns the ScopeId field if non-nil, zero value otherwise.
 
 ### GetScopeIdOk
 
-`func (o *VLANGroup) GetScopeIdOk() (*int32, bool)`
+`func (o *VLANGroup) GetScopeIdOk() (*int64, bool)`
 
 GetScopeIdOk returns a tuple with the ScopeId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetScopeId
 
-`func (o *VLANGroup) SetScopeId(v int32)`
+`func (o *VLANGroup) SetScopeId(v int64)`
 
 SetScopeId sets ScopeId field to given value.
 
@@ -265,6 +270,86 @@ SetScope sets Scope field to given value.
 `func (o *VLANGroup) UnsetScope()`
 
 UnsetScope ensures that no value is present for Scope, not even an explicit nil
+### GetVidRanges
+
+`func (o *VLANGroup) GetVidRanges() [][]int32`
+
+GetVidRanges returns the VidRanges field if non-nil, zero value otherwise.
+
+### GetVidRangesOk
+
+`func (o *VLANGroup) GetVidRangesOk() (*[][]int32, bool)`
+
+GetVidRangesOk returns a tuple with the VidRanges field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVidRanges
+
+`func (o *VLANGroup) SetVidRanges(v [][]int32)`
+
+SetVidRanges sets VidRanges field to given value.
+
+### HasVidRanges
+
+`func (o *VLANGroup) HasVidRanges() bool`
+
+HasVidRanges returns a boolean if a field has been set.
+
+### GetTotalVlanIds
+
+`func (o *VLANGroup) GetTotalVlanIds() int64`
+
+GetTotalVlanIds returns the TotalVlanIds field if non-nil, zero value otherwise.
+
+### GetTotalVlanIdsOk
+
+`func (o *VLANGroup) GetTotalVlanIdsOk() (*int64, bool)`
+
+GetTotalVlanIdsOk returns a tuple with the TotalVlanIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalVlanIds
+
+`func (o *VLANGroup) SetTotalVlanIds(v int64)`
+
+SetTotalVlanIds sets TotalVlanIds field to given value.
+
+
+### GetTenant
+
+`func (o *VLANGroup) GetTenant() BriefTenant`
+
+GetTenant returns the Tenant field if non-nil, zero value otherwise.
+
+### GetTenantOk
+
+`func (o *VLANGroup) GetTenantOk() (*BriefTenant, bool)`
+
+GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTenant
+
+`func (o *VLANGroup) SetTenant(v BriefTenant)`
+
+SetTenant sets Tenant field to given value.
+
+### HasTenant
+
+`func (o *VLANGroup) HasTenant() bool`
+
+HasTenant returns a boolean if a field has been set.
+
+### SetTenantNil
+
+`func (o *VLANGroup) SetTenantNil(b bool)`
+
+ SetTenantNil sets the value for Tenant to be an explicit nil
+
+### UnsetTenant
+`func (o *VLANGroup) UnsetTenant()`
+
+UnsetTenant ensures that no value is present for Tenant, not even an explicit nil
 ### GetDescription
 
 `func (o *VLANGroup) GetDescription() string`
@@ -289,6 +374,66 @@ SetDescription sets Description field to given value.
 `func (o *VLANGroup) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *VLANGroup) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *VLANGroup) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *VLANGroup) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *VLANGroup) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *VLANGroup) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *VLANGroup) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+### GetComments
+
+`func (o *VLANGroup) GetComments() string`
+
+GetComments returns the Comments field if non-nil, zero value otherwise.
+
+### GetCommentsOk
+
+`func (o *VLANGroup) GetCommentsOk() (*string, bool)`
+
+GetCommentsOk returns a tuple with the Comments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetComments
+
+`func (o *VLANGroup) SetComments(v string)`
+
+SetComments sets Comments field to given value.
+
+### HasComments
+
+`func (o *VLANGroup) HasComments() bool`
+
+HasComments returns a boolean if a field has been set.
 
 ### GetTags
 

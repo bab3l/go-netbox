@@ -6,10 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Full name of the provider | 
 **Slug** | **string** |  | 
-**Accounts** | Pointer to **[]int32** |  | [optional] 
+**Accounts** | Pointer to **[]int64** |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
-**Asns** | Pointer to **[]int32** |  | [optional] 
+**Asns** | Pointer to **[]int64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -74,20 +75,20 @@ SetSlug sets Slug field to given value.
 
 ### GetAccounts
 
-`func (o *ProviderRequest) GetAccounts() []int32`
+`func (o *ProviderRequest) GetAccounts() []int64`
 
 GetAccounts returns the Accounts field if non-nil, zero value otherwise.
 
 ### GetAccountsOk
 
-`func (o *ProviderRequest) GetAccountsOk() (*[]int32, bool)`
+`func (o *ProviderRequest) GetAccountsOk() (*[]int64, bool)`
 
 GetAccountsOk returns a tuple with the Accounts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAccounts
 
-`func (o *ProviderRequest) SetAccounts(v []int32)`
+`func (o *ProviderRequest) SetAccounts(v []int64)`
 
 SetAccounts sets Accounts field to given value.
 
@@ -122,6 +123,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *ProviderRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ProviderRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ProviderRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ProviderRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *ProviderRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *ProviderRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *ProviderRequest) GetComments() string`
@@ -149,20 +185,20 @@ HasComments returns a boolean if a field has been set.
 
 ### GetAsns
 
-`func (o *ProviderRequest) GetAsns() []int32`
+`func (o *ProviderRequest) GetAsns() []int64`
 
 GetAsns returns the Asns field if non-nil, zero value otherwise.
 
 ### GetAsnsOk
 
-`func (o *ProviderRequest) GetAsnsOk() (*[]int32, bool)`
+`func (o *ProviderRequest) GetAsnsOk() (*[]int64, bool)`
 
 GetAsnsOk returns a tuple with the Asns field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAsns
 
-`func (o *ProviderRequest) SetAsns(v []int32)`
+`func (o *ProviderRequest) SetAsns(v []int64)`
 
 SetAsns sets Asns field to given value.
 

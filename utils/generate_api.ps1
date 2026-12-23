@@ -8,15 +8,11 @@
     2. Copies the OpenAPI spec
     3. Runs fix-spec.py to patch the spec
     4. Runs OpenAPI Generator to generate the Go client
-    5. Applies any manual patches
-    6. Runs go mod tidy and goimports
-    7. Optionally runs tests
+    5. Runs go mod tidy and goimports
+    6. Optionally runs tests
 
 .PARAMETER SkipDocker
     Skip the Docker-based code generation (useful for testing other steps)
-
-.PARAMETER SkipPatches
-    Skip applying manual patches from the patches directory
 
 .PARAMETER GenerateTests
     Generate API test scaffolds (default: true)
@@ -43,7 +39,6 @@
 
 param(
     [switch]$SkipDocker,
-    [switch]$SkipPatches,
     [bool]$GenerateTests = $true,
     [switch]$RunTests,
     [switch]$RunIntegrationTests
@@ -64,7 +59,6 @@ Write-Host "NETBOX_MAJOR_VERSION: $NetboxMajorVersion" -ForegroundColor Cyan
 
 # Create necessary folders
 $folders = @(
-    "$ProjectRoot\patches",
     "$ProjectRoot\openapi",
     "$ProjectRoot\api"
 )
@@ -101,11 +95,17 @@ if (-not $SkipDocker) {
         }
         Write-Host "Removed $(($files | Measure-Object).Count) old generated files" -ForegroundColor Green
     }
+    # The generator never overwrites an existing test file, so the API test
+    # scaffolds (all skipped stubs; they only check that calls compile) would
+    # keep the signatures of the schema they were first made from.
+    if ($GenerateTests) {
+        Get-ChildItem "$ProjectRoot\test" -Filter "api_*_test.go" -ErrorAction SilentlyContinue | Remove-Item -Force
+    }
 }
 
 # Find the OpenAPI spec file
 # Newest stored schema of the series in netbox_major_version, compared as
-# versions (a name sort would pick openapi-v4.0.11.yaml over openapi-4.1.11.yaml).
+# versions, not by file name (a name sort would pick openapi-4.10.x over openapi-4.9.x).
 $series = $NetboxMajorVersion.TrimStart("v")
 $specFiles = @(Get-ChildItem "$ProjectRoot\openapi" -Filter "openapi-$series.*.yaml" |
     Sort-Object { [version]($_.BaseName -replace '^openapi-', '') } -Descending)
@@ -166,7 +166,7 @@ if (-not $SkipDocker) {
         "--input-spec", "/local/api/openapi.yaml",
         "--output", "/local",
         "--template-dir", "/local/utils/templates",
-        "--inline-schema-options", "RESOLVE_INLINE_ENUMS=true",
+        "--inline-schema-options", "RESOLVE_INLINE_ENUMS=true,SKIP_SCHEMA_REUSE=true",
         "--http-user-agent", "go-netbox/$NetboxMajorVersion"
     )
     
@@ -182,31 +182,6 @@ if (-not $SkipDocker) {
 }
 else {
     Write-Host "`nSkipping Docker-based code generation (SkipDocker flag set)" -ForegroundColor Yellow
-}
-
-# Apply manual patches
-# Note: Patch files have "//go:build ignore" on line 1 to exclude them from compilation.
-# This line must be stripped when copying to the project root.
-if (-not $SkipPatches) {
-    Write-Host "`nApplying manual patches..." -ForegroundColor Yellow
-    $patchFiles = Get-ChildItem "$ProjectRoot\patches" -Filter "*.go" -ErrorAction SilentlyContinue
-    if ($patchFiles) {
-        foreach ($patch in $patchFiles) {
-            $destPath = "$ProjectRoot\$($patch.Name)"
-            # Read content, skip the //go:build ignore line, and write to destination
-            $content = Get-Content $patch.FullName -Raw
-            # Remove the //go:build ignore line (with optional trailing newline)
-            $content = $content -replace '^//go:build ignore\r?\n', ''
-            Set-Content -Path $destPath -Value $content -NoNewline
-            Write-Host "Applied patch: $($patch.Name)" -ForegroundColor Green
-        }
-    }
-    else {
-        Write-Host "No patches to apply" -ForegroundColor Gray
-    }
-}
-else {
-    Write-Host "`nSkipping patches (SkipPatches flag set)" -ForegroundColor Yellow
 }
 
 # Run go mod tidy

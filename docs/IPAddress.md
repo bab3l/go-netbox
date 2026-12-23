@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
-**Family** | [**AggregateFamily**](AggregateFamily.md) |  | 
+**Family** | [**IPAddressFamily**](IPAddressFamily.md) |  | 
 **Address** | **string** |  | 
 **Vrf** | Pointer to [**NullableBriefVRF**](BriefVRF.md) |  | [optional] 
 **Tenant** | Pointer to [**NullableBriefTenant**](BriefTenant.md) |  | [optional] 
@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **NatOutside** | [**[]NestedIPAddress**](NestedIPAddress.md) |  | [readonly] 
 **DnsName** | Pointer to **string** | Hostname or FQDN (not case-sensitive) | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -31,7 +32,7 @@ Name | Type | Description | Notes
 
 ### NewIPAddress
 
-`func NewIPAddress(id int32, url string, display string, family AggregateFamily, address string, assignedObject interface{}, natOutside []NestedIPAddress, ) *IPAddress`
+`func NewIPAddress(id int64, url string, display string, family IPAddressFamily, address string, assignedObject interface{}, natOutside []NestedIPAddress, ) *IPAddress`
 
 NewIPAddress instantiates a new IPAddress object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +49,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *IPAddress) GetId() int32`
+`func (o *IPAddress) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *IPAddress) GetIdOk() (*int32, bool)`
+`func (o *IPAddress) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *IPAddress) SetId(v int32)`
+`func (o *IPAddress) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -133,20 +134,20 @@ SetDisplay sets Display field to given value.
 
 ### GetFamily
 
-`func (o *IPAddress) GetFamily() AggregateFamily`
+`func (o *IPAddress) GetFamily() IPAddressFamily`
 
 GetFamily returns the Family field if non-nil, zero value otherwise.
 
 ### GetFamilyOk
 
-`func (o *IPAddress) GetFamilyOk() (*AggregateFamily, bool)`
+`func (o *IPAddress) GetFamilyOk() (*IPAddressFamily, bool)`
 
 GetFamilyOk returns a tuple with the Family field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFamily
 
-`func (o *IPAddress) SetFamily(v AggregateFamily)`
+`func (o *IPAddress) SetFamily(v IPAddressFamily)`
 
 SetFamily sets Family field to given value.
 
@@ -496,6 +497,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *IPAddress) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IPAddress) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IPAddress) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IPAddress) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IPAddress) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IPAddress) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IPAddress) GetComments() string`

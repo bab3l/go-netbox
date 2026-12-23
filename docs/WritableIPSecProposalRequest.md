@@ -6,10 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**EncryptionAlgorithm** | Pointer to [**Encryption**](Encryption.md) |  | [optional] 
-**AuthenticationAlgorithm** | Pointer to [**Authentication**](Authentication.md) |  | [optional] 
+**EncryptionAlgorithm** | Pointer to [**NullableIPSecProposalEncryptionAlgorithmValue**](IPSecProposalEncryptionAlgorithmValue.md) | * &#x60;aes-128-cbc&#x60; - 128-bit AES (CBC) * &#x60;aes-128-gcm&#x60; - 128-bit AES (GCM) * &#x60;aes-192-cbc&#x60; - 192-bit AES (CBC) * &#x60;aes-192-gcm&#x60; - 192-bit AES (GCM) * &#x60;aes-256-cbc&#x60; - 256-bit AES (CBC) * &#x60;aes-256-gcm&#x60; - 256-bit AES (GCM) * &#x60;3des-cbc&#x60; - 3DES * &#x60;des-cbc&#x60; - DES | [optional] 
+**AuthenticationAlgorithm** | Pointer to [**NullableIPSecProposalAuthenticationAlgorithmValue**](IPSecProposalAuthenticationAlgorithmValue.md) | * &#x60;hmac-sha1&#x60; - SHA-1 HMAC * &#x60;hmac-sha256&#x60; - SHA-256 HMAC * &#x60;hmac-sha384&#x60; - SHA-384 HMAC * &#x60;hmac-sha512&#x60; - SHA-512 HMAC * &#x60;hmac-md5&#x60; - MD5 HMAC | [optional] 
 **SaLifetimeSeconds** | Pointer to **NullableInt32** | Security association lifetime (seconds) | [optional] 
 **SaLifetimeData** | Pointer to **NullableInt32** | Security association lifetime (in kilobytes) | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
@@ -80,20 +81,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetEncryptionAlgorithm
 
-`func (o *WritableIPSecProposalRequest) GetEncryptionAlgorithm() Encryption`
+`func (o *WritableIPSecProposalRequest) GetEncryptionAlgorithm() IPSecProposalEncryptionAlgorithmValue`
 
 GetEncryptionAlgorithm returns the EncryptionAlgorithm field if non-nil, zero value otherwise.
 
 ### GetEncryptionAlgorithmOk
 
-`func (o *WritableIPSecProposalRequest) GetEncryptionAlgorithmOk() (*Encryption, bool)`
+`func (o *WritableIPSecProposalRequest) GetEncryptionAlgorithmOk() (*IPSecProposalEncryptionAlgorithmValue, bool)`
 
 GetEncryptionAlgorithmOk returns a tuple with the EncryptionAlgorithm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEncryptionAlgorithm
 
-`func (o *WritableIPSecProposalRequest) SetEncryptionAlgorithm(v Encryption)`
+`func (o *WritableIPSecProposalRequest) SetEncryptionAlgorithm(v IPSecProposalEncryptionAlgorithmValue)`
 
 SetEncryptionAlgorithm sets EncryptionAlgorithm field to given value.
 
@@ -103,22 +104,32 @@ SetEncryptionAlgorithm sets EncryptionAlgorithm field to given value.
 
 HasEncryptionAlgorithm returns a boolean if a field has been set.
 
+### SetEncryptionAlgorithmNil
+
+`func (o *WritableIPSecProposalRequest) SetEncryptionAlgorithmNil(b bool)`
+
+ SetEncryptionAlgorithmNil sets the value for EncryptionAlgorithm to be an explicit nil
+
+### UnsetEncryptionAlgorithm
+`func (o *WritableIPSecProposalRequest) UnsetEncryptionAlgorithm()`
+
+UnsetEncryptionAlgorithm ensures that no value is present for EncryptionAlgorithm, not even an explicit nil
 ### GetAuthenticationAlgorithm
 
-`func (o *WritableIPSecProposalRequest) GetAuthenticationAlgorithm() Authentication`
+`func (o *WritableIPSecProposalRequest) GetAuthenticationAlgorithm() IPSecProposalAuthenticationAlgorithmValue`
 
 GetAuthenticationAlgorithm returns the AuthenticationAlgorithm field if non-nil, zero value otherwise.
 
 ### GetAuthenticationAlgorithmOk
 
-`func (o *WritableIPSecProposalRequest) GetAuthenticationAlgorithmOk() (*Authentication, bool)`
+`func (o *WritableIPSecProposalRequest) GetAuthenticationAlgorithmOk() (*IPSecProposalAuthenticationAlgorithmValue, bool)`
 
 GetAuthenticationAlgorithmOk returns a tuple with the AuthenticationAlgorithm field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAuthenticationAlgorithm
 
-`func (o *WritableIPSecProposalRequest) SetAuthenticationAlgorithm(v Authentication)`
+`func (o *WritableIPSecProposalRequest) SetAuthenticationAlgorithm(v IPSecProposalAuthenticationAlgorithmValue)`
 
 SetAuthenticationAlgorithm sets AuthenticationAlgorithm field to given value.
 
@@ -128,6 +139,16 @@ SetAuthenticationAlgorithm sets AuthenticationAlgorithm field to given value.
 
 HasAuthenticationAlgorithm returns a boolean if a field has been set.
 
+### SetAuthenticationAlgorithmNil
+
+`func (o *WritableIPSecProposalRequest) SetAuthenticationAlgorithmNil(b bool)`
+
+ SetAuthenticationAlgorithmNil sets the value for AuthenticationAlgorithm to be an explicit nil
+
+### UnsetAuthenticationAlgorithm
+`func (o *WritableIPSecProposalRequest) UnsetAuthenticationAlgorithm()`
+
+UnsetAuthenticationAlgorithm ensures that no value is present for AuthenticationAlgorithm, not even an explicit nil
 ### GetSaLifetimeSeconds
 
 `func (o *WritableIPSecProposalRequest) GetSaLifetimeSeconds() int32`
@@ -198,6 +219,41 @@ HasSaLifetimeData returns a boolean if a field has been set.
 `func (o *WritableIPSecProposalRequest) UnsetSaLifetimeData()`
 
 UnsetSaLifetimeData ensures that no value is present for SaLifetimeData, not even an explicit nil
+### GetOwner
+
+`func (o *WritableIPSecProposalRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableIPSecProposalRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableIPSecProposalRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableIPSecProposalRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableIPSecProposalRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableIPSecProposalRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableIPSecProposalRequest) GetComments() string`

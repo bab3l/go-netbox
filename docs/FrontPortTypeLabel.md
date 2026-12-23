@@ -41,6 +41,12 @@
 
 * `FC` (value: `"FC"`)
 
+* `FC_PC` (value: `"FC/PC"`)
+
+* `FC_UPC` (value: `"FC/UPC"`)
+
+* `FC_APC` (value: `"FC/APC"`)
+
 * `LC` (value: `"LC"`)
 
 * `LC_PC` (value: `"LC/PC"`)
@@ -48,6 +54,14 @@
 * `LC_UPC` (value: `"LC/UPC"`)
 
 * `LC_APC` (value: `"LC/APC"`)
+
+* `MU` (value: `"MU"`)
+
+* `MU_PC` (value: `"MU/PC"`)
+
+* `MU_UPC` (value: `"MU/UPC"`)
+
+* `MU_APC` (value: `"MU/APC"`)
 
 * `LSH` (value: `"LSH"`)
 
@@ -82,6 +96,8 @@
 * `CS` (value: `"CS"`)
 
 * `SN` (value: `"SN"`)
+
+* `MDC` (value: `"MDC"`)
 
 * `SMA_905` (value: `"SMA 905"`)
 

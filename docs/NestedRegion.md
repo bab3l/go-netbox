@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 
 ### NewNestedRegion
 
-`func NewNestedRegion(id int32, url string, display string, name string, slug string, depth int32, ) *NestedRegion`
+`func NewNestedRegion(id int64, url string, display string, name string, slug string, depth int32, ) *NestedRegion`
 
 NewNestedRegion instantiates a new NestedRegion object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *NestedRegion) GetId() int32`
+`func (o *NestedRegion) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *NestedRegion) GetIdOk() (*int32, bool)`
+`func (o *NestedRegion) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *NestedRegion) SetId(v int32)`
+`func (o *NestedRegion) SetId(v int64)`
 
 SetId sets Id field to given value.
 

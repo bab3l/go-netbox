@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **DisplayUrl** | Pointer to **string** |  | [optional] [readonly] 
 **Display** | **string** |  | [readonly] 
-**Family** | [**AggregateFamily**](AggregateFamily.md) |  | 
+**Family** | [**IPRangeFamily**](IPRangeFamily.md) |  | 
 **StartAddress** | **string** |  | 
 **EndAddress** | **string** |  | 
 **Size** | **int32** |  | [readonly] 
@@ -17,18 +17,20 @@ Name | Type | Description | Notes
 **Status** | Pointer to [**IPRangeStatus**](IPRangeStatus.md) |  | [optional] 
 **Role** | Pointer to [**NullableBriefRole**](BriefRole.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to [**NullableBriefOwner**](BriefOwner.md) |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTag**](NestedTag.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 **Created** | Pointer to **NullableTime** |  | [optional] [readonly] 
 **LastUpdated** | Pointer to **NullableTime** |  | [optional] [readonly] 
-**MarkUtilized** | Pointer to **bool** | Treat as fully utilized | [optional] 
+**MarkPopulated** | Pointer to **bool** | Prevent the creation of IP addresses within this range | [optional] 
+**MarkUtilized** | Pointer to **bool** | Report space as fully utilized | [optional] 
 
 ## Methods
 
 ### NewIPRange
 
-`func NewIPRange(id int32, url string, display string, family AggregateFamily, startAddress string, endAddress string, size int32, ) *IPRange`
+`func NewIPRange(id int64, url string, display string, family IPRangeFamily, startAddress string, endAddress string, size int32, ) *IPRange`
 
 NewIPRange instantiates a new IPRange object
 This constructor will assign default values to properties that have it defined,
@@ -45,20 +47,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *IPRange) GetId() int32`
+`func (o *IPRange) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *IPRange) GetIdOk() (*int32, bool)`
+`func (o *IPRange) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *IPRange) SetId(v int32)`
+`func (o *IPRange) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -130,20 +132,20 @@ SetDisplay sets Display field to given value.
 
 ### GetFamily
 
-`func (o *IPRange) GetFamily() AggregateFamily`
+`func (o *IPRange) GetFamily() IPRangeFamily`
 
 GetFamily returns the Family field if non-nil, zero value otherwise.
 
 ### GetFamilyOk
 
-`func (o *IPRange) GetFamilyOk() (*AggregateFamily, bool)`
+`func (o *IPRange) GetFamilyOk() (*IPRangeFamily, bool)`
 
 GetFamilyOk returns a tuple with the Family field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFamily
 
-`func (o *IPRange) SetFamily(v AggregateFamily)`
+`func (o *IPRange) SetFamily(v IPRangeFamily)`
 
 SetFamily sets Family field to given value.
 
@@ -363,6 +365,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *IPRange) GetOwner() BriefOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *IPRange) GetOwnerOk() (*BriefOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *IPRange) SetOwner(v BriefOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *IPRange) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *IPRange) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *IPRange) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *IPRange) GetComments() string`
@@ -508,6 +545,31 @@ HasLastUpdated returns a boolean if a field has been set.
 `func (o *IPRange) UnsetLastUpdated()`
 
 UnsetLastUpdated ensures that no value is present for LastUpdated, not even an explicit nil
+### GetMarkPopulated
+
+`func (o *IPRange) GetMarkPopulated() bool`
+
+GetMarkPopulated returns the MarkPopulated field if non-nil, zero value otherwise.
+
+### GetMarkPopulatedOk
+
+`func (o *IPRange) GetMarkPopulatedOk() (*bool, bool)`
+
+GetMarkPopulatedOk returns a tuple with the MarkPopulated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMarkPopulated
+
+`func (o *IPRange) SetMarkPopulated(v bool)`
+
+SetMarkPopulated sets MarkPopulated field to given value.
+
+### HasMarkPopulated
+
+`func (o *IPRange) HasMarkPopulated() bool`
+
+HasMarkPopulated returns a boolean if a field has been set.
+
 ### GetMarkUtilized
 
 `func (o *IPRange) GetMarkUtilized() bool`

@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceType** | Pointer to [**NullableBriefDeviceTypeRequest**](BriefDeviceTypeRequest.md) |  | [optional] 
-**ModuleType** | Pointer to [**NullableBriefModuleTypeRequest**](BriefModuleTypeRequest.md) |  | [optional] 
+**DeviceType** | Pointer to **NullableInt64** |  | [optional] 
+**ModuleType** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | **string** | {module} is accepted as a substitution for the module bay position when attached to a module type. | 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**ConsolePortTypeValue**](ConsolePortTypeValue.md) |  | [optional] 
+**Type** | Pointer to [**ConsoleServerPortTemplateTypeValue**](ConsoleServerPortTemplateTypeValue.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeviceType
 
-`func (o *ConsoleServerPortTemplateRequest) GetDeviceType() BriefDeviceTypeRequest`
+`func (o *ConsoleServerPortTemplateRequest) GetDeviceType() int64`
 
 GetDeviceType returns the DeviceType field if non-nil, zero value otherwise.
 
 ### GetDeviceTypeOk
 
-`func (o *ConsoleServerPortTemplateRequest) GetDeviceTypeOk() (*BriefDeviceTypeRequest, bool)`
+`func (o *ConsoleServerPortTemplateRequest) GetDeviceTypeOk() (*int64, bool)`
 
 GetDeviceTypeOk returns a tuple with the DeviceType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeviceType
 
-`func (o *ConsoleServerPortTemplateRequest) SetDeviceType(v BriefDeviceTypeRequest)`
+`func (o *ConsoleServerPortTemplateRequest) SetDeviceType(v int64)`
 
 SetDeviceType sets DeviceType field to given value.
 
@@ -67,20 +67,20 @@ HasDeviceType returns a boolean if a field has been set.
 UnsetDeviceType ensures that no value is present for DeviceType, not even an explicit nil
 ### GetModuleType
 
-`func (o *ConsoleServerPortTemplateRequest) GetModuleType() BriefModuleTypeRequest`
+`func (o *ConsoleServerPortTemplateRequest) GetModuleType() int64`
 
 GetModuleType returns the ModuleType field if non-nil, zero value otherwise.
 
 ### GetModuleTypeOk
 
-`func (o *ConsoleServerPortTemplateRequest) GetModuleTypeOk() (*BriefModuleTypeRequest, bool)`
+`func (o *ConsoleServerPortTemplateRequest) GetModuleTypeOk() (*int64, bool)`
 
 GetModuleTypeOk returns a tuple with the ModuleType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleType
 
-`func (o *ConsoleServerPortTemplateRequest) SetModuleType(v BriefModuleTypeRequest)`
+`func (o *ConsoleServerPortTemplateRequest) SetModuleType(v int64)`
 
 SetModuleType sets ModuleType field to given value.
 
@@ -147,20 +147,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *ConsoleServerPortTemplateRequest) GetType() ConsolePortTypeValue`
+`func (o *ConsoleServerPortTemplateRequest) GetType() ConsoleServerPortTemplateTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *ConsoleServerPortTemplateRequest) GetTypeOk() (*ConsolePortTypeValue, bool)`
+`func (o *ConsoleServerPortTemplateRequest) GetTypeOk() (*ConsoleServerPortTemplateTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *ConsoleServerPortTemplateRequest) SetType(v ConsolePortTypeValue)`
+`func (o *ConsoleServerPortTemplateRequest) SetType(v ConsoleServerPortTemplateTypeValue)`
 
 SetType sets Type field to given value.
 

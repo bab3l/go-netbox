@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ObjectType** | Pointer to **string** |  | [optional] 
 **ObjectId** | Pointer to **int64** |  | [optional] 
-**User** | Pointer to [**BriefUserRequest**](BriefUserRequest.md) |  | [optional] 
+**User** | Pointer to **int64** |  | [optional] 
 **Read** | Pointer to **NullableTime** |  | [optional] 
-**EventType** | Pointer to [**Event**](Event.md) |  | [optional] 
+**EventType** | Pointer to [**NotificationEventTypeValue**](NotificationEventTypeValue.md) |  | [optional] 
 
 ## Methods
 
@@ -81,20 +81,20 @@ HasObjectId returns a boolean if a field has been set.
 
 ### GetUser
 
-`func (o *PatchedNotificationRequest) GetUser() BriefUserRequest`
+`func (o *PatchedNotificationRequest) GetUser() int64`
 
 GetUser returns the User field if non-nil, zero value otherwise.
 
 ### GetUserOk
 
-`func (o *PatchedNotificationRequest) GetUserOk() (*BriefUserRequest, bool)`
+`func (o *PatchedNotificationRequest) GetUserOk() (*int64, bool)`
 
 GetUserOk returns a tuple with the User field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetUser
 
-`func (o *PatchedNotificationRequest) SetUser(v BriefUserRequest)`
+`func (o *PatchedNotificationRequest) SetUser(v int64)`
 
 SetUser sets User field to given value.
 
@@ -141,20 +141,20 @@ HasRead returns a boolean if a field has been set.
 UnsetRead ensures that no value is present for Read, not even an explicit nil
 ### GetEventType
 
-`func (o *PatchedNotificationRequest) GetEventType() Event`
+`func (o *PatchedNotificationRequest) GetEventType() NotificationEventTypeValue`
 
 GetEventType returns the EventType field if non-nil, zero value otherwise.
 
 ### GetEventTypeOk
 
-`func (o *PatchedNotificationRequest) GetEventTypeOk() (*Event, bool)`
+`func (o *PatchedNotificationRequest) GetEventTypeOk() (*NotificationEventTypeValue, bool)`
 
 GetEventTypeOk returns a tuple with the EventType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetEventType
 
-`func (o *PatchedNotificationRequest) SetEventType(v Event)`
+`func (o *PatchedNotificationRequest) SetEventType(v NotificationEventTypeValue)`
 
 SetEventType sets EventType field to given value.
 

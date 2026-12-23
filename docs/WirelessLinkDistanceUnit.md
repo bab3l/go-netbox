@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**PatchedWritableWirelessLinkRequestDistanceUnit**](PatchedWritableWirelessLinkRequestDistanceUnit.md) |  | [optional] 
+**Value** | Pointer to [**WirelessLinkDistanceUnitValue**](WirelessLinkDistanceUnitValue.md) |  | [optional] 
 **Label** | Pointer to [**WirelessLinkDistanceUnitLabel**](WirelessLinkDistanceUnitLabel.md) |  | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *WirelessLinkDistanceUnit) GetValue() PatchedWritableWirelessLinkRequestDistanceUnit`
+`func (o *WirelessLinkDistanceUnit) GetValue() WirelessLinkDistanceUnitValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *WirelessLinkDistanceUnit) GetValueOk() (*PatchedWritableWirelessLinkRequestDistanceUnit, bool)`
+`func (o *WirelessLinkDistanceUnit) GetValueOk() (*WirelessLinkDistanceUnitValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *WirelessLinkDistanceUnit) SetValue(v PatchedWritableWirelessLinkRequestDistanceUnit)`
+`func (o *WirelessLinkDistanceUnit) SetValue(v WirelessLinkDistanceUnitValue)`
 
 SetValue sets Value field to given value.
 

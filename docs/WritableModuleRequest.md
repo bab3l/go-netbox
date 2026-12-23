@@ -4,22 +4,25 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | 
-**ModuleBay** | **int32** |  | 
-**ModuleType** | [**BriefModuleTypeRequest**](BriefModuleTypeRequest.md) |  | 
+**Device** | **int64** |  | 
+**ModuleBay** | **int64** |  | 
+**ModuleType** | **int64** |  | 
 **Status** | Pointer to [**ModuleStatusValue**](ModuleStatusValue.md) |  | [optional] 
 **Serial** | Pointer to **string** |  | [optional] 
 **AssetTag** | Pointer to **NullableString** | A unique tag used to identify this device | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Comments** | Pointer to **string** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
+**ReplicateComponents** | Pointer to **bool** | Automatically populate components associated with this module type (default: true) | [optional] [default to true]
+**AdoptComponents** | Pointer to **bool** | Adopt already existing components | [optional] [default to false]
 
 ## Methods
 
 ### NewWritableModuleRequest
 
-`func NewWritableModuleRequest(device BriefDeviceRequest, moduleBay int32, moduleType BriefModuleTypeRequest, ) *WritableModuleRequest`
+`func NewWritableModuleRequest(device int64, moduleBay int64, moduleType int64, ) *WritableModuleRequest`
 
 NewWritableModuleRequest instantiates a new WritableModuleRequest object
 This constructor will assign default values to properties that have it defined,
@@ -36,60 +39,60 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *WritableModuleRequest) GetDevice() BriefDeviceRequest`
+`func (o *WritableModuleRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *WritableModuleRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *WritableModuleRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *WritableModuleRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *WritableModuleRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
 
 ### GetModuleBay
 
-`func (o *WritableModuleRequest) GetModuleBay() int32`
+`func (o *WritableModuleRequest) GetModuleBay() int64`
 
 GetModuleBay returns the ModuleBay field if non-nil, zero value otherwise.
 
 ### GetModuleBayOk
 
-`func (o *WritableModuleRequest) GetModuleBayOk() (*int32, bool)`
+`func (o *WritableModuleRequest) GetModuleBayOk() (*int64, bool)`
 
 GetModuleBayOk returns a tuple with the ModuleBay field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleBay
 
-`func (o *WritableModuleRequest) SetModuleBay(v int32)`
+`func (o *WritableModuleRequest) SetModuleBay(v int64)`
 
 SetModuleBay sets ModuleBay field to given value.
 
 
 ### GetModuleType
 
-`func (o *WritableModuleRequest) GetModuleType() BriefModuleTypeRequest`
+`func (o *WritableModuleRequest) GetModuleType() int64`
 
 GetModuleType returns the ModuleType field if non-nil, zero value otherwise.
 
 ### GetModuleTypeOk
 
-`func (o *WritableModuleRequest) GetModuleTypeOk() (*BriefModuleTypeRequest, bool)`
+`func (o *WritableModuleRequest) GetModuleTypeOk() (*int64, bool)`
 
 GetModuleTypeOk returns a tuple with the ModuleType field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModuleType
 
-`func (o *WritableModuleRequest) SetModuleType(v BriefModuleTypeRequest)`
+`func (o *WritableModuleRequest) SetModuleType(v int64)`
 
 SetModuleType sets ModuleType field to given value.
 
@@ -204,6 +207,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *WritableModuleRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *WritableModuleRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *WritableModuleRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *WritableModuleRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *WritableModuleRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *WritableModuleRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetComments
 
 `func (o *WritableModuleRequest) GetComments() string`
@@ -278,6 +316,56 @@ SetCustomFields sets CustomFields field to given value.
 `func (o *WritableModuleRequest) HasCustomFields() bool`
 
 HasCustomFields returns a boolean if a field has been set.
+
+### GetReplicateComponents
+
+`func (o *WritableModuleRequest) GetReplicateComponents() bool`
+
+GetReplicateComponents returns the ReplicateComponents field if non-nil, zero value otherwise.
+
+### GetReplicateComponentsOk
+
+`func (o *WritableModuleRequest) GetReplicateComponentsOk() (*bool, bool)`
+
+GetReplicateComponentsOk returns a tuple with the ReplicateComponents field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReplicateComponents
+
+`func (o *WritableModuleRequest) SetReplicateComponents(v bool)`
+
+SetReplicateComponents sets ReplicateComponents field to given value.
+
+### HasReplicateComponents
+
+`func (o *WritableModuleRequest) HasReplicateComponents() bool`
+
+HasReplicateComponents returns a boolean if a field has been set.
+
+### GetAdoptComponents
+
+`func (o *WritableModuleRequest) GetAdoptComponents() bool`
+
+GetAdoptComponents returns the AdoptComponents field if non-nil, zero value otherwise.
+
+### GetAdoptComponentsOk
+
+`func (o *WritableModuleRequest) GetAdoptComponentsOk() (*bool, bool)`
+
+GetAdoptComponentsOk returns a tuple with the AdoptComponents field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdoptComponents
+
+`func (o *WritableModuleRequest) SetAdoptComponents(v bool)`
+
+SetAdoptComponents sets AdoptComponents field to given value.
+
+### HasAdoptComponents
+
+`func (o *WritableModuleRequest) HasAdoptComponents() bool`
+
+HasAdoptComponents returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

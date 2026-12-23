@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | Pointer to [**InterfacePoeTypeValue**](InterfacePoeTypeValue.md) |  | [optional] 
-**Label** | Pointer to [**InterfacePoeTypeLabel**](InterfacePoeTypeLabel.md) |  | [optional] 
+**Value** | Pointer to [**InterfaceTemplatePoeTypeValue**](InterfaceTemplatePoeTypeValue.md) |  | [optional] 
+**Label** | Pointer to [**InterfaceTemplatePoeTypeLabel**](InterfaceTemplatePoeTypeLabel.md) |  | [optional] 
 
 ## Methods
 
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetValue
 
-`func (o *InterfaceTemplatePoeType) GetValue() InterfacePoeTypeValue`
+`func (o *InterfaceTemplatePoeType) GetValue() InterfaceTemplatePoeTypeValue`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *InterfaceTemplatePoeType) GetValueOk() (*InterfacePoeTypeValue, bool)`
+`func (o *InterfaceTemplatePoeType) GetValueOk() (*InterfaceTemplatePoeTypeValue, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *InterfaceTemplatePoeType) SetValue(v InterfacePoeTypeValue)`
+`func (o *InterfaceTemplatePoeType) SetValue(v InterfaceTemplatePoeTypeValue)`
 
 SetValue sets Value field to given value.
 
@@ -53,20 +53,20 @@ HasValue returns a boolean if a field has been set.
 
 ### GetLabel
 
-`func (o *InterfaceTemplatePoeType) GetLabel() InterfacePoeTypeLabel`
+`func (o *InterfaceTemplatePoeType) GetLabel() InterfaceTemplatePoeTypeLabel`
 
 GetLabel returns the Label field if non-nil, zero value otherwise.
 
 ### GetLabelOk
 
-`func (o *InterfaceTemplatePoeType) GetLabelOk() (*InterfacePoeTypeLabel, bool)`
+`func (o *InterfaceTemplatePoeType) GetLabelOk() (*InterfaceTemplatePoeTypeLabel, bool)`
 
 GetLabelOk returns a tuple with the Label field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLabel
 
-`func (o *InterfaceTemplatePoeType) SetLabel(v InterfacePoeTypeLabel)`
+`func (o *InterfaceTemplatePoeType) SetLabel(v InterfaceTemplatePoeTypeLabel)`
 
 SetLabel sets Label field to given value.
 

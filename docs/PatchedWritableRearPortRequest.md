@@ -4,15 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | Pointer to [**BriefDeviceRequest**](BriefDeviceRequest.md) |  | [optional] 
-**Module** | Pointer to [**NullableBriefModuleRequest**](BriefModuleRequest.md) |  | [optional] 
+**Device** | Pointer to **int64** |  | [optional] 
+**Module** | Pointer to **NullableInt64** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **Label** | Pointer to **string** | Physical label | [optional] 
-**Type** | Pointer to [**FrontPortTypeValue**](FrontPortTypeValue.md) |  | [optional] 
+**Type** | Pointer to [**RearPortTypeValue**](RearPortTypeValue.md) |  | [optional] 
 **Color** | Pointer to **string** |  | [optional] 
-**Positions** | Pointer to **int32** | Number of front ports which may be mapped | [optional] 
+**Positions** | Pointer to **int32** |  | [optional] 
+**FrontPorts** | Pointer to [**[]RearPortMappingRequest**](RearPortMappingRequest.md) |  | [optional] 
 **Description** | Pointer to **string** |  | [optional] 
 **MarkConnected** | Pointer to **bool** | Treat as if a cable is connected | [optional] 
+**Owner** | Pointer to **NullableInt64** |  | [optional] 
 **Tags** | Pointer to [**[]NestedTagRequest**](NestedTagRequest.md) |  | [optional] 
 **CustomFields** | Pointer to **map[string]interface{}** |  | [optional] 
 
@@ -37,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDevice
 
-`func (o *PatchedWritableRearPortRequest) GetDevice() BriefDeviceRequest`
+`func (o *PatchedWritableRearPortRequest) GetDevice() int64`
 
 GetDevice returns the Device field if non-nil, zero value otherwise.
 
 ### GetDeviceOk
 
-`func (o *PatchedWritableRearPortRequest) GetDeviceOk() (*BriefDeviceRequest, bool)`
+`func (o *PatchedWritableRearPortRequest) GetDeviceOk() (*int64, bool)`
 
 GetDeviceOk returns a tuple with the Device field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevice
 
-`func (o *PatchedWritableRearPortRequest) SetDevice(v BriefDeviceRequest)`
+`func (o *PatchedWritableRearPortRequest) SetDevice(v int64)`
 
 SetDevice sets Device field to given value.
 
@@ -62,20 +64,20 @@ HasDevice returns a boolean if a field has been set.
 
 ### GetModule
 
-`func (o *PatchedWritableRearPortRequest) GetModule() BriefModuleRequest`
+`func (o *PatchedWritableRearPortRequest) GetModule() int64`
 
 GetModule returns the Module field if non-nil, zero value otherwise.
 
 ### GetModuleOk
 
-`func (o *PatchedWritableRearPortRequest) GetModuleOk() (*BriefModuleRequest, bool)`
+`func (o *PatchedWritableRearPortRequest) GetModuleOk() (*int64, bool)`
 
 GetModuleOk returns a tuple with the Module field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetModule
 
-`func (o *PatchedWritableRearPortRequest) SetModule(v BriefModuleRequest)`
+`func (o *PatchedWritableRearPortRequest) SetModule(v int64)`
 
 SetModule sets Module field to given value.
 
@@ -147,20 +149,20 @@ HasLabel returns a boolean if a field has been set.
 
 ### GetType
 
-`func (o *PatchedWritableRearPortRequest) GetType() FrontPortTypeValue`
+`func (o *PatchedWritableRearPortRequest) GetType() RearPortTypeValue`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *PatchedWritableRearPortRequest) GetTypeOk() (*FrontPortTypeValue, bool)`
+`func (o *PatchedWritableRearPortRequest) GetTypeOk() (*RearPortTypeValue, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *PatchedWritableRearPortRequest) SetType(v FrontPortTypeValue)`
+`func (o *PatchedWritableRearPortRequest) SetType(v RearPortTypeValue)`
 
 SetType sets Type field to given value.
 
@@ -220,6 +222,31 @@ SetPositions sets Positions field to given value.
 
 HasPositions returns a boolean if a field has been set.
 
+### GetFrontPorts
+
+`func (o *PatchedWritableRearPortRequest) GetFrontPorts() []RearPortMappingRequest`
+
+GetFrontPorts returns the FrontPorts field if non-nil, zero value otherwise.
+
+### GetFrontPortsOk
+
+`func (o *PatchedWritableRearPortRequest) GetFrontPortsOk() (*[]RearPortMappingRequest, bool)`
+
+GetFrontPortsOk returns a tuple with the FrontPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFrontPorts
+
+`func (o *PatchedWritableRearPortRequest) SetFrontPorts(v []RearPortMappingRequest)`
+
+SetFrontPorts sets FrontPorts field to given value.
+
+### HasFrontPorts
+
+`func (o *PatchedWritableRearPortRequest) HasFrontPorts() bool`
+
+HasFrontPorts returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *PatchedWritableRearPortRequest) GetDescription() string`
@@ -270,6 +297,41 @@ SetMarkConnected sets MarkConnected field to given value.
 
 HasMarkConnected returns a boolean if a field has been set.
 
+### GetOwner
+
+`func (o *PatchedWritableRearPortRequest) GetOwner() int64`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *PatchedWritableRearPortRequest) GetOwnerOk() (*int64, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *PatchedWritableRearPortRequest) SetOwner(v int64)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *PatchedWritableRearPortRequest) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
+
+### SetOwnerNil
+
+`func (o *PatchedWritableRearPortRequest) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PatchedWritableRearPortRequest) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetTags
 
 `func (o *PatchedWritableRearPortRequest) GetTags() []NestedTagRequest`

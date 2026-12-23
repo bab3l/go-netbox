@@ -4,19 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **int32** |  | [readonly] 
+**Id** | **int64** |  | [readonly] 
 **Url** | **string** |  | [readonly] 
 **Display** | **string** |  | [readonly] 
 **Name** | **string** |  | 
 **Slug** | **string** |  | 
 **Description** | Pointer to **string** |  | [optional] 
-**InventoryitemCount** | Pointer to **int64** |  | [optional] [readonly] 
 
 ## Methods
 
 ### NewBriefInventoryItemRole
 
-`func NewBriefInventoryItemRole(id int32, url string, display string, name string, slug string, ) *BriefInventoryItemRole`
+`func NewBriefInventoryItemRole(id int64, url string, display string, name string, slug string, ) *BriefInventoryItemRole`
 
 NewBriefInventoryItemRole instantiates a new BriefInventoryItemRole object
 This constructor will assign default values to properties that have it defined,
@@ -33,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetId
 
-`func (o *BriefInventoryItemRole) GetId() int32`
+`func (o *BriefInventoryItemRole) GetId() int64`
 
 GetId returns the Id field if non-nil, zero value otherwise.
 
 ### GetIdOk
 
-`func (o *BriefInventoryItemRole) GetIdOk() (*int32, bool)`
+`func (o *BriefInventoryItemRole) GetIdOk() (*int64, bool)`
 
 GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetId
 
-`func (o *BriefInventoryItemRole) SetId(v int32)`
+`func (o *BriefInventoryItemRole) SetId(v int64)`
 
 SetId sets Id field to given value.
 
@@ -155,31 +154,6 @@ SetDescription sets Description field to given value.
 `func (o *BriefInventoryItemRole) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
-
-### GetInventoryitemCount
-
-`func (o *BriefInventoryItemRole) GetInventoryitemCount() int64`
-
-GetInventoryitemCount returns the InventoryitemCount field if non-nil, zero value otherwise.
-
-### GetInventoryitemCountOk
-
-`func (o *BriefInventoryItemRole) GetInventoryitemCountOk() (*int64, bool)`
-
-GetInventoryitemCountOk returns a tuple with the InventoryitemCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInventoryitemCount
-
-`func (o *BriefInventoryItemRole) SetInventoryitemCount(v int64)`
-
-SetInventoryitemCount sets InventoryitemCount field to given value.
-
-### HasInventoryitemCount
-
-`func (o *BriefInventoryItemRole) HasInventoryitemCount() bool`
-
-HasInventoryitemCount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
