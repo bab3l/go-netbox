@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.1] - Unreleased
+
+Generated from the NetBox 4.7.7 schema (unchanged).
+
+### Fixed
+- **The contact `title` field is back** in `Contact`, `ContactRequest`, `PatchedContactRequest`, `BulkContactRequest` and `PatchedBulkContactRequest`. v0.7.0 lost it because the schema fix that removes display titles also removed fields named `title`. A `title` in a response is now in the `Title` field, no longer in `AdditionalProperties`. When writing, use `SetTitle`; a `title` still set through `AdditionalProperties` is sent as before and overrides the field.
+
+### Added
+- `utils/check-generated.py` fails if a schema loses a property between the NetBox schema and the generated client, unless the removal is allowlisted.
+
 ## [0.7.0] - 2026-12-23
 
 **Supports NetBox 4.2 to 4.7**, generated from the NetBox 4.7.7 schema. This is a new series with Go API changes; NetBox 4.1 stays on `v0.1.x` (branch `release/0.1`). The minor version now names the NetBox series the SDK is generated from, so there is no v0.2–v0.6.

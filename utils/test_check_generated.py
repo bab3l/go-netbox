@@ -7,6 +7,7 @@ import importlib.util
 import os
 
 import pytest
+import yaml
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_file_location("check_generated", os.path.join(_HERE, "check-generated.py"))
@@ -125,3 +126,50 @@ def test_debug_dump_must_redact_credentials(tmp_path, client, ok):
     root = make_repo(tmp_path, {"model_site.go": TOLERANT_MODEL, "client.go": "package netbox\n" + client})
     problems = check_generated.check(root)
     assert (problems == []) == ok, problems
+
+
+def schemas(**components):
+    return {"info": {"version": "4.7.7 (4.7)"}, "components": {"schemas": components}}
+
+
+CONTACT = {"properties": {
+    "name": {"type": "string"},
+    "title": {"type": "string"},
+    "status": {"type": "object", "properties": {"value": {"type": "string"}, "label": {"type": "string"}}},
+}}
+CONTACT_WITHOUT_TITLE = {"properties": {
+    "name": {"type": "string"},
+    "status": {"type": "object", "properties": {"value": {"type": "string"}}},
+}}
+
+
+def test_lost_properties_are_found_at_any_depth():
+    before = schemas(Contact=CONTACT, BriefSiteRequest={"properties": {"name": {}}})
+    after = schemas(Contact=CONTACT_WITHOUT_TITLE, New={"properties": {"x": {}}})
+    assert check_generated.lost_properties(before, after, {}) == ["Contact.status.label", "Contact.title"]
+    assert check_generated.lost_properties(before, after, {"Contact": ["title"]}) == ["Contact.status.label"]
+    assert check_generated.lost_properties(before, before, {}) == []
+
+
+def test_lost_property_is_reported(tmp_path):
+    root = make_repo(tmp_path, {"model_site.go": TOLERANT_MODEL})
+    (tmp_path / "openapi").mkdir()
+    (tmp_path / "api").mkdir()
+    fixed = tmp_path / "api" / "openapi.yaml"
+    (tmp_path / "openapi" / "openapi-4.7.7.yaml").write_text(yaml.safe_dump(schemas(Contact=CONTACT)))
+    fixed.write_text(yaml.safe_dump(schemas(Contact=CONTACT)))
+    assert check_generated.check(root) == []
+
+    lost = {"properties": {k: v for k, v in CONTACT["properties"].items() if k != "title"}}
+    fixed.write_text(yaml.safe_dump(schemas(Contact=lost)))
+    problems = check_generated.check(root)
+    assert len(problems) == 1 and "Contact.title" in problems[0]
+
+
+def test_missing_stored_schema_is_reported(tmp_path):
+    root = make_repo(tmp_path, {"model_site.go": TOLERANT_MODEL})
+    (tmp_path / "openapi").mkdir()
+    (tmp_path / "api").mkdir()
+    (tmp_path / "api" / "openapi.yaml").write_text(yaml.safe_dump(schemas(Contact=CONTACT)))
+    problems = check_generated.check(root)
+    assert len(problems) == 1 and "openapi-4.7.7.yaml: missing" in problems[0]

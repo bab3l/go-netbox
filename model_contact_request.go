@@ -21,6 +21,7 @@ var _ MappedNullable = &ContactRequest{}
 type ContactRequest struct {
 	Groups               []int64                `json:"groups,omitempty"`
 	Name                 string                 `json:"name"`
+	Title                *string                `json:"title,omitempty"`
 	Phone                *string                `json:"phone,omitempty"`
 	Email                *string                `json:"email,omitempty"`
 	Address              *string                `json:"address,omitempty"`
@@ -107,6 +108,38 @@ func (o *ContactRequest) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *ContactRequest) SetName(v string) {
 	o.Name = v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *ContactRequest) GetTitle() string {
+	if o == nil || IsNil(o.Title) {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ContactRequest) GetTitleOk() (*string, bool) {
+	if o == nil || IsNil(o.Title) {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *ContactRequest) HasTitle() bool {
+	if o != nil && !IsNil(o.Title) {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *ContactRequest) SetTitle(v string) {
+	o.Title = &v
 }
 
 // GetPhone returns the Phone field value if set, zero value otherwise.
@@ -422,6 +455,9 @@ func (o ContactRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["groups"] = o.Groups
 	}
 	toSerialize["name"] = o.Name
+	if !IsNil(o.Title) {
+		toSerialize["title"] = o.Title
+	}
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
 	}
@@ -513,6 +549,7 @@ func (o *ContactRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "groups")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "title")
 		delete(additionalProperties, "phone")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "address")

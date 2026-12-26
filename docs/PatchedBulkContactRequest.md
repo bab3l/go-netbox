@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | **int64** |  | 
 **Groups** | Pointer to **[]int64** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
+**Title** | Pointer to **string** |  | [optional] 
 **Phone** | Pointer to **string** |  | [optional] 
 **Email** | Pointer to **string** |  | [optional] 
 **Address** | Pointer to **string** |  | [optional] 
@@ -105,6 +106,31 @@ SetName sets Name field to given value.
 `func (o *PatchedBulkContactRequest) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetTitle
+
+`func (o *PatchedBulkContactRequest) GetTitle() string`
+
+GetTitle returns the Title field if non-nil, zero value otherwise.
+
+### GetTitleOk
+
+`func (o *PatchedBulkContactRequest) GetTitleOk() (*string, bool)`
+
+GetTitleOk returns a tuple with the Title field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTitle
+
+`func (o *PatchedBulkContactRequest) SetTitle(v string)`
+
+SetTitle sets Title field to given value.
+
+### HasTitle
+
+`func (o *PatchedBulkContactRequest) HasTitle() bool`
+
+HasTitle returns a boolean if a field has been set.
 
 ### GetPhone
 

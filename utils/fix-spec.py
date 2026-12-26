@@ -307,6 +307,14 @@ def _hoist_choice_enums(data: dict) -> None:
             container.update(kept)
 
 
+# Schema keywords whose value maps names chosen by NetBox to schemas. Those names
+# can equal any keyword, so they must never be treated as one.
+_NAME_MAPS = ("properties", "patternProperties", "definitions", "$defs", "dependentSchemas")
+
+# Schema keywords whose value is data, not a schema.
+_DATA_KEYS = ("default", "enum", "const", "example", "examples", "required", "discriminator")
+
+
 def _strip_titles(data: dict) -> None:
     """Remove "title" below the top level of each component schema, and from
     operation parameters.
@@ -315,22 +323,31 @@ def _strip_titles(data: dict) -> None:
     and numbers the clashes (AuthenticationType1 ... AuthenticationType8, or
     RackFace and RackFace1 for the face and face__n filters), so a type's name
     would depend on schema order. Without titles, inline types are named after
-    their schema and field, or operation and parameter.
+    their schema and field, or operation and parameter. Fields that are
+    themselves called "title" are kept.
     """
-    def strip(node):
-        if isinstance(node, dict):
-            node.pop("title", None)
-            for value in node.values():
-                strip(value)
-        elif isinstance(node, list):
-            for item in node:
+    def strip(schema):
+        """Remove the title of a schema object and of the schemas inside it."""
+        if isinstance(schema, list):
+            for item in schema:
                 strip(item)
+        elif isinstance(schema, dict):
+            schema.pop("title", None)
+            strip_below(schema)
+
+    def strip_below(schema):
+        for key, value in schema.items():
+            if key in _NAME_MAPS and isinstance(value, dict):
+                # The keys are names (a contact has a field called "title"),
+                # so only the schemas they map to are cleaned.
+                for named in value.values():
+                    strip(named)
+            elif key not in _DATA_KEYS:
+                strip(value)
 
     for schema in data.get("components", {}).get("schemas", {}).values():
         if isinstance(schema, dict):
-            for key, value in schema.items():
-                if key != "title":
-                    strip(value)
+            strip_below(schema)
     for operations in data.get("paths", {}).values():
         if isinstance(operations, dict):
             for operation in operations.values():
