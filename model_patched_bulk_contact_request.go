@@ -22,6 +22,7 @@ type PatchedBulkContactRequest struct {
 	Id                   int64                  `json:"id"`
 	Groups               []int64                `json:"groups,omitempty"`
 	Name                 *string                `json:"name,omitempty"`
+	Title                *string                `json:"title,omitempty"`
 	Phone                *string                `json:"phone,omitempty"`
 	Email                *string                `json:"email,omitempty"`
 	Address              *string                `json:"address,omitempty"`
@@ -140,6 +141,38 @@ func (o *PatchedBulkContactRequest) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *PatchedBulkContactRequest) SetName(v string) {
 	o.Name = &v
+}
+
+// GetTitle returns the Title field value if set, zero value otherwise.
+func (o *PatchedBulkContactRequest) GetTitle() string {
+	if o == nil || IsNil(o.Title) {
+		var ret string
+		return ret
+	}
+	return *o.Title
+}
+
+// GetTitleOk returns a tuple with the Title field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PatchedBulkContactRequest) GetTitleOk() (*string, bool) {
+	if o == nil || IsNil(o.Title) {
+		return nil, false
+	}
+	return o.Title, true
+}
+
+// HasTitle returns a boolean if a field has been set.
+func (o *PatchedBulkContactRequest) HasTitle() bool {
+	if o != nil && !IsNil(o.Title) {
+		return true
+	}
+
+	return false
+}
+
+// SetTitle gets a reference to the given string and assigns it to the Title field.
+func (o *PatchedBulkContactRequest) SetTitle(v string) {
+	o.Title = &v
 }
 
 // GetPhone returns the Phone field value if set, zero value otherwise.
@@ -458,6 +491,9 @@ func (o PatchedBulkContactRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+	if !IsNil(o.Title) {
+		toSerialize["title"] = o.Title
+	}
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
 	}
@@ -550,6 +586,7 @@ func (o *PatchedBulkContactRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "groups")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "title")
 		delete(additionalProperties, "phone")
 		delete(additionalProperties, "email")
 		delete(additionalProperties, "address")

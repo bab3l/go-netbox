@@ -17,6 +17,10 @@ the client is regenerated from a newer schema:
 4. Always-sent fields: each field fix-spec.py lists in ALWAYS_SERIALIZE is
    written by ToMap unconditionally (the model_simple.mustache override).
 5. Debug logging redacts credentials (the client.mustache override).
+6. No lost fields: every property a component schema has in the stored NetBox
+   schema (openapi/openapi-<version>.yaml) is still there in api/openapi.yaml,
+   the fix-spec.py output the client is generated from, unless REMOVED_PROPERTIES
+   allows it. Schemas that fix-spec.py removes as a whole are not checked.
 
 Usage: check-generated.py [repo-root]   (default: the parent of this directory)
 """
@@ -34,6 +38,12 @@ HAND_WRITTEN = {
     "netbox_debug_test.go",
 }
 
+# Properties fix-spec.py removes on purpose: schema name -> property paths, as
+# reported by the check ("field", or "field.nested" for an inline object). Record
+# the reason here and in ERRATA.md.
+REMOVED_PROPERTIES = {}
+
+
 def _snake(name: str) -> str:
     """The generator's file-name form of a schema name: WritableCustomFieldRequest
     -> writable_custom_field_request."""
@@ -49,6 +59,56 @@ def _always_serialize(root: str) -> dict:
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.ALWAYS_SERIALIZE
+
+
+def _property_paths(schema, prefix: str = "") -> set:
+    """Dotted paths of all properties a schema defines inline: its own, and those
+    of objects nested in its properties, list items and allOf members."""
+    paths = set()
+    if not isinstance(schema, dict):
+        return paths
+    for name, prop in (schema.get("properties") or {}).items():
+        paths.add(prefix + name)
+        paths |= _property_paths(prop, prefix + name + ".")
+    for nested in [schema.get("items"), schema.get("additionalProperties"), *(schema.get("allOf") or [])]:
+        paths |= _property_paths(nested, prefix)
+    return paths
+
+
+def lost_properties(before: dict, after: dict, allowed: dict) -> list:
+    """Properties that component schemas present in both documents have in
+    before but not in after, as "Schema.path", without the allowed ones."""
+    old = before.get("components", {}).get("schemas", {})
+    new = after.get("components", {}).get("schemas", {})
+    lost = []
+    for name in sorted(old.keys() & new.keys()):
+        missing = _property_paths(old[name]) - _property_paths(new[name]) - set(allowed.get(name, ()))
+        lost += [f"{name}.{path}" for path in sorted(missing)]
+    return lost
+
+
+def _check_lost_properties(root: str) -> list:
+    """Rule 6, on the schemas stored in the repository being checked."""
+    if not os.path.isdir(os.path.join(root, "openapi")):
+        return []
+    import yaml  # only this rule needs PyYAML
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+    fixed_path = os.path.join(root, "api", "openapi.yaml")
+    if not os.path.isfile(fixed_path):
+        return ["api/openapi.yaml: missing, run utils/generate_api.sh"]
+    with open(fixed_path, encoding="utf-8") as f:
+        fixed = yaml.load(f, Loader=loader)
+    # info.version is e.g. "4.7.7 (4.7)".
+    version = str(fixed.get("info", {}).get("version", "")).partition(" ")[0]
+    source = f"openapi/openapi-{version}.yaml"
+    if not os.path.isfile(os.path.join(root, source)):
+        return [f"{source}: missing, but api/openapi.yaml says it was made from it"]
+    with open(os.path.join(root, source), encoding="utf-8") as f:
+        raw = yaml.load(f, Loader=loader)
+    return [f"api/openapi.yaml: {path} is in {source} but fix-spec.py removed it "
+            "(if intended, add it to REMOVED_PROPERTIES)"
+            for path in lost_properties(raw, fixed, REMOVED_PROPERTIES)]
 
 
 STRICT_REQUIRED = "no value given for required property"
@@ -123,6 +183,9 @@ def check(root: str) -> list:
         if "httputil.DumpRequestOut(request," in src or "redactCredentials(request.Header)" not in src:
             problems.append("client.go: debug logging dumps requests with credentials "
                             "(client.mustache override in utils/templates/ not applied?)")
+
+    # Rule 6: fix-spec.py drops no field.
+    problems += _check_lost_properties(root)
 
     return problems
 

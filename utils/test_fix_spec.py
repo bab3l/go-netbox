@@ -361,3 +361,27 @@ def test_parameter_titles_are_stripped():
     ]}}}
     fix_spec.transform(data)
     assert "title" not in data["paths"]["/api/dcim/devices/"]["get"]["parameters"][0]["schema"]
+
+
+def test_fields_named_title_are_kept():
+    """Keys of a properties map are field names, even when they equal a keyword
+    (a NetBox contact has a field called title)."""
+    schemas = run(doc({"Contact": {"properties": {
+        "title": {"type": "string", "title": "Job title", "maxLength": 100},
+        "properties": {"type": "object", "title": "Properties", "properties": {
+            "title": {"type": "string", "title": "Nested title"}}},
+        "history": {"type": "array", "items": {"type": "object", "properties": {
+            "title": {"type": "string", "title": "Old title"}}}},
+    }}}))
+    assert schemas["Contact"]["properties"] == {
+        "title": {"type": "string", "maxLength": 100},
+        "properties": {"type": "object", "properties": {"title": {"type": "string"}}},
+        "history": {"type": "array", "items": {"type": "object", "properties": {"title": {"type": "string"}}}},
+    }
+
+
+def test_title_keys_in_data_are_kept():
+    default = {"title": "Untitled"}
+    schemas = run(doc({"Thing": {"properties": {
+        "data": {"type": "object", "title": "Data", "default": dict(default)}}}}))
+    assert schemas["Thing"]["properties"]["data"] == {"type": "object", "default": default}

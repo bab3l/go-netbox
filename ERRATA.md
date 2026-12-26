@@ -38,7 +38,7 @@ These apply to every schema from NetBox 4.2 on. Each has unit tests in `utils/te
 
 **Problem:** the generator names inline enums after a property's or parameter's `title` and numbers clashes (`AuthenticationType1` … `AuthenticationType8`, `RackFace1` for the `face__n` filter), so names depend on schema order.
 
-**Mitigation:** `title` is removed from properties and operation parameters; it is display text only.
+**Mitigation:** `title` is removed from properties and operation parameters; it is display text only. Fields that are themselves called `title` (a contact's job title) are kept.
 
 ### Custom field `default` is always sent
 
