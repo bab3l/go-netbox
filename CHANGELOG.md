@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.7.1] - Unreleased
+## [0.7.1] - 2026-12-26
 
 Generated from the NetBox 4.7.7 schema (unchanged).
 
