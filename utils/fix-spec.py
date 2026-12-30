@@ -252,7 +252,7 @@ def transform(data: dict) -> None:
 def main(spec_path: str = SPEC_PATH) -> None:
     """Rewrite the spec at spec_path (api/openapi.yaml by default) in place."""
     with open(spec_path, 'r') as file:
-        data = yaml.load(file, Loader=yaml.CLoader)
+        data = yaml.load(file, Loader=yaml.CSafeLoader)
     transform(data)
     with open(spec_path, 'w') as file:
         yaml.dump(data, file, Dumper=yaml.CDumper, sort_keys=False)
