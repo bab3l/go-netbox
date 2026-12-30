@@ -6,21 +6,24 @@ on:
       - 'v*'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  release:
+  test:
+    # Apart from the release, so that tests and dependencies get no write token.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Go
-        uses: actions/setup-go@v7
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: 'stable'
+          # A release must not contain anything that another job put in the cache.
+          cache: false
 
       - name: Verify go.mod is tidy
         run: |
@@ -32,6 +35,20 @@ jobs:
 
       - name: Run tests
         run: go test ./... -v
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    # Only version tags and the maintained branches may use this environment.
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
 
       - name: Extract version
         id: version
@@ -50,8 +67,9 @@ jobs:
 
       - name: Extract changelog for this version
         id: changelog
+        env:
+          VERSION: ${{ steps.version.outputs.VERSION }}
         run: |
-          VERSION="${{ steps.version.outputs.VERSION }}"
           # Extract section between this version and previous version or end
           CHANGELOG=$(awk "/## \[${VERSION#v}\]/{flag=1;next}/## \[/{flag=0}flag" CHANGELOG.md)
           if [ -z "$CHANGELOG" ]; then
@@ -62,7 +80,7 @@ jobs:
           echo "EOF" >> $GITHUB_OUTPUT
 
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           body: ${{ steps.changelog.outputs.NOTES }}
           draft: false
